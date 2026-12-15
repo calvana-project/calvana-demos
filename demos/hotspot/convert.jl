@@ -327,7 +327,8 @@ end
 """
     write_floorplan(path, layers)
 
-Write the floorplan document: each *Layer*'s extent and the footprint of each of its pieces.
+Write the floorplan document: the adjacency distance, each *Layer*'s extent and the footprint
+of each of its pieces.
 """
 function write_floorplan(path, layers)
     header = """
@@ -338,11 +339,22 @@ function write_floorplan(path, layers)
         # (SR_) and eight more around the spreader. Converted from HotSpot's files by
         # demos/hotspot/convert.jl; HotSpot's licence, in demos/hotspot/LICENSE,
         # covers this file.
+        vocabulary:
+          adjacency_distance: $(_text(ADJACENCY_DISTANCE))
         floorplan:
         """
     write(path, header * join(_floorplan_entry(layer) for layer in layers))
     return nothing
 end
+
+# HotSpot counts two coordinates within its DELTA, 1 µm, as equal, and its floorplans leave
+# gaps of that size between units it treats as touching (ev6.flp's Bpred_1 and Bpred_2).
+# Left uncapped, the engine joins those units, and also every pair of units that see each
+# other through such a gap, across the unit between them, by an edge 1 µm wide.
+"""
+The largest gap in mm across which two pieces count as adjacent: twice HotSpot's tolerance.
+"""
+const ADJACENCY_DISTANCE = 0.002
 
 """
     _floorplan_entry(layer) -> String

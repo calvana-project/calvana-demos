@@ -5,6 +5,8 @@
 # (SR_) and eight more around the spreader. Converted from HotSpot's files by
 # demos/hotspot/convert.jl; HotSpot's licence, in demos/hotspot/LICENSE,
 # covers this file.
+vocabulary:
+  adjacency_distance: 0.002
 floorplan:
   - {layer: AMBIENT, extent: [0, 0, 60, 60]}
   - layer: SINK
