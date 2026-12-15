@@ -23,7 +23,10 @@ function ev6(; show=true)
 
     # The steady state at each unit's mean power over the trace, the run's start.
     units = declared_symbols(catalog, ActivityName)
-    mean_power = Dict(u => _mean_trace_power(joinpath(folder, "workloads", "data", "$(u).csv")) for u in units)
+    mean_power = Dict(
+        u => _mean_trace_power(joinpath(folder, "workloads", "data", "$(u).csv")) for
+        u in units
+    )
     p = [mean_power[units[a]] for a in dynamic_channels(chip_power).activity]
     start = steady_state(build_thermal(catalog.chip), chip_power, p, 1.0, 318.15)
     CalvanaEngine.reset!(run; initial_temperature=start.T)
@@ -42,11 +45,29 @@ density, each unit's temperature over the trace, and the units ranked by their p
 function ev6_figures(run)
     chip = run.catalog.chip
     figure = Figure(; size=(1700, 1000))
-    tilemap(figure[1, 1], run, chip, :DIE; moment=:peak, relative=true, groups=["/EV6"],
-        axis=(; title="Die, peak temperature"))
-    tilemap(figure[1, 2], run, chip, :DIE; moment=:average, quantity=CalvanaPlots.POWER_DENSITY,
-        groups=["/EV6"], axis=(; title="Die, mean power density"))
-    timeplot(figure[2, 1:2], run, leaf_paths(run, "/EV6"); axis=(; title="Units over the trace"))
+    tilemap(
+        figure[1, 1],
+        run,
+        chip,
+        :DIE;
+        moment=:peak,
+        relative=true,
+        groups=["/EV6"],
+        axis=(; title="Die, peak temperature"),
+    )
+    tilemap(
+        figure[1, 2],
+        run,
+        chip,
+        :DIE;
+        moment=:average,
+        quantity=CalvanaPlots.POWER_DENSITY,
+        groups=["/EV6"],
+        axis=(; title="Die, mean power density"),
+    )
+    timeplot(
+        figure[2, 1:2], run, leaf_paths(run, "/EV6"); axis=(; title="Units over the trace")
+    )
     rankplot(figure[1:2, 3], run, leaf_paths(run, "/EV6"); axis=(; title="Units by peak"))
     return figure
 end

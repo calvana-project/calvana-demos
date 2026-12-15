@@ -16,7 +16,9 @@ using CalvanaEngine.Catalog: leafpath, tiles
 using CalvanaEngine.Simulation: tile_temperatures
 
 """The three files a run of the demo in `folder` starts from, with the scenario `scenario`."""
-run_files(folder, scenario) = joinpath.(folder, ["chip.yaml", "floorplan.yaml", "scenarios/$(scenario).yaml"])
+function run_files(folder, scenario)
+    return joinpath.(folder, ["chip.yaml", "floorplan.yaml", "scenarios/$(scenario).yaml"])
+end
 
 """Show `figure` in a window of its own, unless `show` is `false`; return `figure`."""
 function show_figure(figure; show=true)
@@ -31,7 +33,8 @@ density at the run's last Step, with only the Layers in `visible` switched on.
 function open_viewer(run, visible)
     (; chip) = run.catalog
     (; figure, controls) = chipviewer(chip, run.catalog; metrics=last_step_metrics(run))
-    for (layer, toggle) in zip(CalvanaPlots.stack_geometry(chip, run.catalog), controls.layers)
+    for (layer, toggle) in
+        zip(CalvanaPlots.stack_geometry(chip, run.catalog), controls.layers)
         toggle.active[] = layer.name in visible
     end
     return figure
@@ -41,11 +44,17 @@ end
 function last_step_metrics(run)
     chip = run.catalog.chip
     P = collect(tile_power(run).total[:, end])
-    return (temperature=collect(tile_temperatures(run)[:, end]), power=P,
-        power_density=power_density(chip, P))
+    return (
+        temperature=collect(tile_temperatures(run)[:, end]),
+        power=P,
+        power_density=power_density(chip, P),
+    )
 end
 
-"""The path of each Leaf under `node`, in the order of their Tiles, for a selection of one group per Leaf."""
+"""
+The path of each Leaf under `node`, in the order of their Tiles, for a selection of one group
+per Leaf.
+"""
 function leaf_paths(run, node)
     catalog = run.catalog
     return unique(string(leafpath(catalog, tile)) for tile in tiles(catalog, node))
