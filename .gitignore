@@ -10,3 +10,6 @@ ai-docs/
 
 # Local secrets.
 .env
+
+# Julia environments: resolved on each machine from Project.toml, never committed.
+Manifest.toml

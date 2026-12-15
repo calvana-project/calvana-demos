@@ -15,7 +15,7 @@ script that runs it and opens its figures.
 ## Running
 
 You need Julia 1.12 or later. CalvanaEngine and CalvanaPlots are not yet in Julia's General
-registry: `Manifest.toml` fetches them from GitHub at the commits the demos were checked with.
+registry: `Project.toml` fetches them from GitHub at the commits the demos were checked with.
 
 **1. Start Julia in this folder**, with this folder's project:
 
@@ -68,7 +68,7 @@ temperatures came out 0.6 to 1.4 K above HotSpot's, in the steady state and over
 
 The demos' scripts and this repository's own files are under the Apache License 2.0
 ([LICENSE](LICENSE)). Each demo's chip files keep the licence of the source they derive from,
-in the demo's folder; [NOTICE](NOTICE) lists which files those are.
+in the demo's folder, as listed here:
 
 - `demos/hotspot-ev6/`: HotSpot's licence, [demos/hotspot-ev6/LICENSE](demos/hotspot-ev6/LICENSE).
   `source/` holds HotSpot's `ev6.flp`, `gcc.ptrace` and `example.config` unmodified, from

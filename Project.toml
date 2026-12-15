@@ -5,3 +5,7 @@ GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
 
 [compat]
 julia = "1.12"
+
+[sources]
+CalvanaEngine = {url = "https://github.com/calvana-project/CalvanaEngine.jl.git", rev = "0362921e87d77dc3cd21c52fc6d0171ecff54910"}
+CalvanaPlots = {url = "https://github.com/calvana-project/CalvanaPlots.jl.git", rev = "7a4ccd5aea5ff1bf3c6989cb4bf7dec5bace3039"}
