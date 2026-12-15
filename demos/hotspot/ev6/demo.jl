@@ -1,13 +1,8 @@
 # Copyright (c) 2026 gv.bambini@gmail.com
 # SPDX-License-Identifier: Apache-2.0
 
-# HotSpot's EV6 running gcc. Loaded by demos.jl at the repository's root, which defines the
-# helpers used here. The chip's files in this folder derive from HotSpot's example1 and are
-# under HotSpot's licence, in LICENSE; this script is under the repository's.
-
-using CalvanaEngine.Power: dynamic_channels
-using CalvanaEngine.Thermal: steady_state
-using CalvanaEngine.Vocabulary: ActivityName, declared_symbols
+# HotSpot's EV6 running gcc, from HotSpot's examples/example1, whose files are in original/.
+# Part of the module HotSpot, in demos/hotspot/HotSpot.jl.
 
 """
     ev6(; show=true)
@@ -36,7 +31,6 @@ function ev6(; show=true)
     show_figure(ev6_figures(run); show)
     return run
 end
-push!(DEMOS, ev6)
 
 """
 EV6's run in one figure: the die's peak temperature on its own range and its mean power
@@ -81,4 +75,37 @@ function _mean_trace_power(path)
         energy += seconds * pact
     end
     return energy / total
+end
+
+"""
+    write_ev6(folder=@__DIR__)
+
+Write EV6's chip, floorplan, power models, gcc workload and scenario into `folder`,
+converted from HotSpot's example1 in its `original/`, replacing the files there.
+"""
+function write_ev6(folder=@__DIR__)
+    original = joinpath(folder, "original")
+    convert_example(
+        folder;
+        flp=joinpath(original, "ev6.flp"),
+        ptrace=joinpath(original, "gcc.ptrace"),
+        config=joinpath(original, "example.config"),
+        socket="EV6",
+        materials=(
+            chip=(name="silicon", density=2330.0),
+            interface=(name="tim", density=4000.0),
+            spreader=(name="copper", density=8933.0),
+            sink=(name="copper", density=8933.0),
+        ),
+        workload="gcc",
+        duration=1.0,
+        dt=1.0e-4,
+        about=[
+            "HotSpot's EV6 (Alpha 21264) from its example1: 30 units on a",
+            "16 mm × 16 mm die, under an interface, a copper spreader and a copper",
+            "heatsink, cooled to an ambient of 318.15 K. Each unit is a Block running an",
+            "Activity of its own, which replays the unit's column of HotSpot's gcc.ptrace.",
+        ],
+    )
+    return nothing
 end

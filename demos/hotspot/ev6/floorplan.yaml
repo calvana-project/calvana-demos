@@ -1,7 +1,10 @@
-# Where EV6's units sit, in mm: the die at the centre of the spreader and the sink. As in
-# HotSpot's block model, the spreader and the sink each have a piece under every unit of the
-# die (SP_, SI_); around the die, the spreader has four sides and four corners, and the sink
-# eight pieces under those (SR_) and eight more around the spreader.
+# Where the units sit, in mm: the die at the centre of the spreader and the
+# sink. As in HotSpot's block model, the spreader and the sink each have a
+# piece under every unit of the die (SP_, SI_); around the die, the spreader
+# has four sides and four corners, and the sink eight pieces under those
+# (SR_) and eight more around the spreader. Converted from HotSpot's files by
+# demos/hotspot/convert.jl; HotSpot's licence, in demos/hotspot/LICENSE,
+# covers this file.
 floorplan:
   - {layer: AMBIENT, extent: [0, 0, 60, 60]}
   - layer: SINK

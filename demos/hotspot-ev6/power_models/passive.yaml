@@ -1,3 +1,0 @@
-# The spreader's and the sink's pieces: copper, drawing no power.
-dynamic: {type: no_dynamic}
-static: {type: no_static}

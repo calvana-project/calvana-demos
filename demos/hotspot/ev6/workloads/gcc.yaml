@@ -1,5 +1,5 @@
-# HotSpot's gcc.ptrace: each unit's power in W, a row every 10 ms, as the CMOS model's
-# pact. One Sequence per unit.
+# HotSpot's power trace: each unit's power in W, a row every
+# 0.01 s, as the CMOS model's pact. One Sequence per unit.
 type: trace
 data:
   L2_left: data/L2_left.csv

@@ -1,4 +1,0 @@
-# A unit's power is given whole by the trace, as the CMOS model's P_act, the power drawn
-# whatever the voltage and the frequency; no switching capacitance and no leakage.
-dynamic: {type: cmos_dynamic}
-static: {type: no_static}

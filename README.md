@@ -2,15 +2,16 @@
 
 Chips described by configuration files, run with
 [CalvanaEngine](https://github.com/calvana-project/CalvanaEngine.jl) and drawn with
-[CalvanaPlots](https://github.com/calvana-project/CalvanaPlots.jl). Each demo is a folder under
-`demos/`: the chip's files, the original sources it was converted from with their licence, and a
-script that runs it and opens its figures.
+[CalvanaPlots](https://github.com/calvana-project/CalvanaPlots.jl). The demos are grouped by
+the project they come from, one folder and one Julia module each under `demos/`: the source's
+licence, the converter from its formats, and a folder per demo holding the chip's files, the
+originals they were converted from, and the script that runs it and opens its figures.
 
 ## The demos
 
 | Demo | Chip | Workload | Source |
 |---|---|---|---|
-| `ev6()`, in [`demos/hotspot-ev6/`](demos/hotspot-ev6/) | the Alpha 21264 (EV6) floorplan: 30 units on a 16 × 16 mm die, under an interface, a copper spreader and a copper heatsink, 0.1 K/W of convection to 318.15 K | `gcc.ptrace`, each unit's power every 10 ms, replayed once from the steady state at the trace's mean power, 1 s | HotSpot's `examples/example1` [[1]](#references) |
+| `ev6()`, in [`demos/hotspot/ev6/`](demos/hotspot/ev6/) | the Alpha 21264 (EV6) floorplan: 30 units on a 16 × 16 mm die, under an interface, a copper spreader and a copper heatsink, 0.1 K/W of convection to 318.15 K | `gcc.ptrace`, each unit's power every 10 ms, replayed once from the steady state at the trace's mean power, 1 s | HotSpot's `examples/example1` [[1]](#references) |
 
 ## Running
 
@@ -68,10 +69,11 @@ temperatures came out 0.6 to 1.4 K above HotSpot's, in the steady state and over
 
 The demos' scripts and this repository's own files are under the Apache License 2.0
 ([LICENSE](LICENSE)). Each demo's chip files keep the licence of the source they derive from,
-in the demo's folder, as listed here:
+in that source's folder, as listed here:
 
-- `demos/hotspot-ev6/`: HotSpot's licence, [demos/hotspot-ev6/LICENSE](demos/hotspot-ev6/LICENSE).
-  `source/` holds HotSpot's `ev6.flp`, `gcc.ptrace` and `example.config` unmodified, from
+- `demos/hotspot/`: HotSpot's licence, [demos/hotspot/LICENSE](demos/hotspot/LICENSE), for
+  every file taken or converted from HotSpot; the scripts are under the Apache License 2.0.
+  `ev6/original/` holds HotSpot's `ev6.flp`, `gcc.ptrace` and `example.config` unmodified, from
   [github.com/uvahotspot/HotSpot](https://github.com/uvahotspot/HotSpot), `examples/example1`.
 
 ## References
