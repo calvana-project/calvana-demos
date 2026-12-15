@@ -1,0 +1,160 @@
+# HotSpot's EV6 (Alpha 21264) from its example1: 30 units on a 16 mm × 16 mm die, under an
+# interface, a copper spreader and a copper heatsink, cooled to an ambient of 318.15 K.
+# Each unit is a block running an Activity of its own, which replays the unit's column of
+# HotSpot's gcc.ptrace. Lengths in mm. HotSpot's originals are in source/; their licence,
+# in LICENSE, covers this file too.
+vocabulary:
+  voltage_domains: [VDD]
+  clock_domains: [CLK]
+  power_models: [ev6_unit, passive]
+  activities: [L2_left, L2, L2_right, Icache, Dcache, Bpred_0, Bpred_1, Bpred_2, DTB_0, DTB_1, DTB_2, FPAdd_0, FPAdd_1, FPReg_0, FPReg_1, FPReg_2, FPReg_3, FPMul_0, FPMul_1, FPMap_0, FPMap_1, IntMap, IntQ, IntReg_0, IntReg_1, IntExec, FPQ, LdStQ, ITB_0, ITB_1]
+materials:
+  silicon: {conductivity: 130, density: 2330, specific_heat: 699.7}   # HotSpot's k_chip, p_chip
+  tim: {conductivity: 4, density: 4000, specific_heat: 1000}           # HotSpot's interface
+  copper: {conductivity: 400, density: 8933, specific_heat: 397.4}     # p = 3.55e6 J/(m³ K)
+  convection: {conductivity: 2.7778, density: 1, specific_heat: 1}     # 0.1 K/W over the sink
+  air: {conductivity: 1000, density: .inf, specific_heat: .inf}
+stack:
+  - {layer: DIE, material: silicon, thickness: 0.15, datum: true}
+  - layer: SPREADER
+    material: copper
+    thickness: 1.0
+    on: DIE
+    interface: [{face: bottom, material: tim, thickness: 0.02}]
+  - {layer: SINK, material: copper, thickness: 6.9, on: SPREADER}
+  - layer: AMBIENT
+    material: air
+    thickness: 1
+    on: SINK
+    interface: [{face: bottom, material: convection, thickness: 1.0}]
+voltage_domains:
+  VDD: {nominal: 1, matching: "**"}
+clock_domains:
+  CLK: {nominal: 1e+09, matching: "**"}
+power_models:
+  ev6_unit: {file: power_models/ev6.yaml}
+  passive: {file: power_models/passive.yaml}
+tree:
+  - socket: EV6
+    power_model: ev6_unit
+    contains:
+      - {block: L2_left, activity: L2_left}
+      - {block: L2, activity: L2}
+      - {block: L2_right, activity: L2_right}
+      - {block: Icache, activity: Icache}
+      - {block: Dcache, activity: Dcache}
+      - {block: Bpred_0, activity: Bpred_0}
+      - {block: Bpred_1, activity: Bpred_1}
+      - {block: Bpred_2, activity: Bpred_2}
+      - {block: DTB_0, activity: DTB_0}
+      - {block: DTB_1, activity: DTB_1}
+      - {block: DTB_2, activity: DTB_2}
+      - {block: FPAdd_0, activity: FPAdd_0}
+      - {block: FPAdd_1, activity: FPAdd_1}
+      - {block: FPReg_0, activity: FPReg_0}
+      - {block: FPReg_1, activity: FPReg_1}
+      - {block: FPReg_2, activity: FPReg_2}
+      - {block: FPReg_3, activity: FPReg_3}
+      - {block: FPMul_0, activity: FPMul_0}
+      - {block: FPMul_1, activity: FPMul_1}
+      - {block: FPMap_0, activity: FPMap_0}
+      - {block: FPMap_1, activity: FPMap_1}
+      - {block: IntMap, activity: IntMap}
+      - {block: IntQ, activity: IntQ}
+      - {block: IntReg_0, activity: IntReg_0}
+      - {block: IntReg_1, activity: IntReg_1}
+      - {block: IntExec, activity: IntExec}
+      - {block: FPQ, activity: FPQ}
+      - {block: LdStQ, activity: LdStQ}
+      - {block: ITB_0, activity: ITB_0}
+      - {block: ITB_1, activity: ITB_1}
+  - socket: SPREADER
+    power_model: passive
+    contains:
+      - {block: SP_L2_left}
+      - {block: SP_L2}
+      - {block: SP_L2_right}
+      - {block: SP_Icache}
+      - {block: SP_Dcache}
+      - {block: SP_Bpred_0}
+      - {block: SP_Bpred_1}
+      - {block: SP_Bpred_2}
+      - {block: SP_DTB_0}
+      - {block: SP_DTB_1}
+      - {block: SP_DTB_2}
+      - {block: SP_FPAdd_0}
+      - {block: SP_FPAdd_1}
+      - {block: SP_FPReg_0}
+      - {block: SP_FPReg_1}
+      - {block: SP_FPReg_2}
+      - {block: SP_FPReg_3}
+      - {block: SP_FPMul_0}
+      - {block: SP_FPMul_1}
+      - {block: SP_FPMap_0}
+      - {block: SP_FPMap_1}
+      - {block: SP_IntMap}
+      - {block: SP_IntQ}
+      - {block: SP_IntReg_0}
+      - {block: SP_IntReg_1}
+      - {block: SP_IntExec}
+      - {block: SP_FPQ}
+      - {block: SP_LdStQ}
+      - {block: SP_ITB_0}
+      - {block: SP_ITB_1}
+      - {block: SP_N}
+      - {block: SP_S}
+      - {block: SP_E}
+      - {block: SP_W}
+      - {block: SP_NE}
+      - {block: SP_NW}
+      - {block: SP_SE}
+      - {block: SP_SW}
+  - socket: SINK
+    power_model: passive
+    contains:
+      - {block: SI_L2_left}
+      - {block: SI_L2}
+      - {block: SI_L2_right}
+      - {block: SI_Icache}
+      - {block: SI_Dcache}
+      - {block: SI_Bpred_0}
+      - {block: SI_Bpred_1}
+      - {block: SI_Bpred_2}
+      - {block: SI_DTB_0}
+      - {block: SI_DTB_1}
+      - {block: SI_DTB_2}
+      - {block: SI_FPAdd_0}
+      - {block: SI_FPAdd_1}
+      - {block: SI_FPReg_0}
+      - {block: SI_FPReg_1}
+      - {block: SI_FPReg_2}
+      - {block: SI_FPReg_3}
+      - {block: SI_FPMul_0}
+      - {block: SI_FPMul_1}
+      - {block: SI_FPMap_0}
+      - {block: SI_FPMap_1}
+      - {block: SI_IntMap}
+      - {block: SI_IntQ}
+      - {block: SI_IntReg_0}
+      - {block: SI_IntReg_1}
+      - {block: SI_IntExec}
+      - {block: SI_FPQ}
+      - {block: SI_LdStQ}
+      - {block: SI_ITB_0}
+      - {block: SI_ITB_1}
+      - {block: SR_N}
+      - {block: SR_S}
+      - {block: SR_E}
+      - {block: SR_W}
+      - {block: SR_NE}
+      - {block: SR_NW}
+      - {block: SR_SE}
+      - {block: SR_SW}
+      - {block: SI_N}
+      - {block: SI_S}
+      - {block: SI_E}
+      - {block: SI_W}
+      - {block: SI_NE}
+      - {block: SI_NW}
+      - {block: SI_SE}
+      - {block: SI_SW}

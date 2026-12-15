@@ -1,0 +1,12 @@
+# AI and agent files: kept in a separate private repository, never committed here.
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.agents/
+.claude/
+.dsh/
+.mcp.json
+ai-docs/
+
+# Local secrets.
+.env

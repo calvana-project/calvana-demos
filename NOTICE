@@ -1,0 +1,11 @@
+Calvana
+Copyright (c) 2026 gv.bambini@gmail.com
+
+This repository is under the Apache License 2.0 (LICENSE), except for the files that derive
+from other projects, which keep their own licences:
+
+demos/hotspot-ev6/
+    Everything in this folder except demo.jl derives from HotSpot's examples/example1
+    (https://github.com/uvahotspot/HotSpot), Copyright (c) 2003-2015, and is distributed
+    under HotSpot's licence, reproduced in demos/hotspot-ev6/LICENSE. source/ holds
+    HotSpot's files unmodified; the other files are converted from them.

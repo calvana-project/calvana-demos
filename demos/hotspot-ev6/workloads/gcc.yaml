@@ -1,0 +1,34 @@
+# HotSpot's gcc.ptrace: each unit's power in W, a row every 10 ms, as the CMOS model's
+# pact. One Sequence per unit.
+type: trace
+data:
+  L2_left: data/L2_left.csv
+  L2: data/L2.csv
+  L2_right: data/L2_right.csv
+  Icache: data/Icache.csv
+  Dcache: data/Dcache.csv
+  Bpred_0: data/Bpred_0.csv
+  Bpred_1: data/Bpred_1.csv
+  Bpred_2: data/Bpred_2.csv
+  DTB_0: data/DTB_0.csv
+  DTB_1: data/DTB_1.csv
+  DTB_2: data/DTB_2.csv
+  FPAdd_0: data/FPAdd_0.csv
+  FPAdd_1: data/FPAdd_1.csv
+  FPReg_0: data/FPReg_0.csv
+  FPReg_1: data/FPReg_1.csv
+  FPReg_2: data/FPReg_2.csv
+  FPReg_3: data/FPReg_3.csv
+  FPMul_0: data/FPMul_0.csv
+  FPMul_1: data/FPMul_1.csv
+  FPMap_0: data/FPMap_0.csv
+  FPMap_1: data/FPMap_1.csv
+  IntMap: data/IntMap.csv
+  IntQ: data/IntQ.csv
+  IntReg_0: data/IntReg_0.csv
+  IntReg_1: data/IntReg_1.csv
+  IntExec: data/IntExec.csv
+  FPQ: data/FPQ.csv
+  LdStQ: data/LdStQ.csv
+  ITB_0: data/ITB_0.csv
+  ITB_1: data/ITB_1.csv

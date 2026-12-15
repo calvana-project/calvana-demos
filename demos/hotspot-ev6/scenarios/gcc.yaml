@@ -1,0 +1,39 @@
+# gcc on EV6: every unit replays its column of the trace, 1 s long.
+until: limit
+run:
+  dt: 1.0e-4
+  duration: 1.0
+  initial_temperature: 318.15
+workloads:
+  - workload: ../workloads/gcc.yaml
+    activities:
+      L2_left: {sequence: L2_left, idle: {ceq: 0}, at_end: restart}
+      L2: {sequence: L2, idle: {ceq: 0}, at_end: restart}
+      L2_right: {sequence: L2_right, idle: {ceq: 0}, at_end: restart}
+      Icache: {sequence: Icache, idle: {ceq: 0}, at_end: restart}
+      Dcache: {sequence: Dcache, idle: {ceq: 0}, at_end: restart}
+      Bpred_0: {sequence: Bpred_0, idle: {ceq: 0}, at_end: restart}
+      Bpred_1: {sequence: Bpred_1, idle: {ceq: 0}, at_end: restart}
+      Bpred_2: {sequence: Bpred_2, idle: {ceq: 0}, at_end: restart}
+      DTB_0: {sequence: DTB_0, idle: {ceq: 0}, at_end: restart}
+      DTB_1: {sequence: DTB_1, idle: {ceq: 0}, at_end: restart}
+      DTB_2: {sequence: DTB_2, idle: {ceq: 0}, at_end: restart}
+      FPAdd_0: {sequence: FPAdd_0, idle: {ceq: 0}, at_end: restart}
+      FPAdd_1: {sequence: FPAdd_1, idle: {ceq: 0}, at_end: restart}
+      FPReg_0: {sequence: FPReg_0, idle: {ceq: 0}, at_end: restart}
+      FPReg_1: {sequence: FPReg_1, idle: {ceq: 0}, at_end: restart}
+      FPReg_2: {sequence: FPReg_2, idle: {ceq: 0}, at_end: restart}
+      FPReg_3: {sequence: FPReg_3, idle: {ceq: 0}, at_end: restart}
+      FPMul_0: {sequence: FPMul_0, idle: {ceq: 0}, at_end: restart}
+      FPMul_1: {sequence: FPMul_1, idle: {ceq: 0}, at_end: restart}
+      FPMap_0: {sequence: FPMap_0, idle: {ceq: 0}, at_end: restart}
+      FPMap_1: {sequence: FPMap_1, idle: {ceq: 0}, at_end: restart}
+      IntMap: {sequence: IntMap, idle: {ceq: 0}, at_end: restart}
+      IntQ: {sequence: IntQ, idle: {ceq: 0}, at_end: restart}
+      IntReg_0: {sequence: IntReg_0, idle: {ceq: 0}, at_end: restart}
+      IntReg_1: {sequence: IntReg_1, idle: {ceq: 0}, at_end: restart}
+      IntExec: {sequence: IntExec, idle: {ceq: 0}, at_end: restart}
+      FPQ: {sequence: FPQ, idle: {ceq: 0}, at_end: restart}
+      LdStQ: {sequence: LdStQ, idle: {ceq: 0}, at_end: restart}
+      ITB_0: {sequence: ITB_0, idle: {ceq: 0}, at_end: restart}
+      ITB_1: {sequence: ITB_1, idle: {ceq: 0}, at_end: restart}

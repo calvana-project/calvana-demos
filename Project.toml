@@ -1,0 +1,7 @@
+[deps]
+CalvanaEngine = "731df680-296a-4b94-872a-40f77719e871"
+CalvanaPlots = "7f3815ab-7af1-4494-9db3-3cc3d3c88685"
+GLMakie = "e9467ef8-e4e7-5192-8a1a-b1aee30e663a"
+
+[compat]
+julia = "1.12"

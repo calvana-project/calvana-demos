@@ -1,0 +1,129 @@
+# Where EV6's units sit, in mm: the die at the centre of the spreader and the sink. As in
+# HotSpot's block model, the spreader and the sink each have a piece under every unit of the
+# die (SP_, SI_); around the die, the spreader has four sides and four corners, and the sink
+# eight pieces under those (SR_) and eight more around the spreader.
+floorplan:
+  - {layer: AMBIENT, extent: [0, 0, 60, 60]}
+  - layer: SINK
+    extent: [0, 0, 60, 60]
+    contains:
+      - {path: /SINK/SI_L2_left, footprint: [22, 31.8, 26.9, 38]}
+      - {path: /SINK/SI_L2, footprint: [22, 22, 38, 31.8]}
+      - {path: /SINK/SI_L2_right, footprint: [33.1, 31.8, 38, 38]}
+      - {path: /SINK/SI_Icache, footprint: [26.9, 31.8, 30, 34.4]}
+      - {path: /SINK/SI_Dcache, footprint: [30, 31.8, 33.1, 34.4]}
+      - {path: /SINK/SI_Bpred_0, footprint: [26.9, 34.4, 27.933, 35.1]}
+      - {path: /SINK/SI_Bpred_1, footprint: [27.933, 34.4, 28.966, 35.1]}
+      - {path: /SINK/SI_Bpred_2, footprint: [28.967, 34.4, 30, 35.1]}
+      - {path: /SINK/SI_DTB_0, footprint: [30, 34.4, 31.033, 35.1]}
+      - {path: /SINK/SI_DTB_1, footprint: [31.033, 34.4, 32.066, 35.1]}
+      - {path: /SINK/SI_DTB_2, footprint: [32.067, 34.4, 33.1, 35.1]}
+      - {path: /SINK/SI_FPAdd_0, footprint: [26.9, 35.1, 28, 36]}
+      - {path: /SINK/SI_FPAdd_1, footprint: [28, 35.1, 29.1, 36]}
+      - {path: /SINK/SI_FPReg_0, footprint: [26.9, 36, 27.45, 36.38]}
+      - {path: /SINK/SI_FPReg_1, footprint: [27.45, 36, 28, 36.38]}
+      - {path: /SINK/SI_FPReg_2, footprint: [28, 36, 28.55, 36.38]}
+      - {path: /SINK/SI_FPReg_3, footprint: [28.55, 36, 29.1, 36.38]}
+      - {path: /SINK/SI_FPMul_0, footprint: [26.9, 36.38, 28, 37.33]}
+      - {path: /SINK/SI_FPMul_1, footprint: [28, 36.38, 29.1, 37.33]}
+      - {path: /SINK/SI_FPMap_0, footprint: [26.9, 37.33, 28, 38]}
+      - {path: /SINK/SI_FPMap_1, footprint: [28, 37.33, 29.1, 38]}
+      - {path: /SINK/SI_IntMap, footprint: [29.1, 36.65, 30, 38]}
+      - {path: /SINK/SI_IntQ, footprint: [30, 36.65, 31.3, 38]}
+      - {path: /SINK/SI_IntReg_0, footprint: [31.3, 37.33, 32.2, 38]}
+      - {path: /SINK/SI_IntReg_1, footprint: [32.2, 37.33, 33.1, 38]}
+      - {path: /SINK/SI_IntExec, footprint: [31.3, 35.1, 33.1, 37.33]}
+      - {path: /SINK/SI_FPQ, footprint: [29.1, 35.1, 30, 36.65]}
+      - {path: /SINK/SI_LdStQ, footprint: [30, 35.7, 31.3, 36.65]}
+      - {path: /SINK/SI_ITB_0, footprint: [30, 35.1, 30.65, 35.7]}
+      - {path: /SINK/SI_ITB_1, footprint: [30.65, 35.1, 31.3, 35.7]}
+      - {path: /SINK/SR_N, footprint: [22, 38, 38, 45]}
+      - {path: /SINK/SR_S, footprint: [22, 15, 38, 22]}
+      - {path: /SINK/SR_E, footprint: [38, 22, 45, 38]}
+      - {path: /SINK/SR_W, footprint: [15, 22, 22, 38]}
+      - {path: /SINK/SR_NE, footprint: [38, 38, 45, 45]}
+      - {path: /SINK/SR_NW, footprint: [15, 38, 22, 45]}
+      - {path: /SINK/SR_SE, footprint: [38, 15, 45, 22]}
+      - {path: /SINK/SR_SW, footprint: [15, 15, 22, 22]}
+      - {path: /SINK/SI_N, footprint: [15, 45, 45, 60]}
+      - {path: /SINK/SI_S, footprint: [15, 0, 45, 15]}
+      - {path: /SINK/SI_E, footprint: [45, 15, 60, 45]}
+      - {path: /SINK/SI_W, footprint: [0, 15, 15, 45]}
+      - {path: /SINK/SI_NE, footprint: [45, 45, 60, 60]}
+      - {path: /SINK/SI_NW, footprint: [0, 45, 15, 60]}
+      - {path: /SINK/SI_SE, footprint: [45, 0, 60, 15]}
+      - {path: /SINK/SI_SW, footprint: [0, 0, 15, 15]}
+  - layer: SPREADER
+    extent: [15, 15, 45, 45]
+    contains:
+      - {path: /SPREADER/SP_L2_left, footprint: [22, 31.8, 26.9, 38]}
+      - {path: /SPREADER/SP_L2, footprint: [22, 22, 38, 31.8]}
+      - {path: /SPREADER/SP_L2_right, footprint: [33.1, 31.8, 38, 38]}
+      - {path: /SPREADER/SP_Icache, footprint: [26.9, 31.8, 30, 34.4]}
+      - {path: /SPREADER/SP_Dcache, footprint: [30, 31.8, 33.1, 34.4]}
+      - {path: /SPREADER/SP_Bpred_0, footprint: [26.9, 34.4, 27.933, 35.1]}
+      - {path: /SPREADER/SP_Bpred_1, footprint: [27.933, 34.4, 28.966, 35.1]}
+      - {path: /SPREADER/SP_Bpred_2, footprint: [28.967, 34.4, 30, 35.1]}
+      - {path: /SPREADER/SP_DTB_0, footprint: [30, 34.4, 31.033, 35.1]}
+      - {path: /SPREADER/SP_DTB_1, footprint: [31.033, 34.4, 32.066, 35.1]}
+      - {path: /SPREADER/SP_DTB_2, footprint: [32.067, 34.4, 33.1, 35.1]}
+      - {path: /SPREADER/SP_FPAdd_0, footprint: [26.9, 35.1, 28, 36]}
+      - {path: /SPREADER/SP_FPAdd_1, footprint: [28, 35.1, 29.1, 36]}
+      - {path: /SPREADER/SP_FPReg_0, footprint: [26.9, 36, 27.45, 36.38]}
+      - {path: /SPREADER/SP_FPReg_1, footprint: [27.45, 36, 28, 36.38]}
+      - {path: /SPREADER/SP_FPReg_2, footprint: [28, 36, 28.55, 36.38]}
+      - {path: /SPREADER/SP_FPReg_3, footprint: [28.55, 36, 29.1, 36.38]}
+      - {path: /SPREADER/SP_FPMul_0, footprint: [26.9, 36.38, 28, 37.33]}
+      - {path: /SPREADER/SP_FPMul_1, footprint: [28, 36.38, 29.1, 37.33]}
+      - {path: /SPREADER/SP_FPMap_0, footprint: [26.9, 37.33, 28, 38]}
+      - {path: /SPREADER/SP_FPMap_1, footprint: [28, 37.33, 29.1, 38]}
+      - {path: /SPREADER/SP_IntMap, footprint: [29.1, 36.65, 30, 38]}
+      - {path: /SPREADER/SP_IntQ, footprint: [30, 36.65, 31.3, 38]}
+      - {path: /SPREADER/SP_IntReg_0, footprint: [31.3, 37.33, 32.2, 38]}
+      - {path: /SPREADER/SP_IntReg_1, footprint: [32.2, 37.33, 33.1, 38]}
+      - {path: /SPREADER/SP_IntExec, footprint: [31.3, 35.1, 33.1, 37.33]}
+      - {path: /SPREADER/SP_FPQ, footprint: [29.1, 35.1, 30, 36.65]}
+      - {path: /SPREADER/SP_LdStQ, footprint: [30, 35.7, 31.3, 36.65]}
+      - {path: /SPREADER/SP_ITB_0, footprint: [30, 35.1, 30.65, 35.7]}
+      - {path: /SPREADER/SP_ITB_1, footprint: [30.65, 35.1, 31.3, 35.7]}
+      - {path: /SPREADER/SP_N, footprint: [22, 38, 38, 45]}
+      - {path: /SPREADER/SP_S, footprint: [22, 15, 38, 22]}
+      - {path: /SPREADER/SP_E, footprint: [38, 22, 45, 38]}
+      - {path: /SPREADER/SP_W, footprint: [15, 22, 22, 38]}
+      - {path: /SPREADER/SP_NE, footprint: [38, 38, 45, 45]}
+      - {path: /SPREADER/SP_NW, footprint: [15, 38, 22, 45]}
+      - {path: /SPREADER/SP_SE, footprint: [38, 15, 45, 22]}
+      - {path: /SPREADER/SP_SW, footprint: [15, 15, 22, 22]}
+  - layer: DIE
+    extent: [22, 22, 38, 38]
+    contains:
+      - {path: /EV6/L2_left, footprint: [22, 31.8, 26.9, 38]}
+      - {path: /EV6/L2, footprint: [22, 22, 38, 31.8]}
+      - {path: /EV6/L2_right, footprint: [33.1, 31.8, 38, 38]}
+      - {path: /EV6/Icache, footprint: [26.9, 31.8, 30, 34.4]}
+      - {path: /EV6/Dcache, footprint: [30, 31.8, 33.1, 34.4]}
+      - {path: /EV6/Bpred_0, footprint: [26.9, 34.4, 27.933, 35.1]}
+      - {path: /EV6/Bpred_1, footprint: [27.933, 34.4, 28.966, 35.1]}
+      - {path: /EV6/Bpred_2, footprint: [28.967, 34.4, 30, 35.1]}
+      - {path: /EV6/DTB_0, footprint: [30, 34.4, 31.033, 35.1]}
+      - {path: /EV6/DTB_1, footprint: [31.033, 34.4, 32.066, 35.1]}
+      - {path: /EV6/DTB_2, footprint: [32.067, 34.4, 33.1, 35.1]}
+      - {path: /EV6/FPAdd_0, footprint: [26.9, 35.1, 28, 36]}
+      - {path: /EV6/FPAdd_1, footprint: [28, 35.1, 29.1, 36]}
+      - {path: /EV6/FPReg_0, footprint: [26.9, 36, 27.45, 36.38]}
+      - {path: /EV6/FPReg_1, footprint: [27.45, 36, 28, 36.38]}
+      - {path: /EV6/FPReg_2, footprint: [28, 36, 28.55, 36.38]}
+      - {path: /EV6/FPReg_3, footprint: [28.55, 36, 29.1, 36.38]}
+      - {path: /EV6/FPMul_0, footprint: [26.9, 36.38, 28, 37.33]}
+      - {path: /EV6/FPMul_1, footprint: [28, 36.38, 29.1, 37.33]}
+      - {path: /EV6/FPMap_0, footprint: [26.9, 37.33, 28, 38]}
+      - {path: /EV6/FPMap_1, footprint: [28, 37.33, 29.1, 38]}
+      - {path: /EV6/IntMap, footprint: [29.1, 36.65, 30, 38]}
+      - {path: /EV6/IntQ, footprint: [30, 36.65, 31.3, 38]}
+      - {path: /EV6/IntReg_0, footprint: [31.3, 37.33, 32.2, 38]}
+      - {path: /EV6/IntReg_1, footprint: [32.2, 37.33, 33.1, 38]}
+      - {path: /EV6/IntExec, footprint: [31.3, 35.1, 33.1, 37.33]}
+      - {path: /EV6/FPQ, footprint: [29.1, 35.1, 30, 36.65]}
+      - {path: /EV6/LdStQ, footprint: [30, 35.7, 31.3, 36.65]}
+      - {path: /EV6/ITB_0, footprint: [30, 35.1, 30.65, 35.7]}
+      - {path: /EV6/ITB_1, footprint: [30.65, 35.1, 31.3, 35.7]}
