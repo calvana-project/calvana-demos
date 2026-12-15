@@ -12,9 +12,9 @@ using CalvanaEngine.Vocabulary: ActivityName, declared_symbols
 """
     ev6(; show=true)
 
-Run HotSpot's EV6 on gcc and return the run: start from the steady state at the trace's mean
-power, as HotSpot does, then replay the trace once, 1 s. With `show`, open the chip in 3D and
-the run's figures.
+Run HotSpot's EV6 on gcc and return the run: start from the steady state at the trace's
+mean power, as HotSpot does, then replay the trace once, 1 s. With `show`, open the chip in
+3D and the run's figures.
 """
 function ev6(; show=true)
     folder = @__DIR__
