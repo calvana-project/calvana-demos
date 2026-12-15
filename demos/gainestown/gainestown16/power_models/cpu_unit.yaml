@@ -1,0 +1,5 @@
+# A unit's power is its switched capacitance, which the SYNTHETIC workload's value
+# tables give for each step, at the cores' voltage and clock: P = V² F C_eq. No
+# leakage.
+dynamic: {type: cmos_dynamic}
+static: {type: no_static}

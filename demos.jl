@@ -15,12 +15,16 @@
 using CalvanaEngine, CalvanaPlots, GLMakie
 
 include(joinpath(@__DIR__, "demos", "Showcase.jl"))
+include(joinpath(@__DIR__, "demos", "formats", "HotSpotFormat.jl"))
 include(joinpath(@__DIR__, "demos", "hotspot", "HotSpot.jl"))
+include(joinpath(@__DIR__, "demos", "gainestown", "Gainestown.jl"))
+include(joinpath(@__DIR__, "demos", "hotgauge", "HotGauge.jl"))
+include(joinpath(@__DIR__, "demos", "tap25d", "TAP25D.jl"))
 
-using .HotSpot
+using .HotSpot, .Gainestown, .HotGauge, .TAP25D
 
 """The sources of demos, each a module whose `DEMOS` are its demos."""
-const SOURCES = (HotSpot,)
+const SOURCES = (HotSpot, Gainestown, HotGauge, TAP25D)
 
 """Run every demo once without windows, so that showing them later starts at once."""
 function warmup()

@@ -1,0 +1,3 @@
+# The rims of the chiplets' microbump rings, drawing no power.
+dynamic: {type: no_dynamic}
+static: {type: no_static}

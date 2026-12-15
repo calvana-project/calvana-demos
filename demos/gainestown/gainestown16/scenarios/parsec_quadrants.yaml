@@ -1,0 +1,409 @@
+# SYNTHETIC activity shaped like PARSEC programs, not a run of PARSEC. Each unit
+# follows its core's steps, valued by its own table. 2.0 s from the ambient.
+# Level :density: a core running a thread draws on average the measured power
+# density of a 45 nm Core i7 920 over PARSEC, 60.4 W on its 263 mm² die.
+until: limit
+run:
+  dt: 0.0001
+  duration: 2.0
+  initial_temperature: 318.15
+workloads:
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/BP.yaml
+    activities:
+      C_0_BP: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_BP: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_BP: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_BP: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_BP: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_BP: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_BP: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_BP: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_BP: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_BP: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_BP: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_BP: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_BP: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_BP: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_BP: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_BP: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/BTB.yaml
+    activities:
+      C_0_BTB: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_BTB: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_BTB: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_BTB: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_BTB: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_BTB: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_BTB: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_BTB: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_BTB: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_BTB: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_BTB: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_BTB: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_BTB: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_BTB: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_BTB: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_BTB: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/CALU.yaml
+    activities:
+      C_0_CALU: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_CALU: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_CALU: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_CALU: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_CALU: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_CALU: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_CALU: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_CALU: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_CALU: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_CALU: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_CALU: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_CALU: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_CALU: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_CALU: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_CALU: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_CALU: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/DC.yaml
+    activities:
+      C_0_DC: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_DC: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_DC: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_DC: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_DC: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_DC: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_DC: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_DC: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_DC: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_DC: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_DC: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_DC: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_DC: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_DC: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_DC: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_DC: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/FPIW.yaml
+    activities:
+      C_0_FPIW: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_FPIW: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_FPIW: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_FPIW: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_FPIW: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_FPIW: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_FPIW: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_FPIW: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_FPIW: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_FPIW: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_FPIW: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_FPIW: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_FPIW: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_FPIW: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_FPIW: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_FPIW: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/FPRF.yaml
+    activities:
+      C_0_FPRF: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_FPRF: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_FPRF: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_FPRF: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_FPRF: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_FPRF: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_FPRF: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_FPRF: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_FPRF: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_FPRF: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_FPRF: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_FPRF: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_FPRF: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_FPRF: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_FPRF: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_FPRF: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/FPU.yaml
+    activities:
+      C_0_FPU: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_FPU: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_FPU: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_FPU: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_FPU: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_FPU: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_FPU: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_FPU: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_FPU: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_FPU: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_FPU: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_FPU: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_FPU: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_FPU: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_FPU: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_FPU: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/IALU.yaml
+    activities:
+      C_0_IALU: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_IALU: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_IALU: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_IALU: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_IALU: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_IALU: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_IALU: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_IALU: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_IALU: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_IALU: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_IALU: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_IALU: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_IALU: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_IALU: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_IALU: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_IALU: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/IB.yaml
+    activities:
+      C_0_IB: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_IB: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_IB: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_IB: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_IB: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_IB: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_IB: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_IB: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_IB: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_IB: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_IB: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_IB: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_IB: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_IB: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_IB: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_IB: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/IC.yaml
+    activities:
+      C_0_IC: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_IC: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_IC: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_IC: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_IC: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_IC: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_IC: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_IC: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_IC: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_IC: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_IC: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_IC: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_IC: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_IC: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_IC: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_IC: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/ID.yaml
+    activities:
+      C_0_ID: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_ID: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_ID: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_ID: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_ID: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_ID: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_ID: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_ID: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_ID: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_ID: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_ID: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_ID: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_ID: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_ID: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_ID: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_ID: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/IRF.yaml
+    activities:
+      C_0_IRF: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_IRF: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_IRF: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_IRF: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_IRF: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_IRF: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_IRF: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_IRF: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_IRF: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_IRF: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_IRF: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_IRF: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_IRF: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_IRF: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_IRF: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_IRF: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/IW.yaml
+    activities:
+      C_0_IW: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_IW: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_IW: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_IW: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_IW: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_IW: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_IW: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_IW: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_IW: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_IW: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_IW: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_IW: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_IW: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_IW: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_IW: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_IW: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/L2.yaml
+    activities:
+      C_0_L2: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_L2: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_L2: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_L2: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_L2: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_L2: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_L2: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_L2: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_L2: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_L2: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_L2: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_L2: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_L2: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_L2: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_L2: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_L2: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/LQ.yaml
+    activities:
+      C_0_LQ: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_LQ: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_LQ: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_LQ: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_LQ: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_LQ: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_LQ: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_LQ: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_LQ: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_LQ: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_LQ: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_LQ: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_LQ: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_LQ: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_LQ: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_LQ: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/MMU.yaml
+    activities:
+      C_0_MMU: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_MMU: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_MMU: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_MMU: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_MMU: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_MMU: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_MMU: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_MMU: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_MMU: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_MMU: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_MMU: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_MMU: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_MMU: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_MMU: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_MMU: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_MMU: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/Other.yaml
+    activities:
+      C_0_Other: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_Other: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_Other: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_Other: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_Other: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_Other: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_Other: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_Other: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_Other: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_Other: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_Other: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_Other: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_Other: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_Other: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_Other: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_Other: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/RBB.yaml
+    activities:
+      C_0_RBB: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_RBB: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_RBB: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_RBB: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_RBB: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_RBB: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_RBB: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_RBB: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_RBB: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_RBB: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_RBB: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_RBB: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_RBB: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_RBB: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_RBB: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_RBB: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/REN.yaml
+    activities:
+      C_0_REN: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_REN: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_REN: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_REN: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_REN: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_REN: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_REN: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_REN: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_REN: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_REN: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_REN: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_REN: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_REN: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_REN: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_REN: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_REN: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/ROB.yaml
+    activities:
+      C_0_ROB: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_ROB: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_ROB: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_ROB: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_ROB: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_ROB: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_ROB: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_ROB: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_ROB: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_ROB: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_ROB: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_ROB: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_ROB: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_ROB: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_ROB: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_ROB: {sequence: C_15, idle: idle, at_end: restart}
+  - workload: ../workloads/parsec_quadrants.yaml
+    values: ../workloads/values/SQ.yaml
+    activities:
+      C_0_SQ: {sequence: C_0, idle: idle, at_end: restart}
+      C_1_SQ: {sequence: C_1, idle: idle, at_end: restart}
+      C_2_SQ: {sequence: C_2, idle: idle, at_end: restart}
+      C_3_SQ: {sequence: C_3, idle: idle, at_end: restart}
+      C_4_SQ: {sequence: C_4, idle: idle, at_end: restart}
+      C_5_SQ: {sequence: C_5, idle: idle, at_end: restart}
+      C_6_SQ: {sequence: C_6, idle: idle, at_end: restart}
+      C_7_SQ: {sequence: C_7, idle: idle, at_end: restart}
+      C_8_SQ: {sequence: C_8, idle: idle, at_end: restart}
+      C_9_SQ: {sequence: C_9, idle: idle, at_end: restart}
+      C_10_SQ: {sequence: C_10, idle: idle, at_end: restart}
+      C_11_SQ: {sequence: C_11, idle: idle, at_end: restart}
+      C_12_SQ: {sequence: C_12, idle: idle, at_end: restart}
+      C_13_SQ: {sequence: C_13, idle: idle, at_end: restart}
+      C_14_SQ: {sequence: C_14, idle: idle, at_end: restart}
+      C_15_SQ: {sequence: C_15, idle: idle, at_end: restart}

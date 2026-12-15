@@ -1,0 +1,70 @@
+# SYNTHETIC activity shaped like PARSEC programs, not a run of PARSEC, written by
+# demos/gainestown/convert.jl from the characterisations cited in
+# demos/gainestown/parsec.jl. Each core's steps, a Label and its length in s;
+# each unit's value table, in values/, gives each Label's switched capacitance.
+type: trace
+data:
+  C_0: data/C_0.csv
+  C_1: data/C_1.csv
+  C_2: data/C_2.csv
+  C_3: data/C_3.csv
+  C_4: data/C_4.csv
+  C_5: data/C_5.csv
+  C_6: data/C_6.csv
+  C_7: data/C_7.csv
+  C_8: data/C_8.csv
+  C_9: data/C_9.csv
+  C_10: data/C_10.csv
+  C_11: data/C_11.csv
+  C_12: data/C_12.csv
+  C_13: data/C_13.csv
+  C_14: data/C_14.csv
+  C_15: data/C_15.csv
+  C_16: data/C_16.csv
+  C_17: data/C_17.csv
+  C_18: data/C_18.csv
+  C_19: data/C_19.csv
+  C_20: data/C_20.csv
+  C_21: data/C_21.csv
+  C_22: data/C_22.csv
+  C_23: data/C_23.csv
+  C_24: data/C_24.csv
+  C_25: data/C_25.csv
+  C_26: data/C_26.csv
+  C_27: data/C_27.csv
+  C_28: data/C_28.csv
+  C_29: data/C_29.csv
+  C_30: data/C_30.csv
+  C_31: data/C_31.csv
+  C_32: data/C_32.csv
+  C_33: data/C_33.csv
+  C_34: data/C_34.csv
+  C_35: data/C_35.csv
+  C_36: data/C_36.csv
+  C_37: data/C_37.csv
+  C_38: data/C_38.csv
+  C_39: data/C_39.csv
+  C_40: data/C_40.csv
+  C_41: data/C_41.csv
+  C_42: data/C_42.csv
+  C_43: data/C_43.csv
+  C_44: data/C_44.csv
+  C_45: data/C_45.csv
+  C_46: data/C_46.csv
+  C_47: data/C_47.csv
+  C_48: data/C_48.csv
+  C_49: data/C_49.csv
+  C_50: data/C_50.csv
+  C_51: data/C_51.csv
+  C_52: data/C_52.csv
+  C_53: data/C_53.csv
+  C_54: data/C_54.csv
+  C_55: data/C_55.csv
+  C_56: data/C_56.csv
+  C_57: data/C_57.csv
+  C_58: data/C_58.csv
+  C_59: data/C_59.csv
+  C_60: data/C_60.csv
+  C_61: data/C_61.csv
+  C_62: data/C_62.csv
+  C_63: data/C_63.csv

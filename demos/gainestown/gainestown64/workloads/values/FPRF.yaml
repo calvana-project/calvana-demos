@@ -1,0 +1,16 @@
+values:
+  blackscholes: {ceq: 5.69337e-12}
+  blackscholes_serial: {ceq: 5.69337e-12}
+  canneal: {ceq: 2.7322e-12}
+  canneal_serial: {ceq: 2.7322e-12}
+  idle: {ceq: 6.99265e-13}
+  streamcluster: {ceq: 3.81964e-12}
+  streamcluster_serial: {ceq: 3.81964e-12}
+  swaptions: {ceq: 5.77047e-12}
+  swaptions_serial: {ceq: 5.77047e-12}
+  x264_1: {ceq: 5.11086e-12}
+  x264_2: {ceq: 4.27919e-12}
+  x264_3: {ceq: 4.59202e-12}
+  x264_4: {ceq: 5.00404e-12}
+  x264_5: {ceq: 4.45468e-12}
+  x264_serial: {ceq: 5.11086e-12}

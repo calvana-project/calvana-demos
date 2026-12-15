@@ -1,0 +1,18 @@
+# Every chiplet draws its constant power, from the ambient of HotSpot's default
+# configuration.
+until: limit
+run:
+  dt: 0.01
+  duration: 1.0
+  initial_temperature: 318.15
+workloads:
+  - workload: ../workloads/constant.yaml
+    activities:
+      CPU0: {sequence: CPU0, idle: {ceq: 0}, at_end: restart}
+      CPU1: {sequence: CPU1, idle: {ceq: 0}, at_end: restart}
+      CPU2: {sequence: CPU2, idle: {ceq: 0}, at_end: restart}
+      CPU3: {sequence: CPU3, idle: {ceq: 0}, at_end: restart}
+      DRAM0: {sequence: DRAM0, idle: {ceq: 0}, at_end: restart}
+      DRAM1: {sequence: DRAM1, idle: {ceq: 0}, at_end: restart}
+      DRAM2: {sequence: DRAM2, idle: {ceq: 0}, at_end: restart}
+      DRAM3: {sequence: DRAM3, idle: {ceq: 0}, at_end: restart}

@@ -1,0 +1,4690 @@
+# HotSniper's 64-core chip: eight rows of eight cores of its Gainestown (Xeon
+# X5550-like) core, each 4.31 mm × 2.08 mm of 21 units, on a 34.48 mm × 16.64
+# mm die under an interface, a copper spreader and a copper heatsink, cooled
+# to an ambient of 318.15 K. HotSniper runs it in HotSpot's grid model; here,
+# as every chip of this source, in HotSpot's block model. Each unit is a Block
+# running an Activity of its own, fed by a SYNTHETIC PARSEC-shaped workload.
+# Converted from HotSniper's files by demos/formats/HotSpotFormat.jl. Lengths in mm.
+# HotSniper's MIT licence, in demos/gainestown/LICENSE-HotSniper, and HotSpot's
+# licence, in demos/gainestown/LICENSE-HotSpot, cover this file.
+vocabulary:
+  voltage_domains: [VDD]
+  clock_domains: [CLK]
+  power_models: [cpu_unit, passive]
+  activities: [C_0_FPU, C_0_RBB, C_0_REN, C_0_MMU, C_0_Other, C_0_IW, C_0_FPIW, C_0_ROB, C_0_IRF, C_0_FPRF, C_0_CALU, C_0_IALU, C_0_BTB, C_0_BP, C_0_LQ, C_0_SQ, C_0_DC, C_0_ID, C_0_IB, C_0_IC, C_0_L2, C_1_FPU, C_1_RBB, C_1_REN, C_1_MMU, C_1_Other, C_1_IW, C_1_FPIW, C_1_ROB, C_1_IRF, C_1_FPRF, C_1_CALU, C_1_IALU, C_1_BTB, C_1_BP, C_1_LQ, C_1_SQ, C_1_DC, C_1_ID, C_1_IB, C_1_IC, C_1_L2, C_2_FPU, C_2_RBB, C_2_REN, C_2_MMU, C_2_Other, C_2_IW, C_2_FPIW, C_2_ROB, C_2_IRF, C_2_FPRF, C_2_CALU, C_2_IALU, C_2_BTB, C_2_BP, C_2_LQ, C_2_SQ, C_2_DC, C_2_ID, C_2_IB, C_2_IC, C_2_L2, C_3_FPU, C_3_RBB, C_3_REN, C_3_MMU, C_3_Other, C_3_IW, C_3_FPIW, C_3_ROB, C_3_IRF, C_3_FPRF, C_3_CALU, C_3_IALU, C_3_BTB, C_3_BP, C_3_LQ, C_3_SQ, C_3_DC, C_3_ID, C_3_IB, C_3_IC, C_3_L2, C_4_FPU, C_4_RBB, C_4_REN, C_4_MMU, C_4_Other, C_4_IW, C_4_FPIW, C_4_ROB, C_4_IRF, C_4_FPRF, C_4_CALU, C_4_IALU, C_4_BTB, C_4_BP, C_4_LQ, C_4_SQ, C_4_DC, C_4_ID, C_4_IB, C_4_IC, C_4_L2, C_5_FPU, C_5_RBB, C_5_REN, C_5_MMU, C_5_Other, C_5_IW, C_5_FPIW, C_5_ROB, C_5_IRF, C_5_FPRF, C_5_CALU, C_5_IALU, C_5_BTB, C_5_BP, C_5_LQ, C_5_SQ, C_5_DC, C_5_ID, C_5_IB, C_5_IC, C_5_L2, C_6_FPU, C_6_RBB, C_6_REN, C_6_MMU, C_6_Other, C_6_IW, C_6_FPIW, C_6_ROB, C_6_IRF, C_6_FPRF, C_6_CALU, C_6_IALU, C_6_BTB, C_6_BP, C_6_LQ, C_6_SQ, C_6_DC, C_6_ID, C_6_IB, C_6_IC, C_6_L2, C_7_FPU, C_7_RBB, C_7_REN, C_7_MMU, C_7_Other, C_7_IW, C_7_FPIW, C_7_ROB, C_7_IRF, C_7_FPRF, C_7_CALU, C_7_IALU, C_7_BTB, C_7_BP, C_7_LQ, C_7_SQ, C_7_DC, C_7_ID, C_7_IB, C_7_IC, C_7_L2, C_8_FPU, C_8_RBB, C_8_REN, C_8_MMU, C_8_Other, C_8_IW, C_8_FPIW, C_8_ROB, C_8_IRF, C_8_FPRF, C_8_CALU, C_8_IALU, C_8_BTB, C_8_BP, C_8_LQ, C_8_SQ, C_8_DC, C_8_ID, C_8_IB, C_8_IC, C_8_L2, C_9_FPU, C_9_RBB, C_9_REN, C_9_MMU, C_9_Other, C_9_IW, C_9_FPIW, C_9_ROB, C_9_IRF, C_9_FPRF, C_9_CALU, C_9_IALU, C_9_BTB, C_9_BP, C_9_LQ, C_9_SQ, C_9_DC, C_9_ID, C_9_IB, C_9_IC, C_9_L2, C_10_FPU, C_10_RBB, C_10_REN, C_10_MMU, C_10_Other, C_10_IW, C_10_FPIW, C_10_ROB, C_10_IRF, C_10_FPRF, C_10_CALU, C_10_IALU, C_10_BTB, C_10_BP, C_10_LQ, C_10_SQ, C_10_DC, C_10_ID, C_10_IB, C_10_IC, C_10_L2, C_11_FPU, C_11_RBB, C_11_REN, C_11_MMU, C_11_Other, C_11_IW, C_11_FPIW, C_11_ROB, C_11_IRF, C_11_FPRF, C_11_CALU, C_11_IALU, C_11_BTB, C_11_BP, C_11_LQ, C_11_SQ, C_11_DC, C_11_ID, C_11_IB, C_11_IC, C_11_L2, C_12_FPU, C_12_RBB, C_12_REN, C_12_MMU, C_12_Other, C_12_IW, C_12_FPIW, C_12_ROB, C_12_IRF, C_12_FPRF, C_12_CALU, C_12_IALU, C_12_BTB, C_12_BP, C_12_LQ, C_12_SQ, C_12_DC, C_12_ID, C_12_IB, C_12_IC, C_12_L2, C_13_FPU, C_13_RBB, C_13_REN, C_13_MMU, C_13_Other, C_13_IW, C_13_FPIW, C_13_ROB, C_13_IRF, C_13_FPRF, C_13_CALU, C_13_IALU, C_13_BTB, C_13_BP, C_13_LQ, C_13_SQ, C_13_DC, C_13_ID, C_13_IB, C_13_IC, C_13_L2, C_14_FPU, C_14_RBB, C_14_REN, C_14_MMU, C_14_Other, C_14_IW, C_14_FPIW, C_14_ROB, C_14_IRF, C_14_FPRF, C_14_CALU, C_14_IALU, C_14_BTB, C_14_BP, C_14_LQ, C_14_SQ, C_14_DC, C_14_ID, C_14_IB, C_14_IC, C_14_L2, C_15_FPU, C_15_RBB, C_15_REN, C_15_MMU, C_15_Other, C_15_IW, C_15_FPIW, C_15_ROB, C_15_IRF, C_15_FPRF, C_15_CALU, C_15_IALU, C_15_BTB, C_15_BP, C_15_LQ, C_15_SQ, C_15_DC, C_15_ID, C_15_IB, C_15_IC, C_15_L2, C_16_FPU, C_16_RBB, C_16_REN, C_16_MMU, C_16_Other, C_16_IW, C_16_FPIW, C_16_ROB, C_16_IRF, C_16_FPRF, C_16_CALU, C_16_IALU, C_16_BTB, C_16_BP, C_16_LQ, C_16_SQ, C_16_DC, C_16_ID, C_16_IB, C_16_IC, C_16_L2, C_17_FPU, C_17_RBB, C_17_REN, C_17_MMU, C_17_Other, C_17_IW, C_17_FPIW, C_17_ROB, C_17_IRF, C_17_FPRF, C_17_CALU, C_17_IALU, C_17_BTB, C_17_BP, C_17_LQ, C_17_SQ, C_17_DC, C_17_ID, C_17_IB, C_17_IC, C_17_L2, C_18_FPU, C_18_RBB, C_18_REN, C_18_MMU, C_18_Other, C_18_IW, C_18_FPIW, C_18_ROB, C_18_IRF, C_18_FPRF, C_18_CALU, C_18_IALU, C_18_BTB, C_18_BP, C_18_LQ, C_18_SQ, C_18_DC, C_18_ID, C_18_IB, C_18_IC, C_18_L2, C_19_FPU, C_19_RBB, C_19_REN, C_19_MMU, C_19_Other, C_19_IW, C_19_FPIW, C_19_ROB, C_19_IRF, C_19_FPRF, C_19_CALU, C_19_IALU, C_19_BTB, C_19_BP, C_19_LQ, C_19_SQ, C_19_DC, C_19_ID, C_19_IB, C_19_IC, C_19_L2, C_20_FPU, C_20_RBB, C_20_REN, C_20_MMU, C_20_Other, C_20_IW, C_20_FPIW, C_20_ROB, C_20_IRF, C_20_FPRF, C_20_CALU, C_20_IALU, C_20_BTB, C_20_BP, C_20_LQ, C_20_SQ, C_20_DC, C_20_ID, C_20_IB, C_20_IC, C_20_L2, C_21_FPU, C_21_RBB, C_21_REN, C_21_MMU, C_21_Other, C_21_IW, C_21_FPIW, C_21_ROB, C_21_IRF, C_21_FPRF, C_21_CALU, C_21_IALU, C_21_BTB, C_21_BP, C_21_LQ, C_21_SQ, C_21_DC, C_21_ID, C_21_IB, C_21_IC, C_21_L2, C_22_FPU, C_22_RBB, C_22_REN, C_22_MMU, C_22_Other, C_22_IW, C_22_FPIW, C_22_ROB, C_22_IRF, C_22_FPRF, C_22_CALU, C_22_IALU, C_22_BTB, C_22_BP, C_22_LQ, C_22_SQ, C_22_DC, C_22_ID, C_22_IB, C_22_IC, C_22_L2, C_23_FPU, C_23_RBB, C_23_REN, C_23_MMU, C_23_Other, C_23_IW, C_23_FPIW, C_23_ROB, C_23_IRF, C_23_FPRF, C_23_CALU, C_23_IALU, C_23_BTB, C_23_BP, C_23_LQ, C_23_SQ, C_23_DC, C_23_ID, C_23_IB, C_23_IC, C_23_L2, C_24_FPU, C_24_RBB, C_24_REN, C_24_MMU, C_24_Other, C_24_IW, C_24_FPIW, C_24_ROB, C_24_IRF, C_24_FPRF, C_24_CALU, C_24_IALU, C_24_BTB, C_24_BP, C_24_LQ, C_24_SQ, C_24_DC, C_24_ID, C_24_IB, C_24_IC, C_24_L2, C_25_FPU, C_25_RBB, C_25_REN, C_25_MMU, C_25_Other, C_25_IW, C_25_FPIW, C_25_ROB, C_25_IRF, C_25_FPRF, C_25_CALU, C_25_IALU, C_25_BTB, C_25_BP, C_25_LQ, C_25_SQ, C_25_DC, C_25_ID, C_25_IB, C_25_IC, C_25_L2, C_26_FPU, C_26_RBB, C_26_REN, C_26_MMU, C_26_Other, C_26_IW, C_26_FPIW, C_26_ROB, C_26_IRF, C_26_FPRF, C_26_CALU, C_26_IALU, C_26_BTB, C_26_BP, C_26_LQ, C_26_SQ, C_26_DC, C_26_ID, C_26_IB, C_26_IC, C_26_L2, C_27_FPU, C_27_RBB, C_27_REN, C_27_MMU, C_27_Other, C_27_IW, C_27_FPIW, C_27_ROB, C_27_IRF, C_27_FPRF, C_27_CALU, C_27_IALU, C_27_BTB, C_27_BP, C_27_LQ, C_27_SQ, C_27_DC, C_27_ID, C_27_IB, C_27_IC, C_27_L2, C_28_FPU, C_28_RBB, C_28_REN, C_28_MMU, C_28_Other, C_28_IW, C_28_FPIW, C_28_ROB, C_28_IRF, C_28_FPRF, C_28_CALU, C_28_IALU, C_28_BTB, C_28_BP, C_28_LQ, C_28_SQ, C_28_DC, C_28_ID, C_28_IB, C_28_IC, C_28_L2, C_29_FPU, C_29_RBB, C_29_REN, C_29_MMU, C_29_Other, C_29_IW, C_29_FPIW, C_29_ROB, C_29_IRF, C_29_FPRF, C_29_CALU, C_29_IALU, C_29_BTB, C_29_BP, C_29_LQ, C_29_SQ, C_29_DC, C_29_ID, C_29_IB, C_29_IC, C_29_L2, C_30_FPU, C_30_RBB, C_30_REN, C_30_MMU, C_30_Other, C_30_IW, C_30_FPIW, C_30_ROB, C_30_IRF, C_30_FPRF, C_30_CALU, C_30_IALU, C_30_BTB, C_30_BP, C_30_LQ, C_30_SQ, C_30_DC, C_30_ID, C_30_IB, C_30_IC, C_30_L2, C_31_FPU, C_31_RBB, C_31_REN, C_31_MMU, C_31_Other, C_31_IW, C_31_FPIW, C_31_ROB, C_31_IRF, C_31_FPRF, C_31_CALU, C_31_IALU, C_31_BTB, C_31_BP, C_31_LQ, C_31_SQ, C_31_DC, C_31_ID, C_31_IB, C_31_IC, C_31_L2, C_32_FPU, C_32_RBB, C_32_REN, C_32_MMU, C_32_Other, C_32_IW, C_32_FPIW, C_32_ROB, C_32_IRF, C_32_FPRF, C_32_CALU, C_32_IALU, C_32_BTB, C_32_BP, C_32_LQ, C_32_SQ, C_32_DC, C_32_ID, C_32_IB, C_32_IC, C_32_L2, C_33_FPU, C_33_RBB, C_33_REN, C_33_MMU, C_33_Other, C_33_IW, C_33_FPIW, C_33_ROB, C_33_IRF, C_33_FPRF, C_33_CALU, C_33_IALU, C_33_BTB, C_33_BP, C_33_LQ, C_33_SQ, C_33_DC, C_33_ID, C_33_IB, C_33_IC, C_33_L2, C_34_FPU, C_34_RBB, C_34_REN, C_34_MMU, C_34_Other, C_34_IW, C_34_FPIW, C_34_ROB, C_34_IRF, C_34_FPRF, C_34_CALU, C_34_IALU, C_34_BTB, C_34_BP, C_34_LQ, C_34_SQ, C_34_DC, C_34_ID, C_34_IB, C_34_IC, C_34_L2, C_35_FPU, C_35_RBB, C_35_REN, C_35_MMU, C_35_Other, C_35_IW, C_35_FPIW, C_35_ROB, C_35_IRF, C_35_FPRF, C_35_CALU, C_35_IALU, C_35_BTB, C_35_BP, C_35_LQ, C_35_SQ, C_35_DC, C_35_ID, C_35_IB, C_35_IC, C_35_L2, C_36_FPU, C_36_RBB, C_36_REN, C_36_MMU, C_36_Other, C_36_IW, C_36_FPIW, C_36_ROB, C_36_IRF, C_36_FPRF, C_36_CALU, C_36_IALU, C_36_BTB, C_36_BP, C_36_LQ, C_36_SQ, C_36_DC, C_36_ID, C_36_IB, C_36_IC, C_36_L2, C_37_FPU, C_37_RBB, C_37_REN, C_37_MMU, C_37_Other, C_37_IW, C_37_FPIW, C_37_ROB, C_37_IRF, C_37_FPRF, C_37_CALU, C_37_IALU, C_37_BTB, C_37_BP, C_37_LQ, C_37_SQ, C_37_DC, C_37_ID, C_37_IB, C_37_IC, C_37_L2, C_38_FPU, C_38_RBB, C_38_REN, C_38_MMU, C_38_Other, C_38_IW, C_38_FPIW, C_38_ROB, C_38_IRF, C_38_FPRF, C_38_CALU, C_38_IALU, C_38_BTB, C_38_BP, C_38_LQ, C_38_SQ, C_38_DC, C_38_ID, C_38_IB, C_38_IC, C_38_L2, C_39_FPU, C_39_RBB, C_39_REN, C_39_MMU, C_39_Other, C_39_IW, C_39_FPIW, C_39_ROB, C_39_IRF, C_39_FPRF, C_39_CALU, C_39_IALU, C_39_BTB, C_39_BP, C_39_LQ, C_39_SQ, C_39_DC, C_39_ID, C_39_IB, C_39_IC, C_39_L2, C_40_FPU, C_40_RBB, C_40_REN, C_40_MMU, C_40_Other, C_40_IW, C_40_FPIW, C_40_ROB, C_40_IRF, C_40_FPRF, C_40_CALU, C_40_IALU, C_40_BTB, C_40_BP, C_40_LQ, C_40_SQ, C_40_DC, C_40_ID, C_40_IB, C_40_IC, C_40_L2, C_41_FPU, C_41_RBB, C_41_REN, C_41_MMU, C_41_Other, C_41_IW, C_41_FPIW, C_41_ROB, C_41_IRF, C_41_FPRF, C_41_CALU, C_41_IALU, C_41_BTB, C_41_BP, C_41_LQ, C_41_SQ, C_41_DC, C_41_ID, C_41_IB, C_41_IC, C_41_L2, C_42_FPU, C_42_RBB, C_42_REN, C_42_MMU, C_42_Other, C_42_IW, C_42_FPIW, C_42_ROB, C_42_IRF, C_42_FPRF, C_42_CALU, C_42_IALU, C_42_BTB, C_42_BP, C_42_LQ, C_42_SQ, C_42_DC, C_42_ID, C_42_IB, C_42_IC, C_42_L2, C_43_FPU, C_43_RBB, C_43_REN, C_43_MMU, C_43_Other, C_43_IW, C_43_FPIW, C_43_ROB, C_43_IRF, C_43_FPRF, C_43_CALU, C_43_IALU, C_43_BTB, C_43_BP, C_43_LQ, C_43_SQ, C_43_DC, C_43_ID, C_43_IB, C_43_IC, C_43_L2, C_44_FPU, C_44_RBB, C_44_REN, C_44_MMU, C_44_Other, C_44_IW, C_44_FPIW, C_44_ROB, C_44_IRF, C_44_FPRF, C_44_CALU, C_44_IALU, C_44_BTB, C_44_BP, C_44_LQ, C_44_SQ, C_44_DC, C_44_ID, C_44_IB, C_44_IC, C_44_L2, C_45_FPU, C_45_RBB, C_45_REN, C_45_MMU, C_45_Other, C_45_IW, C_45_FPIW, C_45_ROB, C_45_IRF, C_45_FPRF, C_45_CALU, C_45_IALU, C_45_BTB, C_45_BP, C_45_LQ, C_45_SQ, C_45_DC, C_45_ID, C_45_IB, C_45_IC, C_45_L2, C_46_FPU, C_46_RBB, C_46_REN, C_46_MMU, C_46_Other, C_46_IW, C_46_FPIW, C_46_ROB, C_46_IRF, C_46_FPRF, C_46_CALU, C_46_IALU, C_46_BTB, C_46_BP, C_46_LQ, C_46_SQ, C_46_DC, C_46_ID, C_46_IB, C_46_IC, C_46_L2, C_47_FPU, C_47_RBB, C_47_REN, C_47_MMU, C_47_Other, C_47_IW, C_47_FPIW, C_47_ROB, C_47_IRF, C_47_FPRF, C_47_CALU, C_47_IALU, C_47_BTB, C_47_BP, C_47_LQ, C_47_SQ, C_47_DC, C_47_ID, C_47_IB, C_47_IC, C_47_L2, C_48_FPU, C_48_RBB, C_48_REN, C_48_MMU, C_48_Other, C_48_IW, C_48_FPIW, C_48_ROB, C_48_IRF, C_48_FPRF, C_48_CALU, C_48_IALU, C_48_BTB, C_48_BP, C_48_LQ, C_48_SQ, C_48_DC, C_48_ID, C_48_IB, C_48_IC, C_48_L2, C_49_FPU, C_49_RBB, C_49_REN, C_49_MMU, C_49_Other, C_49_IW, C_49_FPIW, C_49_ROB, C_49_IRF, C_49_FPRF, C_49_CALU, C_49_IALU, C_49_BTB, C_49_BP, C_49_LQ, C_49_SQ, C_49_DC, C_49_ID, C_49_IB, C_49_IC, C_49_L2, C_50_FPU, C_50_RBB, C_50_REN, C_50_MMU, C_50_Other, C_50_IW, C_50_FPIW, C_50_ROB, C_50_IRF, C_50_FPRF, C_50_CALU, C_50_IALU, C_50_BTB, C_50_BP, C_50_LQ, C_50_SQ, C_50_DC, C_50_ID, C_50_IB, C_50_IC, C_50_L2, C_51_FPU, C_51_RBB, C_51_REN, C_51_MMU, C_51_Other, C_51_IW, C_51_FPIW, C_51_ROB, C_51_IRF, C_51_FPRF, C_51_CALU, C_51_IALU, C_51_BTB, C_51_BP, C_51_LQ, C_51_SQ, C_51_DC, C_51_ID, C_51_IB, C_51_IC, C_51_L2, C_52_FPU, C_52_RBB, C_52_REN, C_52_MMU, C_52_Other, C_52_IW, C_52_FPIW, C_52_ROB, C_52_IRF, C_52_FPRF, C_52_CALU, C_52_IALU, C_52_BTB, C_52_BP, C_52_LQ, C_52_SQ, C_52_DC, C_52_ID, C_52_IB, C_52_IC, C_52_L2, C_53_FPU, C_53_RBB, C_53_REN, C_53_MMU, C_53_Other, C_53_IW, C_53_FPIW, C_53_ROB, C_53_IRF, C_53_FPRF, C_53_CALU, C_53_IALU, C_53_BTB, C_53_BP, C_53_LQ, C_53_SQ, C_53_DC, C_53_ID, C_53_IB, C_53_IC, C_53_L2, C_54_FPU, C_54_RBB, C_54_REN, C_54_MMU, C_54_Other, C_54_IW, C_54_FPIW, C_54_ROB, C_54_IRF, C_54_FPRF, C_54_CALU, C_54_IALU, C_54_BTB, C_54_BP, C_54_LQ, C_54_SQ, C_54_DC, C_54_ID, C_54_IB, C_54_IC, C_54_L2, C_55_FPU, C_55_RBB, C_55_REN, C_55_MMU, C_55_Other, C_55_IW, C_55_FPIW, C_55_ROB, C_55_IRF, C_55_FPRF, C_55_CALU, C_55_IALU, C_55_BTB, C_55_BP, C_55_LQ, C_55_SQ, C_55_DC, C_55_ID, C_55_IB, C_55_IC, C_55_L2, C_56_FPU, C_56_RBB, C_56_REN, C_56_MMU, C_56_Other, C_56_IW, C_56_FPIW, C_56_ROB, C_56_IRF, C_56_FPRF, C_56_CALU, C_56_IALU, C_56_BTB, C_56_BP, C_56_LQ, C_56_SQ, C_56_DC, C_56_ID, C_56_IB, C_56_IC, C_56_L2, C_57_FPU, C_57_RBB, C_57_REN, C_57_MMU, C_57_Other, C_57_IW, C_57_FPIW, C_57_ROB, C_57_IRF, C_57_FPRF, C_57_CALU, C_57_IALU, C_57_BTB, C_57_BP, C_57_LQ, C_57_SQ, C_57_DC, C_57_ID, C_57_IB, C_57_IC, C_57_L2, C_58_FPU, C_58_RBB, C_58_REN, C_58_MMU, C_58_Other, C_58_IW, C_58_FPIW, C_58_ROB, C_58_IRF, C_58_FPRF, C_58_CALU, C_58_IALU, C_58_BTB, C_58_BP, C_58_LQ, C_58_SQ, C_58_DC, C_58_ID, C_58_IB, C_58_IC, C_58_L2, C_59_FPU, C_59_RBB, C_59_REN, C_59_MMU, C_59_Other, C_59_IW, C_59_FPIW, C_59_ROB, C_59_IRF, C_59_FPRF, C_59_CALU, C_59_IALU, C_59_BTB, C_59_BP, C_59_LQ, C_59_SQ, C_59_DC, C_59_ID, C_59_IB, C_59_IC, C_59_L2, C_60_FPU, C_60_RBB, C_60_REN, C_60_MMU, C_60_Other, C_60_IW, C_60_FPIW, C_60_ROB, C_60_IRF, C_60_FPRF, C_60_CALU, C_60_IALU, C_60_BTB, C_60_BP, C_60_LQ, C_60_SQ, C_60_DC, C_60_ID, C_60_IB, C_60_IC, C_60_L2, C_61_FPU, C_61_RBB, C_61_REN, C_61_MMU, C_61_Other, C_61_IW, C_61_FPIW, C_61_ROB, C_61_IRF, C_61_FPRF, C_61_CALU, C_61_IALU, C_61_BTB, C_61_BP, C_61_LQ, C_61_SQ, C_61_DC, C_61_ID, C_61_IB, C_61_IC, C_61_L2, C_62_FPU, C_62_RBB, C_62_REN, C_62_MMU, C_62_Other, C_62_IW, C_62_FPIW, C_62_ROB, C_62_IRF, C_62_FPRF, C_62_CALU, C_62_IALU, C_62_BTB, C_62_BP, C_62_LQ, C_62_SQ, C_62_DC, C_62_ID, C_62_IB, C_62_IC, C_62_L2, C_63_FPU, C_63_RBB, C_63_REN, C_63_MMU, C_63_Other, C_63_IW, C_63_FPIW, C_63_ROB, C_63_IRF, C_63_FPRF, C_63_CALU, C_63_IALU, C_63_BTB, C_63_BP, C_63_LQ, C_63_SQ, C_63_DC, C_63_ID, C_63_IB, C_63_IC, C_63_L2]
+materials:
+  silicon: {conductivity: 100, density: 2330, specific_heat: 751.073}   # k_chip, p_chip
+  tim: {conductivity: 4, density: 4000, specific_heat: 1000}   # k_interface, p_interface
+  copper: {conductivity: 400, density: 8933, specific_heat: 397.403}   # k_spreader, p_spreader
+  convection: {conductivity: 1.80269, density: 1, specific_heat: 1}   # r_convec over s_sink²
+  air: {conductivity: 1000, density: .inf, specific_heat: .inf}
+stack:
+  - {layer: DIE, material: silicon, thickness: 0.15, datum: true}
+  - layer: SPREADER
+    material: copper
+    thickness: 1
+    on: DIE
+    interface: [{face: bottom, material: tim, thickness: 0.02}]
+  - {layer: SINK, material: copper, thickness: 6.9, on: SPREADER}
+  - layer: AMBIENT
+    material: air
+    thickness: 1
+    on: SINK
+    interface: [{face: bottom, material: convection, thickness: 1}]
+voltage_domains:
+  VDD: {nominal: 1.132, matching: "**"}
+clock_domains:
+  CLK: {nominal: 2.66e+09, matching: "**"}
+power_models:
+  cpu_unit: {file: power_models/cpu_unit.yaml}
+  passive: {file: power_models/passive.yaml}
+tree:
+  - socket: CPU
+    power_model: cpu_unit
+    contains:
+      - component: C_0
+        contains:
+          - {block: FPU, activity: C_0_FPU}
+          - {block: RBB, activity: C_0_RBB}
+          - {block: REN, activity: C_0_REN}
+          - {block: MMU, activity: C_0_MMU}
+          - {block: Other, activity: C_0_Other}
+          - {block: IW, activity: C_0_IW}
+          - {block: FPIW, activity: C_0_FPIW}
+          - {block: ROB, activity: C_0_ROB}
+          - {block: IRF, activity: C_0_IRF}
+          - {block: FPRF, activity: C_0_FPRF}
+          - {block: CALU, activity: C_0_CALU}
+          - {block: IALU, activity: C_0_IALU}
+          - {block: BTB, activity: C_0_BTB}
+          - {block: BP, activity: C_0_BP}
+          - {block: LQ, activity: C_0_LQ}
+          - {block: SQ, activity: C_0_SQ}
+          - {block: DC, activity: C_0_DC}
+          - {block: ID, activity: C_0_ID}
+          - {block: IB, activity: C_0_IB}
+          - {block: IC, activity: C_0_IC}
+          - {block: L2, activity: C_0_L2}
+      - component: C_1
+        contains:
+          - {block: FPU, activity: C_1_FPU}
+          - {block: RBB, activity: C_1_RBB}
+          - {block: REN, activity: C_1_REN}
+          - {block: MMU, activity: C_1_MMU}
+          - {block: Other, activity: C_1_Other}
+          - {block: IW, activity: C_1_IW}
+          - {block: FPIW, activity: C_1_FPIW}
+          - {block: ROB, activity: C_1_ROB}
+          - {block: IRF, activity: C_1_IRF}
+          - {block: FPRF, activity: C_1_FPRF}
+          - {block: CALU, activity: C_1_CALU}
+          - {block: IALU, activity: C_1_IALU}
+          - {block: BTB, activity: C_1_BTB}
+          - {block: BP, activity: C_1_BP}
+          - {block: LQ, activity: C_1_LQ}
+          - {block: SQ, activity: C_1_SQ}
+          - {block: DC, activity: C_1_DC}
+          - {block: ID, activity: C_1_ID}
+          - {block: IB, activity: C_1_IB}
+          - {block: IC, activity: C_1_IC}
+          - {block: L2, activity: C_1_L2}
+      - component: C_2
+        contains:
+          - {block: FPU, activity: C_2_FPU}
+          - {block: RBB, activity: C_2_RBB}
+          - {block: REN, activity: C_2_REN}
+          - {block: MMU, activity: C_2_MMU}
+          - {block: Other, activity: C_2_Other}
+          - {block: IW, activity: C_2_IW}
+          - {block: FPIW, activity: C_2_FPIW}
+          - {block: ROB, activity: C_2_ROB}
+          - {block: IRF, activity: C_2_IRF}
+          - {block: FPRF, activity: C_2_FPRF}
+          - {block: CALU, activity: C_2_CALU}
+          - {block: IALU, activity: C_2_IALU}
+          - {block: BTB, activity: C_2_BTB}
+          - {block: BP, activity: C_2_BP}
+          - {block: LQ, activity: C_2_LQ}
+          - {block: SQ, activity: C_2_SQ}
+          - {block: DC, activity: C_2_DC}
+          - {block: ID, activity: C_2_ID}
+          - {block: IB, activity: C_2_IB}
+          - {block: IC, activity: C_2_IC}
+          - {block: L2, activity: C_2_L2}
+      - component: C_3
+        contains:
+          - {block: FPU, activity: C_3_FPU}
+          - {block: RBB, activity: C_3_RBB}
+          - {block: REN, activity: C_3_REN}
+          - {block: MMU, activity: C_3_MMU}
+          - {block: Other, activity: C_3_Other}
+          - {block: IW, activity: C_3_IW}
+          - {block: FPIW, activity: C_3_FPIW}
+          - {block: ROB, activity: C_3_ROB}
+          - {block: IRF, activity: C_3_IRF}
+          - {block: FPRF, activity: C_3_FPRF}
+          - {block: CALU, activity: C_3_CALU}
+          - {block: IALU, activity: C_3_IALU}
+          - {block: BTB, activity: C_3_BTB}
+          - {block: BP, activity: C_3_BP}
+          - {block: LQ, activity: C_3_LQ}
+          - {block: SQ, activity: C_3_SQ}
+          - {block: DC, activity: C_3_DC}
+          - {block: ID, activity: C_3_ID}
+          - {block: IB, activity: C_3_IB}
+          - {block: IC, activity: C_3_IC}
+          - {block: L2, activity: C_3_L2}
+      - component: C_4
+        contains:
+          - {block: FPU, activity: C_4_FPU}
+          - {block: RBB, activity: C_4_RBB}
+          - {block: REN, activity: C_4_REN}
+          - {block: MMU, activity: C_4_MMU}
+          - {block: Other, activity: C_4_Other}
+          - {block: IW, activity: C_4_IW}
+          - {block: FPIW, activity: C_4_FPIW}
+          - {block: ROB, activity: C_4_ROB}
+          - {block: IRF, activity: C_4_IRF}
+          - {block: FPRF, activity: C_4_FPRF}
+          - {block: CALU, activity: C_4_CALU}
+          - {block: IALU, activity: C_4_IALU}
+          - {block: BTB, activity: C_4_BTB}
+          - {block: BP, activity: C_4_BP}
+          - {block: LQ, activity: C_4_LQ}
+          - {block: SQ, activity: C_4_SQ}
+          - {block: DC, activity: C_4_DC}
+          - {block: ID, activity: C_4_ID}
+          - {block: IB, activity: C_4_IB}
+          - {block: IC, activity: C_4_IC}
+          - {block: L2, activity: C_4_L2}
+      - component: C_5
+        contains:
+          - {block: FPU, activity: C_5_FPU}
+          - {block: RBB, activity: C_5_RBB}
+          - {block: REN, activity: C_5_REN}
+          - {block: MMU, activity: C_5_MMU}
+          - {block: Other, activity: C_5_Other}
+          - {block: IW, activity: C_5_IW}
+          - {block: FPIW, activity: C_5_FPIW}
+          - {block: ROB, activity: C_5_ROB}
+          - {block: IRF, activity: C_5_IRF}
+          - {block: FPRF, activity: C_5_FPRF}
+          - {block: CALU, activity: C_5_CALU}
+          - {block: IALU, activity: C_5_IALU}
+          - {block: BTB, activity: C_5_BTB}
+          - {block: BP, activity: C_5_BP}
+          - {block: LQ, activity: C_5_LQ}
+          - {block: SQ, activity: C_5_SQ}
+          - {block: DC, activity: C_5_DC}
+          - {block: ID, activity: C_5_ID}
+          - {block: IB, activity: C_5_IB}
+          - {block: IC, activity: C_5_IC}
+          - {block: L2, activity: C_5_L2}
+      - component: C_6
+        contains:
+          - {block: FPU, activity: C_6_FPU}
+          - {block: RBB, activity: C_6_RBB}
+          - {block: REN, activity: C_6_REN}
+          - {block: MMU, activity: C_6_MMU}
+          - {block: Other, activity: C_6_Other}
+          - {block: IW, activity: C_6_IW}
+          - {block: FPIW, activity: C_6_FPIW}
+          - {block: ROB, activity: C_6_ROB}
+          - {block: IRF, activity: C_6_IRF}
+          - {block: FPRF, activity: C_6_FPRF}
+          - {block: CALU, activity: C_6_CALU}
+          - {block: IALU, activity: C_6_IALU}
+          - {block: BTB, activity: C_6_BTB}
+          - {block: BP, activity: C_6_BP}
+          - {block: LQ, activity: C_6_LQ}
+          - {block: SQ, activity: C_6_SQ}
+          - {block: DC, activity: C_6_DC}
+          - {block: ID, activity: C_6_ID}
+          - {block: IB, activity: C_6_IB}
+          - {block: IC, activity: C_6_IC}
+          - {block: L2, activity: C_6_L2}
+      - component: C_7
+        contains:
+          - {block: FPU, activity: C_7_FPU}
+          - {block: RBB, activity: C_7_RBB}
+          - {block: REN, activity: C_7_REN}
+          - {block: MMU, activity: C_7_MMU}
+          - {block: Other, activity: C_7_Other}
+          - {block: IW, activity: C_7_IW}
+          - {block: FPIW, activity: C_7_FPIW}
+          - {block: ROB, activity: C_7_ROB}
+          - {block: IRF, activity: C_7_IRF}
+          - {block: FPRF, activity: C_7_FPRF}
+          - {block: CALU, activity: C_7_CALU}
+          - {block: IALU, activity: C_7_IALU}
+          - {block: BTB, activity: C_7_BTB}
+          - {block: BP, activity: C_7_BP}
+          - {block: LQ, activity: C_7_LQ}
+          - {block: SQ, activity: C_7_SQ}
+          - {block: DC, activity: C_7_DC}
+          - {block: ID, activity: C_7_ID}
+          - {block: IB, activity: C_7_IB}
+          - {block: IC, activity: C_7_IC}
+          - {block: L2, activity: C_7_L2}
+      - component: C_8
+        contains:
+          - {block: FPU, activity: C_8_FPU}
+          - {block: RBB, activity: C_8_RBB}
+          - {block: REN, activity: C_8_REN}
+          - {block: MMU, activity: C_8_MMU}
+          - {block: Other, activity: C_8_Other}
+          - {block: IW, activity: C_8_IW}
+          - {block: FPIW, activity: C_8_FPIW}
+          - {block: ROB, activity: C_8_ROB}
+          - {block: IRF, activity: C_8_IRF}
+          - {block: FPRF, activity: C_8_FPRF}
+          - {block: CALU, activity: C_8_CALU}
+          - {block: IALU, activity: C_8_IALU}
+          - {block: BTB, activity: C_8_BTB}
+          - {block: BP, activity: C_8_BP}
+          - {block: LQ, activity: C_8_LQ}
+          - {block: SQ, activity: C_8_SQ}
+          - {block: DC, activity: C_8_DC}
+          - {block: ID, activity: C_8_ID}
+          - {block: IB, activity: C_8_IB}
+          - {block: IC, activity: C_8_IC}
+          - {block: L2, activity: C_8_L2}
+      - component: C_9
+        contains:
+          - {block: FPU, activity: C_9_FPU}
+          - {block: RBB, activity: C_9_RBB}
+          - {block: REN, activity: C_9_REN}
+          - {block: MMU, activity: C_9_MMU}
+          - {block: Other, activity: C_9_Other}
+          - {block: IW, activity: C_9_IW}
+          - {block: FPIW, activity: C_9_FPIW}
+          - {block: ROB, activity: C_9_ROB}
+          - {block: IRF, activity: C_9_IRF}
+          - {block: FPRF, activity: C_9_FPRF}
+          - {block: CALU, activity: C_9_CALU}
+          - {block: IALU, activity: C_9_IALU}
+          - {block: BTB, activity: C_9_BTB}
+          - {block: BP, activity: C_9_BP}
+          - {block: LQ, activity: C_9_LQ}
+          - {block: SQ, activity: C_9_SQ}
+          - {block: DC, activity: C_9_DC}
+          - {block: ID, activity: C_9_ID}
+          - {block: IB, activity: C_9_IB}
+          - {block: IC, activity: C_9_IC}
+          - {block: L2, activity: C_9_L2}
+      - component: C_10
+        contains:
+          - {block: FPU, activity: C_10_FPU}
+          - {block: RBB, activity: C_10_RBB}
+          - {block: REN, activity: C_10_REN}
+          - {block: MMU, activity: C_10_MMU}
+          - {block: Other, activity: C_10_Other}
+          - {block: IW, activity: C_10_IW}
+          - {block: FPIW, activity: C_10_FPIW}
+          - {block: ROB, activity: C_10_ROB}
+          - {block: IRF, activity: C_10_IRF}
+          - {block: FPRF, activity: C_10_FPRF}
+          - {block: CALU, activity: C_10_CALU}
+          - {block: IALU, activity: C_10_IALU}
+          - {block: BTB, activity: C_10_BTB}
+          - {block: BP, activity: C_10_BP}
+          - {block: LQ, activity: C_10_LQ}
+          - {block: SQ, activity: C_10_SQ}
+          - {block: DC, activity: C_10_DC}
+          - {block: ID, activity: C_10_ID}
+          - {block: IB, activity: C_10_IB}
+          - {block: IC, activity: C_10_IC}
+          - {block: L2, activity: C_10_L2}
+      - component: C_11
+        contains:
+          - {block: FPU, activity: C_11_FPU}
+          - {block: RBB, activity: C_11_RBB}
+          - {block: REN, activity: C_11_REN}
+          - {block: MMU, activity: C_11_MMU}
+          - {block: Other, activity: C_11_Other}
+          - {block: IW, activity: C_11_IW}
+          - {block: FPIW, activity: C_11_FPIW}
+          - {block: ROB, activity: C_11_ROB}
+          - {block: IRF, activity: C_11_IRF}
+          - {block: FPRF, activity: C_11_FPRF}
+          - {block: CALU, activity: C_11_CALU}
+          - {block: IALU, activity: C_11_IALU}
+          - {block: BTB, activity: C_11_BTB}
+          - {block: BP, activity: C_11_BP}
+          - {block: LQ, activity: C_11_LQ}
+          - {block: SQ, activity: C_11_SQ}
+          - {block: DC, activity: C_11_DC}
+          - {block: ID, activity: C_11_ID}
+          - {block: IB, activity: C_11_IB}
+          - {block: IC, activity: C_11_IC}
+          - {block: L2, activity: C_11_L2}
+      - component: C_12
+        contains:
+          - {block: FPU, activity: C_12_FPU}
+          - {block: RBB, activity: C_12_RBB}
+          - {block: REN, activity: C_12_REN}
+          - {block: MMU, activity: C_12_MMU}
+          - {block: Other, activity: C_12_Other}
+          - {block: IW, activity: C_12_IW}
+          - {block: FPIW, activity: C_12_FPIW}
+          - {block: ROB, activity: C_12_ROB}
+          - {block: IRF, activity: C_12_IRF}
+          - {block: FPRF, activity: C_12_FPRF}
+          - {block: CALU, activity: C_12_CALU}
+          - {block: IALU, activity: C_12_IALU}
+          - {block: BTB, activity: C_12_BTB}
+          - {block: BP, activity: C_12_BP}
+          - {block: LQ, activity: C_12_LQ}
+          - {block: SQ, activity: C_12_SQ}
+          - {block: DC, activity: C_12_DC}
+          - {block: ID, activity: C_12_ID}
+          - {block: IB, activity: C_12_IB}
+          - {block: IC, activity: C_12_IC}
+          - {block: L2, activity: C_12_L2}
+      - component: C_13
+        contains:
+          - {block: FPU, activity: C_13_FPU}
+          - {block: RBB, activity: C_13_RBB}
+          - {block: REN, activity: C_13_REN}
+          - {block: MMU, activity: C_13_MMU}
+          - {block: Other, activity: C_13_Other}
+          - {block: IW, activity: C_13_IW}
+          - {block: FPIW, activity: C_13_FPIW}
+          - {block: ROB, activity: C_13_ROB}
+          - {block: IRF, activity: C_13_IRF}
+          - {block: FPRF, activity: C_13_FPRF}
+          - {block: CALU, activity: C_13_CALU}
+          - {block: IALU, activity: C_13_IALU}
+          - {block: BTB, activity: C_13_BTB}
+          - {block: BP, activity: C_13_BP}
+          - {block: LQ, activity: C_13_LQ}
+          - {block: SQ, activity: C_13_SQ}
+          - {block: DC, activity: C_13_DC}
+          - {block: ID, activity: C_13_ID}
+          - {block: IB, activity: C_13_IB}
+          - {block: IC, activity: C_13_IC}
+          - {block: L2, activity: C_13_L2}
+      - component: C_14
+        contains:
+          - {block: FPU, activity: C_14_FPU}
+          - {block: RBB, activity: C_14_RBB}
+          - {block: REN, activity: C_14_REN}
+          - {block: MMU, activity: C_14_MMU}
+          - {block: Other, activity: C_14_Other}
+          - {block: IW, activity: C_14_IW}
+          - {block: FPIW, activity: C_14_FPIW}
+          - {block: ROB, activity: C_14_ROB}
+          - {block: IRF, activity: C_14_IRF}
+          - {block: FPRF, activity: C_14_FPRF}
+          - {block: CALU, activity: C_14_CALU}
+          - {block: IALU, activity: C_14_IALU}
+          - {block: BTB, activity: C_14_BTB}
+          - {block: BP, activity: C_14_BP}
+          - {block: LQ, activity: C_14_LQ}
+          - {block: SQ, activity: C_14_SQ}
+          - {block: DC, activity: C_14_DC}
+          - {block: ID, activity: C_14_ID}
+          - {block: IB, activity: C_14_IB}
+          - {block: IC, activity: C_14_IC}
+          - {block: L2, activity: C_14_L2}
+      - component: C_15
+        contains:
+          - {block: FPU, activity: C_15_FPU}
+          - {block: RBB, activity: C_15_RBB}
+          - {block: REN, activity: C_15_REN}
+          - {block: MMU, activity: C_15_MMU}
+          - {block: Other, activity: C_15_Other}
+          - {block: IW, activity: C_15_IW}
+          - {block: FPIW, activity: C_15_FPIW}
+          - {block: ROB, activity: C_15_ROB}
+          - {block: IRF, activity: C_15_IRF}
+          - {block: FPRF, activity: C_15_FPRF}
+          - {block: CALU, activity: C_15_CALU}
+          - {block: IALU, activity: C_15_IALU}
+          - {block: BTB, activity: C_15_BTB}
+          - {block: BP, activity: C_15_BP}
+          - {block: LQ, activity: C_15_LQ}
+          - {block: SQ, activity: C_15_SQ}
+          - {block: DC, activity: C_15_DC}
+          - {block: ID, activity: C_15_ID}
+          - {block: IB, activity: C_15_IB}
+          - {block: IC, activity: C_15_IC}
+          - {block: L2, activity: C_15_L2}
+      - component: C_16
+        contains:
+          - {block: FPU, activity: C_16_FPU}
+          - {block: RBB, activity: C_16_RBB}
+          - {block: REN, activity: C_16_REN}
+          - {block: MMU, activity: C_16_MMU}
+          - {block: Other, activity: C_16_Other}
+          - {block: IW, activity: C_16_IW}
+          - {block: FPIW, activity: C_16_FPIW}
+          - {block: ROB, activity: C_16_ROB}
+          - {block: IRF, activity: C_16_IRF}
+          - {block: FPRF, activity: C_16_FPRF}
+          - {block: CALU, activity: C_16_CALU}
+          - {block: IALU, activity: C_16_IALU}
+          - {block: BTB, activity: C_16_BTB}
+          - {block: BP, activity: C_16_BP}
+          - {block: LQ, activity: C_16_LQ}
+          - {block: SQ, activity: C_16_SQ}
+          - {block: DC, activity: C_16_DC}
+          - {block: ID, activity: C_16_ID}
+          - {block: IB, activity: C_16_IB}
+          - {block: IC, activity: C_16_IC}
+          - {block: L2, activity: C_16_L2}
+      - component: C_17
+        contains:
+          - {block: FPU, activity: C_17_FPU}
+          - {block: RBB, activity: C_17_RBB}
+          - {block: REN, activity: C_17_REN}
+          - {block: MMU, activity: C_17_MMU}
+          - {block: Other, activity: C_17_Other}
+          - {block: IW, activity: C_17_IW}
+          - {block: FPIW, activity: C_17_FPIW}
+          - {block: ROB, activity: C_17_ROB}
+          - {block: IRF, activity: C_17_IRF}
+          - {block: FPRF, activity: C_17_FPRF}
+          - {block: CALU, activity: C_17_CALU}
+          - {block: IALU, activity: C_17_IALU}
+          - {block: BTB, activity: C_17_BTB}
+          - {block: BP, activity: C_17_BP}
+          - {block: LQ, activity: C_17_LQ}
+          - {block: SQ, activity: C_17_SQ}
+          - {block: DC, activity: C_17_DC}
+          - {block: ID, activity: C_17_ID}
+          - {block: IB, activity: C_17_IB}
+          - {block: IC, activity: C_17_IC}
+          - {block: L2, activity: C_17_L2}
+      - component: C_18
+        contains:
+          - {block: FPU, activity: C_18_FPU}
+          - {block: RBB, activity: C_18_RBB}
+          - {block: REN, activity: C_18_REN}
+          - {block: MMU, activity: C_18_MMU}
+          - {block: Other, activity: C_18_Other}
+          - {block: IW, activity: C_18_IW}
+          - {block: FPIW, activity: C_18_FPIW}
+          - {block: ROB, activity: C_18_ROB}
+          - {block: IRF, activity: C_18_IRF}
+          - {block: FPRF, activity: C_18_FPRF}
+          - {block: CALU, activity: C_18_CALU}
+          - {block: IALU, activity: C_18_IALU}
+          - {block: BTB, activity: C_18_BTB}
+          - {block: BP, activity: C_18_BP}
+          - {block: LQ, activity: C_18_LQ}
+          - {block: SQ, activity: C_18_SQ}
+          - {block: DC, activity: C_18_DC}
+          - {block: ID, activity: C_18_ID}
+          - {block: IB, activity: C_18_IB}
+          - {block: IC, activity: C_18_IC}
+          - {block: L2, activity: C_18_L2}
+      - component: C_19
+        contains:
+          - {block: FPU, activity: C_19_FPU}
+          - {block: RBB, activity: C_19_RBB}
+          - {block: REN, activity: C_19_REN}
+          - {block: MMU, activity: C_19_MMU}
+          - {block: Other, activity: C_19_Other}
+          - {block: IW, activity: C_19_IW}
+          - {block: FPIW, activity: C_19_FPIW}
+          - {block: ROB, activity: C_19_ROB}
+          - {block: IRF, activity: C_19_IRF}
+          - {block: FPRF, activity: C_19_FPRF}
+          - {block: CALU, activity: C_19_CALU}
+          - {block: IALU, activity: C_19_IALU}
+          - {block: BTB, activity: C_19_BTB}
+          - {block: BP, activity: C_19_BP}
+          - {block: LQ, activity: C_19_LQ}
+          - {block: SQ, activity: C_19_SQ}
+          - {block: DC, activity: C_19_DC}
+          - {block: ID, activity: C_19_ID}
+          - {block: IB, activity: C_19_IB}
+          - {block: IC, activity: C_19_IC}
+          - {block: L2, activity: C_19_L2}
+      - component: C_20
+        contains:
+          - {block: FPU, activity: C_20_FPU}
+          - {block: RBB, activity: C_20_RBB}
+          - {block: REN, activity: C_20_REN}
+          - {block: MMU, activity: C_20_MMU}
+          - {block: Other, activity: C_20_Other}
+          - {block: IW, activity: C_20_IW}
+          - {block: FPIW, activity: C_20_FPIW}
+          - {block: ROB, activity: C_20_ROB}
+          - {block: IRF, activity: C_20_IRF}
+          - {block: FPRF, activity: C_20_FPRF}
+          - {block: CALU, activity: C_20_CALU}
+          - {block: IALU, activity: C_20_IALU}
+          - {block: BTB, activity: C_20_BTB}
+          - {block: BP, activity: C_20_BP}
+          - {block: LQ, activity: C_20_LQ}
+          - {block: SQ, activity: C_20_SQ}
+          - {block: DC, activity: C_20_DC}
+          - {block: ID, activity: C_20_ID}
+          - {block: IB, activity: C_20_IB}
+          - {block: IC, activity: C_20_IC}
+          - {block: L2, activity: C_20_L2}
+      - component: C_21
+        contains:
+          - {block: FPU, activity: C_21_FPU}
+          - {block: RBB, activity: C_21_RBB}
+          - {block: REN, activity: C_21_REN}
+          - {block: MMU, activity: C_21_MMU}
+          - {block: Other, activity: C_21_Other}
+          - {block: IW, activity: C_21_IW}
+          - {block: FPIW, activity: C_21_FPIW}
+          - {block: ROB, activity: C_21_ROB}
+          - {block: IRF, activity: C_21_IRF}
+          - {block: FPRF, activity: C_21_FPRF}
+          - {block: CALU, activity: C_21_CALU}
+          - {block: IALU, activity: C_21_IALU}
+          - {block: BTB, activity: C_21_BTB}
+          - {block: BP, activity: C_21_BP}
+          - {block: LQ, activity: C_21_LQ}
+          - {block: SQ, activity: C_21_SQ}
+          - {block: DC, activity: C_21_DC}
+          - {block: ID, activity: C_21_ID}
+          - {block: IB, activity: C_21_IB}
+          - {block: IC, activity: C_21_IC}
+          - {block: L2, activity: C_21_L2}
+      - component: C_22
+        contains:
+          - {block: FPU, activity: C_22_FPU}
+          - {block: RBB, activity: C_22_RBB}
+          - {block: REN, activity: C_22_REN}
+          - {block: MMU, activity: C_22_MMU}
+          - {block: Other, activity: C_22_Other}
+          - {block: IW, activity: C_22_IW}
+          - {block: FPIW, activity: C_22_FPIW}
+          - {block: ROB, activity: C_22_ROB}
+          - {block: IRF, activity: C_22_IRF}
+          - {block: FPRF, activity: C_22_FPRF}
+          - {block: CALU, activity: C_22_CALU}
+          - {block: IALU, activity: C_22_IALU}
+          - {block: BTB, activity: C_22_BTB}
+          - {block: BP, activity: C_22_BP}
+          - {block: LQ, activity: C_22_LQ}
+          - {block: SQ, activity: C_22_SQ}
+          - {block: DC, activity: C_22_DC}
+          - {block: ID, activity: C_22_ID}
+          - {block: IB, activity: C_22_IB}
+          - {block: IC, activity: C_22_IC}
+          - {block: L2, activity: C_22_L2}
+      - component: C_23
+        contains:
+          - {block: FPU, activity: C_23_FPU}
+          - {block: RBB, activity: C_23_RBB}
+          - {block: REN, activity: C_23_REN}
+          - {block: MMU, activity: C_23_MMU}
+          - {block: Other, activity: C_23_Other}
+          - {block: IW, activity: C_23_IW}
+          - {block: FPIW, activity: C_23_FPIW}
+          - {block: ROB, activity: C_23_ROB}
+          - {block: IRF, activity: C_23_IRF}
+          - {block: FPRF, activity: C_23_FPRF}
+          - {block: CALU, activity: C_23_CALU}
+          - {block: IALU, activity: C_23_IALU}
+          - {block: BTB, activity: C_23_BTB}
+          - {block: BP, activity: C_23_BP}
+          - {block: LQ, activity: C_23_LQ}
+          - {block: SQ, activity: C_23_SQ}
+          - {block: DC, activity: C_23_DC}
+          - {block: ID, activity: C_23_ID}
+          - {block: IB, activity: C_23_IB}
+          - {block: IC, activity: C_23_IC}
+          - {block: L2, activity: C_23_L2}
+      - component: C_24
+        contains:
+          - {block: FPU, activity: C_24_FPU}
+          - {block: RBB, activity: C_24_RBB}
+          - {block: REN, activity: C_24_REN}
+          - {block: MMU, activity: C_24_MMU}
+          - {block: Other, activity: C_24_Other}
+          - {block: IW, activity: C_24_IW}
+          - {block: FPIW, activity: C_24_FPIW}
+          - {block: ROB, activity: C_24_ROB}
+          - {block: IRF, activity: C_24_IRF}
+          - {block: FPRF, activity: C_24_FPRF}
+          - {block: CALU, activity: C_24_CALU}
+          - {block: IALU, activity: C_24_IALU}
+          - {block: BTB, activity: C_24_BTB}
+          - {block: BP, activity: C_24_BP}
+          - {block: LQ, activity: C_24_LQ}
+          - {block: SQ, activity: C_24_SQ}
+          - {block: DC, activity: C_24_DC}
+          - {block: ID, activity: C_24_ID}
+          - {block: IB, activity: C_24_IB}
+          - {block: IC, activity: C_24_IC}
+          - {block: L2, activity: C_24_L2}
+      - component: C_25
+        contains:
+          - {block: FPU, activity: C_25_FPU}
+          - {block: RBB, activity: C_25_RBB}
+          - {block: REN, activity: C_25_REN}
+          - {block: MMU, activity: C_25_MMU}
+          - {block: Other, activity: C_25_Other}
+          - {block: IW, activity: C_25_IW}
+          - {block: FPIW, activity: C_25_FPIW}
+          - {block: ROB, activity: C_25_ROB}
+          - {block: IRF, activity: C_25_IRF}
+          - {block: FPRF, activity: C_25_FPRF}
+          - {block: CALU, activity: C_25_CALU}
+          - {block: IALU, activity: C_25_IALU}
+          - {block: BTB, activity: C_25_BTB}
+          - {block: BP, activity: C_25_BP}
+          - {block: LQ, activity: C_25_LQ}
+          - {block: SQ, activity: C_25_SQ}
+          - {block: DC, activity: C_25_DC}
+          - {block: ID, activity: C_25_ID}
+          - {block: IB, activity: C_25_IB}
+          - {block: IC, activity: C_25_IC}
+          - {block: L2, activity: C_25_L2}
+      - component: C_26
+        contains:
+          - {block: FPU, activity: C_26_FPU}
+          - {block: RBB, activity: C_26_RBB}
+          - {block: REN, activity: C_26_REN}
+          - {block: MMU, activity: C_26_MMU}
+          - {block: Other, activity: C_26_Other}
+          - {block: IW, activity: C_26_IW}
+          - {block: FPIW, activity: C_26_FPIW}
+          - {block: ROB, activity: C_26_ROB}
+          - {block: IRF, activity: C_26_IRF}
+          - {block: FPRF, activity: C_26_FPRF}
+          - {block: CALU, activity: C_26_CALU}
+          - {block: IALU, activity: C_26_IALU}
+          - {block: BTB, activity: C_26_BTB}
+          - {block: BP, activity: C_26_BP}
+          - {block: LQ, activity: C_26_LQ}
+          - {block: SQ, activity: C_26_SQ}
+          - {block: DC, activity: C_26_DC}
+          - {block: ID, activity: C_26_ID}
+          - {block: IB, activity: C_26_IB}
+          - {block: IC, activity: C_26_IC}
+          - {block: L2, activity: C_26_L2}
+      - component: C_27
+        contains:
+          - {block: FPU, activity: C_27_FPU}
+          - {block: RBB, activity: C_27_RBB}
+          - {block: REN, activity: C_27_REN}
+          - {block: MMU, activity: C_27_MMU}
+          - {block: Other, activity: C_27_Other}
+          - {block: IW, activity: C_27_IW}
+          - {block: FPIW, activity: C_27_FPIW}
+          - {block: ROB, activity: C_27_ROB}
+          - {block: IRF, activity: C_27_IRF}
+          - {block: FPRF, activity: C_27_FPRF}
+          - {block: CALU, activity: C_27_CALU}
+          - {block: IALU, activity: C_27_IALU}
+          - {block: BTB, activity: C_27_BTB}
+          - {block: BP, activity: C_27_BP}
+          - {block: LQ, activity: C_27_LQ}
+          - {block: SQ, activity: C_27_SQ}
+          - {block: DC, activity: C_27_DC}
+          - {block: ID, activity: C_27_ID}
+          - {block: IB, activity: C_27_IB}
+          - {block: IC, activity: C_27_IC}
+          - {block: L2, activity: C_27_L2}
+      - component: C_28
+        contains:
+          - {block: FPU, activity: C_28_FPU}
+          - {block: RBB, activity: C_28_RBB}
+          - {block: REN, activity: C_28_REN}
+          - {block: MMU, activity: C_28_MMU}
+          - {block: Other, activity: C_28_Other}
+          - {block: IW, activity: C_28_IW}
+          - {block: FPIW, activity: C_28_FPIW}
+          - {block: ROB, activity: C_28_ROB}
+          - {block: IRF, activity: C_28_IRF}
+          - {block: FPRF, activity: C_28_FPRF}
+          - {block: CALU, activity: C_28_CALU}
+          - {block: IALU, activity: C_28_IALU}
+          - {block: BTB, activity: C_28_BTB}
+          - {block: BP, activity: C_28_BP}
+          - {block: LQ, activity: C_28_LQ}
+          - {block: SQ, activity: C_28_SQ}
+          - {block: DC, activity: C_28_DC}
+          - {block: ID, activity: C_28_ID}
+          - {block: IB, activity: C_28_IB}
+          - {block: IC, activity: C_28_IC}
+          - {block: L2, activity: C_28_L2}
+      - component: C_29
+        contains:
+          - {block: FPU, activity: C_29_FPU}
+          - {block: RBB, activity: C_29_RBB}
+          - {block: REN, activity: C_29_REN}
+          - {block: MMU, activity: C_29_MMU}
+          - {block: Other, activity: C_29_Other}
+          - {block: IW, activity: C_29_IW}
+          - {block: FPIW, activity: C_29_FPIW}
+          - {block: ROB, activity: C_29_ROB}
+          - {block: IRF, activity: C_29_IRF}
+          - {block: FPRF, activity: C_29_FPRF}
+          - {block: CALU, activity: C_29_CALU}
+          - {block: IALU, activity: C_29_IALU}
+          - {block: BTB, activity: C_29_BTB}
+          - {block: BP, activity: C_29_BP}
+          - {block: LQ, activity: C_29_LQ}
+          - {block: SQ, activity: C_29_SQ}
+          - {block: DC, activity: C_29_DC}
+          - {block: ID, activity: C_29_ID}
+          - {block: IB, activity: C_29_IB}
+          - {block: IC, activity: C_29_IC}
+          - {block: L2, activity: C_29_L2}
+      - component: C_30
+        contains:
+          - {block: FPU, activity: C_30_FPU}
+          - {block: RBB, activity: C_30_RBB}
+          - {block: REN, activity: C_30_REN}
+          - {block: MMU, activity: C_30_MMU}
+          - {block: Other, activity: C_30_Other}
+          - {block: IW, activity: C_30_IW}
+          - {block: FPIW, activity: C_30_FPIW}
+          - {block: ROB, activity: C_30_ROB}
+          - {block: IRF, activity: C_30_IRF}
+          - {block: FPRF, activity: C_30_FPRF}
+          - {block: CALU, activity: C_30_CALU}
+          - {block: IALU, activity: C_30_IALU}
+          - {block: BTB, activity: C_30_BTB}
+          - {block: BP, activity: C_30_BP}
+          - {block: LQ, activity: C_30_LQ}
+          - {block: SQ, activity: C_30_SQ}
+          - {block: DC, activity: C_30_DC}
+          - {block: ID, activity: C_30_ID}
+          - {block: IB, activity: C_30_IB}
+          - {block: IC, activity: C_30_IC}
+          - {block: L2, activity: C_30_L2}
+      - component: C_31
+        contains:
+          - {block: FPU, activity: C_31_FPU}
+          - {block: RBB, activity: C_31_RBB}
+          - {block: REN, activity: C_31_REN}
+          - {block: MMU, activity: C_31_MMU}
+          - {block: Other, activity: C_31_Other}
+          - {block: IW, activity: C_31_IW}
+          - {block: FPIW, activity: C_31_FPIW}
+          - {block: ROB, activity: C_31_ROB}
+          - {block: IRF, activity: C_31_IRF}
+          - {block: FPRF, activity: C_31_FPRF}
+          - {block: CALU, activity: C_31_CALU}
+          - {block: IALU, activity: C_31_IALU}
+          - {block: BTB, activity: C_31_BTB}
+          - {block: BP, activity: C_31_BP}
+          - {block: LQ, activity: C_31_LQ}
+          - {block: SQ, activity: C_31_SQ}
+          - {block: DC, activity: C_31_DC}
+          - {block: ID, activity: C_31_ID}
+          - {block: IB, activity: C_31_IB}
+          - {block: IC, activity: C_31_IC}
+          - {block: L2, activity: C_31_L2}
+      - component: C_32
+        contains:
+          - {block: FPU, activity: C_32_FPU}
+          - {block: RBB, activity: C_32_RBB}
+          - {block: REN, activity: C_32_REN}
+          - {block: MMU, activity: C_32_MMU}
+          - {block: Other, activity: C_32_Other}
+          - {block: IW, activity: C_32_IW}
+          - {block: FPIW, activity: C_32_FPIW}
+          - {block: ROB, activity: C_32_ROB}
+          - {block: IRF, activity: C_32_IRF}
+          - {block: FPRF, activity: C_32_FPRF}
+          - {block: CALU, activity: C_32_CALU}
+          - {block: IALU, activity: C_32_IALU}
+          - {block: BTB, activity: C_32_BTB}
+          - {block: BP, activity: C_32_BP}
+          - {block: LQ, activity: C_32_LQ}
+          - {block: SQ, activity: C_32_SQ}
+          - {block: DC, activity: C_32_DC}
+          - {block: ID, activity: C_32_ID}
+          - {block: IB, activity: C_32_IB}
+          - {block: IC, activity: C_32_IC}
+          - {block: L2, activity: C_32_L2}
+      - component: C_33
+        contains:
+          - {block: FPU, activity: C_33_FPU}
+          - {block: RBB, activity: C_33_RBB}
+          - {block: REN, activity: C_33_REN}
+          - {block: MMU, activity: C_33_MMU}
+          - {block: Other, activity: C_33_Other}
+          - {block: IW, activity: C_33_IW}
+          - {block: FPIW, activity: C_33_FPIW}
+          - {block: ROB, activity: C_33_ROB}
+          - {block: IRF, activity: C_33_IRF}
+          - {block: FPRF, activity: C_33_FPRF}
+          - {block: CALU, activity: C_33_CALU}
+          - {block: IALU, activity: C_33_IALU}
+          - {block: BTB, activity: C_33_BTB}
+          - {block: BP, activity: C_33_BP}
+          - {block: LQ, activity: C_33_LQ}
+          - {block: SQ, activity: C_33_SQ}
+          - {block: DC, activity: C_33_DC}
+          - {block: ID, activity: C_33_ID}
+          - {block: IB, activity: C_33_IB}
+          - {block: IC, activity: C_33_IC}
+          - {block: L2, activity: C_33_L2}
+      - component: C_34
+        contains:
+          - {block: FPU, activity: C_34_FPU}
+          - {block: RBB, activity: C_34_RBB}
+          - {block: REN, activity: C_34_REN}
+          - {block: MMU, activity: C_34_MMU}
+          - {block: Other, activity: C_34_Other}
+          - {block: IW, activity: C_34_IW}
+          - {block: FPIW, activity: C_34_FPIW}
+          - {block: ROB, activity: C_34_ROB}
+          - {block: IRF, activity: C_34_IRF}
+          - {block: FPRF, activity: C_34_FPRF}
+          - {block: CALU, activity: C_34_CALU}
+          - {block: IALU, activity: C_34_IALU}
+          - {block: BTB, activity: C_34_BTB}
+          - {block: BP, activity: C_34_BP}
+          - {block: LQ, activity: C_34_LQ}
+          - {block: SQ, activity: C_34_SQ}
+          - {block: DC, activity: C_34_DC}
+          - {block: ID, activity: C_34_ID}
+          - {block: IB, activity: C_34_IB}
+          - {block: IC, activity: C_34_IC}
+          - {block: L2, activity: C_34_L2}
+      - component: C_35
+        contains:
+          - {block: FPU, activity: C_35_FPU}
+          - {block: RBB, activity: C_35_RBB}
+          - {block: REN, activity: C_35_REN}
+          - {block: MMU, activity: C_35_MMU}
+          - {block: Other, activity: C_35_Other}
+          - {block: IW, activity: C_35_IW}
+          - {block: FPIW, activity: C_35_FPIW}
+          - {block: ROB, activity: C_35_ROB}
+          - {block: IRF, activity: C_35_IRF}
+          - {block: FPRF, activity: C_35_FPRF}
+          - {block: CALU, activity: C_35_CALU}
+          - {block: IALU, activity: C_35_IALU}
+          - {block: BTB, activity: C_35_BTB}
+          - {block: BP, activity: C_35_BP}
+          - {block: LQ, activity: C_35_LQ}
+          - {block: SQ, activity: C_35_SQ}
+          - {block: DC, activity: C_35_DC}
+          - {block: ID, activity: C_35_ID}
+          - {block: IB, activity: C_35_IB}
+          - {block: IC, activity: C_35_IC}
+          - {block: L2, activity: C_35_L2}
+      - component: C_36
+        contains:
+          - {block: FPU, activity: C_36_FPU}
+          - {block: RBB, activity: C_36_RBB}
+          - {block: REN, activity: C_36_REN}
+          - {block: MMU, activity: C_36_MMU}
+          - {block: Other, activity: C_36_Other}
+          - {block: IW, activity: C_36_IW}
+          - {block: FPIW, activity: C_36_FPIW}
+          - {block: ROB, activity: C_36_ROB}
+          - {block: IRF, activity: C_36_IRF}
+          - {block: FPRF, activity: C_36_FPRF}
+          - {block: CALU, activity: C_36_CALU}
+          - {block: IALU, activity: C_36_IALU}
+          - {block: BTB, activity: C_36_BTB}
+          - {block: BP, activity: C_36_BP}
+          - {block: LQ, activity: C_36_LQ}
+          - {block: SQ, activity: C_36_SQ}
+          - {block: DC, activity: C_36_DC}
+          - {block: ID, activity: C_36_ID}
+          - {block: IB, activity: C_36_IB}
+          - {block: IC, activity: C_36_IC}
+          - {block: L2, activity: C_36_L2}
+      - component: C_37
+        contains:
+          - {block: FPU, activity: C_37_FPU}
+          - {block: RBB, activity: C_37_RBB}
+          - {block: REN, activity: C_37_REN}
+          - {block: MMU, activity: C_37_MMU}
+          - {block: Other, activity: C_37_Other}
+          - {block: IW, activity: C_37_IW}
+          - {block: FPIW, activity: C_37_FPIW}
+          - {block: ROB, activity: C_37_ROB}
+          - {block: IRF, activity: C_37_IRF}
+          - {block: FPRF, activity: C_37_FPRF}
+          - {block: CALU, activity: C_37_CALU}
+          - {block: IALU, activity: C_37_IALU}
+          - {block: BTB, activity: C_37_BTB}
+          - {block: BP, activity: C_37_BP}
+          - {block: LQ, activity: C_37_LQ}
+          - {block: SQ, activity: C_37_SQ}
+          - {block: DC, activity: C_37_DC}
+          - {block: ID, activity: C_37_ID}
+          - {block: IB, activity: C_37_IB}
+          - {block: IC, activity: C_37_IC}
+          - {block: L2, activity: C_37_L2}
+      - component: C_38
+        contains:
+          - {block: FPU, activity: C_38_FPU}
+          - {block: RBB, activity: C_38_RBB}
+          - {block: REN, activity: C_38_REN}
+          - {block: MMU, activity: C_38_MMU}
+          - {block: Other, activity: C_38_Other}
+          - {block: IW, activity: C_38_IW}
+          - {block: FPIW, activity: C_38_FPIW}
+          - {block: ROB, activity: C_38_ROB}
+          - {block: IRF, activity: C_38_IRF}
+          - {block: FPRF, activity: C_38_FPRF}
+          - {block: CALU, activity: C_38_CALU}
+          - {block: IALU, activity: C_38_IALU}
+          - {block: BTB, activity: C_38_BTB}
+          - {block: BP, activity: C_38_BP}
+          - {block: LQ, activity: C_38_LQ}
+          - {block: SQ, activity: C_38_SQ}
+          - {block: DC, activity: C_38_DC}
+          - {block: ID, activity: C_38_ID}
+          - {block: IB, activity: C_38_IB}
+          - {block: IC, activity: C_38_IC}
+          - {block: L2, activity: C_38_L2}
+      - component: C_39
+        contains:
+          - {block: FPU, activity: C_39_FPU}
+          - {block: RBB, activity: C_39_RBB}
+          - {block: REN, activity: C_39_REN}
+          - {block: MMU, activity: C_39_MMU}
+          - {block: Other, activity: C_39_Other}
+          - {block: IW, activity: C_39_IW}
+          - {block: FPIW, activity: C_39_FPIW}
+          - {block: ROB, activity: C_39_ROB}
+          - {block: IRF, activity: C_39_IRF}
+          - {block: FPRF, activity: C_39_FPRF}
+          - {block: CALU, activity: C_39_CALU}
+          - {block: IALU, activity: C_39_IALU}
+          - {block: BTB, activity: C_39_BTB}
+          - {block: BP, activity: C_39_BP}
+          - {block: LQ, activity: C_39_LQ}
+          - {block: SQ, activity: C_39_SQ}
+          - {block: DC, activity: C_39_DC}
+          - {block: ID, activity: C_39_ID}
+          - {block: IB, activity: C_39_IB}
+          - {block: IC, activity: C_39_IC}
+          - {block: L2, activity: C_39_L2}
+      - component: C_40
+        contains:
+          - {block: FPU, activity: C_40_FPU}
+          - {block: RBB, activity: C_40_RBB}
+          - {block: REN, activity: C_40_REN}
+          - {block: MMU, activity: C_40_MMU}
+          - {block: Other, activity: C_40_Other}
+          - {block: IW, activity: C_40_IW}
+          - {block: FPIW, activity: C_40_FPIW}
+          - {block: ROB, activity: C_40_ROB}
+          - {block: IRF, activity: C_40_IRF}
+          - {block: FPRF, activity: C_40_FPRF}
+          - {block: CALU, activity: C_40_CALU}
+          - {block: IALU, activity: C_40_IALU}
+          - {block: BTB, activity: C_40_BTB}
+          - {block: BP, activity: C_40_BP}
+          - {block: LQ, activity: C_40_LQ}
+          - {block: SQ, activity: C_40_SQ}
+          - {block: DC, activity: C_40_DC}
+          - {block: ID, activity: C_40_ID}
+          - {block: IB, activity: C_40_IB}
+          - {block: IC, activity: C_40_IC}
+          - {block: L2, activity: C_40_L2}
+      - component: C_41
+        contains:
+          - {block: FPU, activity: C_41_FPU}
+          - {block: RBB, activity: C_41_RBB}
+          - {block: REN, activity: C_41_REN}
+          - {block: MMU, activity: C_41_MMU}
+          - {block: Other, activity: C_41_Other}
+          - {block: IW, activity: C_41_IW}
+          - {block: FPIW, activity: C_41_FPIW}
+          - {block: ROB, activity: C_41_ROB}
+          - {block: IRF, activity: C_41_IRF}
+          - {block: FPRF, activity: C_41_FPRF}
+          - {block: CALU, activity: C_41_CALU}
+          - {block: IALU, activity: C_41_IALU}
+          - {block: BTB, activity: C_41_BTB}
+          - {block: BP, activity: C_41_BP}
+          - {block: LQ, activity: C_41_LQ}
+          - {block: SQ, activity: C_41_SQ}
+          - {block: DC, activity: C_41_DC}
+          - {block: ID, activity: C_41_ID}
+          - {block: IB, activity: C_41_IB}
+          - {block: IC, activity: C_41_IC}
+          - {block: L2, activity: C_41_L2}
+      - component: C_42
+        contains:
+          - {block: FPU, activity: C_42_FPU}
+          - {block: RBB, activity: C_42_RBB}
+          - {block: REN, activity: C_42_REN}
+          - {block: MMU, activity: C_42_MMU}
+          - {block: Other, activity: C_42_Other}
+          - {block: IW, activity: C_42_IW}
+          - {block: FPIW, activity: C_42_FPIW}
+          - {block: ROB, activity: C_42_ROB}
+          - {block: IRF, activity: C_42_IRF}
+          - {block: FPRF, activity: C_42_FPRF}
+          - {block: CALU, activity: C_42_CALU}
+          - {block: IALU, activity: C_42_IALU}
+          - {block: BTB, activity: C_42_BTB}
+          - {block: BP, activity: C_42_BP}
+          - {block: LQ, activity: C_42_LQ}
+          - {block: SQ, activity: C_42_SQ}
+          - {block: DC, activity: C_42_DC}
+          - {block: ID, activity: C_42_ID}
+          - {block: IB, activity: C_42_IB}
+          - {block: IC, activity: C_42_IC}
+          - {block: L2, activity: C_42_L2}
+      - component: C_43
+        contains:
+          - {block: FPU, activity: C_43_FPU}
+          - {block: RBB, activity: C_43_RBB}
+          - {block: REN, activity: C_43_REN}
+          - {block: MMU, activity: C_43_MMU}
+          - {block: Other, activity: C_43_Other}
+          - {block: IW, activity: C_43_IW}
+          - {block: FPIW, activity: C_43_FPIW}
+          - {block: ROB, activity: C_43_ROB}
+          - {block: IRF, activity: C_43_IRF}
+          - {block: FPRF, activity: C_43_FPRF}
+          - {block: CALU, activity: C_43_CALU}
+          - {block: IALU, activity: C_43_IALU}
+          - {block: BTB, activity: C_43_BTB}
+          - {block: BP, activity: C_43_BP}
+          - {block: LQ, activity: C_43_LQ}
+          - {block: SQ, activity: C_43_SQ}
+          - {block: DC, activity: C_43_DC}
+          - {block: ID, activity: C_43_ID}
+          - {block: IB, activity: C_43_IB}
+          - {block: IC, activity: C_43_IC}
+          - {block: L2, activity: C_43_L2}
+      - component: C_44
+        contains:
+          - {block: FPU, activity: C_44_FPU}
+          - {block: RBB, activity: C_44_RBB}
+          - {block: REN, activity: C_44_REN}
+          - {block: MMU, activity: C_44_MMU}
+          - {block: Other, activity: C_44_Other}
+          - {block: IW, activity: C_44_IW}
+          - {block: FPIW, activity: C_44_FPIW}
+          - {block: ROB, activity: C_44_ROB}
+          - {block: IRF, activity: C_44_IRF}
+          - {block: FPRF, activity: C_44_FPRF}
+          - {block: CALU, activity: C_44_CALU}
+          - {block: IALU, activity: C_44_IALU}
+          - {block: BTB, activity: C_44_BTB}
+          - {block: BP, activity: C_44_BP}
+          - {block: LQ, activity: C_44_LQ}
+          - {block: SQ, activity: C_44_SQ}
+          - {block: DC, activity: C_44_DC}
+          - {block: ID, activity: C_44_ID}
+          - {block: IB, activity: C_44_IB}
+          - {block: IC, activity: C_44_IC}
+          - {block: L2, activity: C_44_L2}
+      - component: C_45
+        contains:
+          - {block: FPU, activity: C_45_FPU}
+          - {block: RBB, activity: C_45_RBB}
+          - {block: REN, activity: C_45_REN}
+          - {block: MMU, activity: C_45_MMU}
+          - {block: Other, activity: C_45_Other}
+          - {block: IW, activity: C_45_IW}
+          - {block: FPIW, activity: C_45_FPIW}
+          - {block: ROB, activity: C_45_ROB}
+          - {block: IRF, activity: C_45_IRF}
+          - {block: FPRF, activity: C_45_FPRF}
+          - {block: CALU, activity: C_45_CALU}
+          - {block: IALU, activity: C_45_IALU}
+          - {block: BTB, activity: C_45_BTB}
+          - {block: BP, activity: C_45_BP}
+          - {block: LQ, activity: C_45_LQ}
+          - {block: SQ, activity: C_45_SQ}
+          - {block: DC, activity: C_45_DC}
+          - {block: ID, activity: C_45_ID}
+          - {block: IB, activity: C_45_IB}
+          - {block: IC, activity: C_45_IC}
+          - {block: L2, activity: C_45_L2}
+      - component: C_46
+        contains:
+          - {block: FPU, activity: C_46_FPU}
+          - {block: RBB, activity: C_46_RBB}
+          - {block: REN, activity: C_46_REN}
+          - {block: MMU, activity: C_46_MMU}
+          - {block: Other, activity: C_46_Other}
+          - {block: IW, activity: C_46_IW}
+          - {block: FPIW, activity: C_46_FPIW}
+          - {block: ROB, activity: C_46_ROB}
+          - {block: IRF, activity: C_46_IRF}
+          - {block: FPRF, activity: C_46_FPRF}
+          - {block: CALU, activity: C_46_CALU}
+          - {block: IALU, activity: C_46_IALU}
+          - {block: BTB, activity: C_46_BTB}
+          - {block: BP, activity: C_46_BP}
+          - {block: LQ, activity: C_46_LQ}
+          - {block: SQ, activity: C_46_SQ}
+          - {block: DC, activity: C_46_DC}
+          - {block: ID, activity: C_46_ID}
+          - {block: IB, activity: C_46_IB}
+          - {block: IC, activity: C_46_IC}
+          - {block: L2, activity: C_46_L2}
+      - component: C_47
+        contains:
+          - {block: FPU, activity: C_47_FPU}
+          - {block: RBB, activity: C_47_RBB}
+          - {block: REN, activity: C_47_REN}
+          - {block: MMU, activity: C_47_MMU}
+          - {block: Other, activity: C_47_Other}
+          - {block: IW, activity: C_47_IW}
+          - {block: FPIW, activity: C_47_FPIW}
+          - {block: ROB, activity: C_47_ROB}
+          - {block: IRF, activity: C_47_IRF}
+          - {block: FPRF, activity: C_47_FPRF}
+          - {block: CALU, activity: C_47_CALU}
+          - {block: IALU, activity: C_47_IALU}
+          - {block: BTB, activity: C_47_BTB}
+          - {block: BP, activity: C_47_BP}
+          - {block: LQ, activity: C_47_LQ}
+          - {block: SQ, activity: C_47_SQ}
+          - {block: DC, activity: C_47_DC}
+          - {block: ID, activity: C_47_ID}
+          - {block: IB, activity: C_47_IB}
+          - {block: IC, activity: C_47_IC}
+          - {block: L2, activity: C_47_L2}
+      - component: C_48
+        contains:
+          - {block: FPU, activity: C_48_FPU}
+          - {block: RBB, activity: C_48_RBB}
+          - {block: REN, activity: C_48_REN}
+          - {block: MMU, activity: C_48_MMU}
+          - {block: Other, activity: C_48_Other}
+          - {block: IW, activity: C_48_IW}
+          - {block: FPIW, activity: C_48_FPIW}
+          - {block: ROB, activity: C_48_ROB}
+          - {block: IRF, activity: C_48_IRF}
+          - {block: FPRF, activity: C_48_FPRF}
+          - {block: CALU, activity: C_48_CALU}
+          - {block: IALU, activity: C_48_IALU}
+          - {block: BTB, activity: C_48_BTB}
+          - {block: BP, activity: C_48_BP}
+          - {block: LQ, activity: C_48_LQ}
+          - {block: SQ, activity: C_48_SQ}
+          - {block: DC, activity: C_48_DC}
+          - {block: ID, activity: C_48_ID}
+          - {block: IB, activity: C_48_IB}
+          - {block: IC, activity: C_48_IC}
+          - {block: L2, activity: C_48_L2}
+      - component: C_49
+        contains:
+          - {block: FPU, activity: C_49_FPU}
+          - {block: RBB, activity: C_49_RBB}
+          - {block: REN, activity: C_49_REN}
+          - {block: MMU, activity: C_49_MMU}
+          - {block: Other, activity: C_49_Other}
+          - {block: IW, activity: C_49_IW}
+          - {block: FPIW, activity: C_49_FPIW}
+          - {block: ROB, activity: C_49_ROB}
+          - {block: IRF, activity: C_49_IRF}
+          - {block: FPRF, activity: C_49_FPRF}
+          - {block: CALU, activity: C_49_CALU}
+          - {block: IALU, activity: C_49_IALU}
+          - {block: BTB, activity: C_49_BTB}
+          - {block: BP, activity: C_49_BP}
+          - {block: LQ, activity: C_49_LQ}
+          - {block: SQ, activity: C_49_SQ}
+          - {block: DC, activity: C_49_DC}
+          - {block: ID, activity: C_49_ID}
+          - {block: IB, activity: C_49_IB}
+          - {block: IC, activity: C_49_IC}
+          - {block: L2, activity: C_49_L2}
+      - component: C_50
+        contains:
+          - {block: FPU, activity: C_50_FPU}
+          - {block: RBB, activity: C_50_RBB}
+          - {block: REN, activity: C_50_REN}
+          - {block: MMU, activity: C_50_MMU}
+          - {block: Other, activity: C_50_Other}
+          - {block: IW, activity: C_50_IW}
+          - {block: FPIW, activity: C_50_FPIW}
+          - {block: ROB, activity: C_50_ROB}
+          - {block: IRF, activity: C_50_IRF}
+          - {block: FPRF, activity: C_50_FPRF}
+          - {block: CALU, activity: C_50_CALU}
+          - {block: IALU, activity: C_50_IALU}
+          - {block: BTB, activity: C_50_BTB}
+          - {block: BP, activity: C_50_BP}
+          - {block: LQ, activity: C_50_LQ}
+          - {block: SQ, activity: C_50_SQ}
+          - {block: DC, activity: C_50_DC}
+          - {block: ID, activity: C_50_ID}
+          - {block: IB, activity: C_50_IB}
+          - {block: IC, activity: C_50_IC}
+          - {block: L2, activity: C_50_L2}
+      - component: C_51
+        contains:
+          - {block: FPU, activity: C_51_FPU}
+          - {block: RBB, activity: C_51_RBB}
+          - {block: REN, activity: C_51_REN}
+          - {block: MMU, activity: C_51_MMU}
+          - {block: Other, activity: C_51_Other}
+          - {block: IW, activity: C_51_IW}
+          - {block: FPIW, activity: C_51_FPIW}
+          - {block: ROB, activity: C_51_ROB}
+          - {block: IRF, activity: C_51_IRF}
+          - {block: FPRF, activity: C_51_FPRF}
+          - {block: CALU, activity: C_51_CALU}
+          - {block: IALU, activity: C_51_IALU}
+          - {block: BTB, activity: C_51_BTB}
+          - {block: BP, activity: C_51_BP}
+          - {block: LQ, activity: C_51_LQ}
+          - {block: SQ, activity: C_51_SQ}
+          - {block: DC, activity: C_51_DC}
+          - {block: ID, activity: C_51_ID}
+          - {block: IB, activity: C_51_IB}
+          - {block: IC, activity: C_51_IC}
+          - {block: L2, activity: C_51_L2}
+      - component: C_52
+        contains:
+          - {block: FPU, activity: C_52_FPU}
+          - {block: RBB, activity: C_52_RBB}
+          - {block: REN, activity: C_52_REN}
+          - {block: MMU, activity: C_52_MMU}
+          - {block: Other, activity: C_52_Other}
+          - {block: IW, activity: C_52_IW}
+          - {block: FPIW, activity: C_52_FPIW}
+          - {block: ROB, activity: C_52_ROB}
+          - {block: IRF, activity: C_52_IRF}
+          - {block: FPRF, activity: C_52_FPRF}
+          - {block: CALU, activity: C_52_CALU}
+          - {block: IALU, activity: C_52_IALU}
+          - {block: BTB, activity: C_52_BTB}
+          - {block: BP, activity: C_52_BP}
+          - {block: LQ, activity: C_52_LQ}
+          - {block: SQ, activity: C_52_SQ}
+          - {block: DC, activity: C_52_DC}
+          - {block: ID, activity: C_52_ID}
+          - {block: IB, activity: C_52_IB}
+          - {block: IC, activity: C_52_IC}
+          - {block: L2, activity: C_52_L2}
+      - component: C_53
+        contains:
+          - {block: FPU, activity: C_53_FPU}
+          - {block: RBB, activity: C_53_RBB}
+          - {block: REN, activity: C_53_REN}
+          - {block: MMU, activity: C_53_MMU}
+          - {block: Other, activity: C_53_Other}
+          - {block: IW, activity: C_53_IW}
+          - {block: FPIW, activity: C_53_FPIW}
+          - {block: ROB, activity: C_53_ROB}
+          - {block: IRF, activity: C_53_IRF}
+          - {block: FPRF, activity: C_53_FPRF}
+          - {block: CALU, activity: C_53_CALU}
+          - {block: IALU, activity: C_53_IALU}
+          - {block: BTB, activity: C_53_BTB}
+          - {block: BP, activity: C_53_BP}
+          - {block: LQ, activity: C_53_LQ}
+          - {block: SQ, activity: C_53_SQ}
+          - {block: DC, activity: C_53_DC}
+          - {block: ID, activity: C_53_ID}
+          - {block: IB, activity: C_53_IB}
+          - {block: IC, activity: C_53_IC}
+          - {block: L2, activity: C_53_L2}
+      - component: C_54
+        contains:
+          - {block: FPU, activity: C_54_FPU}
+          - {block: RBB, activity: C_54_RBB}
+          - {block: REN, activity: C_54_REN}
+          - {block: MMU, activity: C_54_MMU}
+          - {block: Other, activity: C_54_Other}
+          - {block: IW, activity: C_54_IW}
+          - {block: FPIW, activity: C_54_FPIW}
+          - {block: ROB, activity: C_54_ROB}
+          - {block: IRF, activity: C_54_IRF}
+          - {block: FPRF, activity: C_54_FPRF}
+          - {block: CALU, activity: C_54_CALU}
+          - {block: IALU, activity: C_54_IALU}
+          - {block: BTB, activity: C_54_BTB}
+          - {block: BP, activity: C_54_BP}
+          - {block: LQ, activity: C_54_LQ}
+          - {block: SQ, activity: C_54_SQ}
+          - {block: DC, activity: C_54_DC}
+          - {block: ID, activity: C_54_ID}
+          - {block: IB, activity: C_54_IB}
+          - {block: IC, activity: C_54_IC}
+          - {block: L2, activity: C_54_L2}
+      - component: C_55
+        contains:
+          - {block: FPU, activity: C_55_FPU}
+          - {block: RBB, activity: C_55_RBB}
+          - {block: REN, activity: C_55_REN}
+          - {block: MMU, activity: C_55_MMU}
+          - {block: Other, activity: C_55_Other}
+          - {block: IW, activity: C_55_IW}
+          - {block: FPIW, activity: C_55_FPIW}
+          - {block: ROB, activity: C_55_ROB}
+          - {block: IRF, activity: C_55_IRF}
+          - {block: FPRF, activity: C_55_FPRF}
+          - {block: CALU, activity: C_55_CALU}
+          - {block: IALU, activity: C_55_IALU}
+          - {block: BTB, activity: C_55_BTB}
+          - {block: BP, activity: C_55_BP}
+          - {block: LQ, activity: C_55_LQ}
+          - {block: SQ, activity: C_55_SQ}
+          - {block: DC, activity: C_55_DC}
+          - {block: ID, activity: C_55_ID}
+          - {block: IB, activity: C_55_IB}
+          - {block: IC, activity: C_55_IC}
+          - {block: L2, activity: C_55_L2}
+      - component: C_56
+        contains:
+          - {block: FPU, activity: C_56_FPU}
+          - {block: RBB, activity: C_56_RBB}
+          - {block: REN, activity: C_56_REN}
+          - {block: MMU, activity: C_56_MMU}
+          - {block: Other, activity: C_56_Other}
+          - {block: IW, activity: C_56_IW}
+          - {block: FPIW, activity: C_56_FPIW}
+          - {block: ROB, activity: C_56_ROB}
+          - {block: IRF, activity: C_56_IRF}
+          - {block: FPRF, activity: C_56_FPRF}
+          - {block: CALU, activity: C_56_CALU}
+          - {block: IALU, activity: C_56_IALU}
+          - {block: BTB, activity: C_56_BTB}
+          - {block: BP, activity: C_56_BP}
+          - {block: LQ, activity: C_56_LQ}
+          - {block: SQ, activity: C_56_SQ}
+          - {block: DC, activity: C_56_DC}
+          - {block: ID, activity: C_56_ID}
+          - {block: IB, activity: C_56_IB}
+          - {block: IC, activity: C_56_IC}
+          - {block: L2, activity: C_56_L2}
+      - component: C_57
+        contains:
+          - {block: FPU, activity: C_57_FPU}
+          - {block: RBB, activity: C_57_RBB}
+          - {block: REN, activity: C_57_REN}
+          - {block: MMU, activity: C_57_MMU}
+          - {block: Other, activity: C_57_Other}
+          - {block: IW, activity: C_57_IW}
+          - {block: FPIW, activity: C_57_FPIW}
+          - {block: ROB, activity: C_57_ROB}
+          - {block: IRF, activity: C_57_IRF}
+          - {block: FPRF, activity: C_57_FPRF}
+          - {block: CALU, activity: C_57_CALU}
+          - {block: IALU, activity: C_57_IALU}
+          - {block: BTB, activity: C_57_BTB}
+          - {block: BP, activity: C_57_BP}
+          - {block: LQ, activity: C_57_LQ}
+          - {block: SQ, activity: C_57_SQ}
+          - {block: DC, activity: C_57_DC}
+          - {block: ID, activity: C_57_ID}
+          - {block: IB, activity: C_57_IB}
+          - {block: IC, activity: C_57_IC}
+          - {block: L2, activity: C_57_L2}
+      - component: C_58
+        contains:
+          - {block: FPU, activity: C_58_FPU}
+          - {block: RBB, activity: C_58_RBB}
+          - {block: REN, activity: C_58_REN}
+          - {block: MMU, activity: C_58_MMU}
+          - {block: Other, activity: C_58_Other}
+          - {block: IW, activity: C_58_IW}
+          - {block: FPIW, activity: C_58_FPIW}
+          - {block: ROB, activity: C_58_ROB}
+          - {block: IRF, activity: C_58_IRF}
+          - {block: FPRF, activity: C_58_FPRF}
+          - {block: CALU, activity: C_58_CALU}
+          - {block: IALU, activity: C_58_IALU}
+          - {block: BTB, activity: C_58_BTB}
+          - {block: BP, activity: C_58_BP}
+          - {block: LQ, activity: C_58_LQ}
+          - {block: SQ, activity: C_58_SQ}
+          - {block: DC, activity: C_58_DC}
+          - {block: ID, activity: C_58_ID}
+          - {block: IB, activity: C_58_IB}
+          - {block: IC, activity: C_58_IC}
+          - {block: L2, activity: C_58_L2}
+      - component: C_59
+        contains:
+          - {block: FPU, activity: C_59_FPU}
+          - {block: RBB, activity: C_59_RBB}
+          - {block: REN, activity: C_59_REN}
+          - {block: MMU, activity: C_59_MMU}
+          - {block: Other, activity: C_59_Other}
+          - {block: IW, activity: C_59_IW}
+          - {block: FPIW, activity: C_59_FPIW}
+          - {block: ROB, activity: C_59_ROB}
+          - {block: IRF, activity: C_59_IRF}
+          - {block: FPRF, activity: C_59_FPRF}
+          - {block: CALU, activity: C_59_CALU}
+          - {block: IALU, activity: C_59_IALU}
+          - {block: BTB, activity: C_59_BTB}
+          - {block: BP, activity: C_59_BP}
+          - {block: LQ, activity: C_59_LQ}
+          - {block: SQ, activity: C_59_SQ}
+          - {block: DC, activity: C_59_DC}
+          - {block: ID, activity: C_59_ID}
+          - {block: IB, activity: C_59_IB}
+          - {block: IC, activity: C_59_IC}
+          - {block: L2, activity: C_59_L2}
+      - component: C_60
+        contains:
+          - {block: FPU, activity: C_60_FPU}
+          - {block: RBB, activity: C_60_RBB}
+          - {block: REN, activity: C_60_REN}
+          - {block: MMU, activity: C_60_MMU}
+          - {block: Other, activity: C_60_Other}
+          - {block: IW, activity: C_60_IW}
+          - {block: FPIW, activity: C_60_FPIW}
+          - {block: ROB, activity: C_60_ROB}
+          - {block: IRF, activity: C_60_IRF}
+          - {block: FPRF, activity: C_60_FPRF}
+          - {block: CALU, activity: C_60_CALU}
+          - {block: IALU, activity: C_60_IALU}
+          - {block: BTB, activity: C_60_BTB}
+          - {block: BP, activity: C_60_BP}
+          - {block: LQ, activity: C_60_LQ}
+          - {block: SQ, activity: C_60_SQ}
+          - {block: DC, activity: C_60_DC}
+          - {block: ID, activity: C_60_ID}
+          - {block: IB, activity: C_60_IB}
+          - {block: IC, activity: C_60_IC}
+          - {block: L2, activity: C_60_L2}
+      - component: C_61
+        contains:
+          - {block: FPU, activity: C_61_FPU}
+          - {block: RBB, activity: C_61_RBB}
+          - {block: REN, activity: C_61_REN}
+          - {block: MMU, activity: C_61_MMU}
+          - {block: Other, activity: C_61_Other}
+          - {block: IW, activity: C_61_IW}
+          - {block: FPIW, activity: C_61_FPIW}
+          - {block: ROB, activity: C_61_ROB}
+          - {block: IRF, activity: C_61_IRF}
+          - {block: FPRF, activity: C_61_FPRF}
+          - {block: CALU, activity: C_61_CALU}
+          - {block: IALU, activity: C_61_IALU}
+          - {block: BTB, activity: C_61_BTB}
+          - {block: BP, activity: C_61_BP}
+          - {block: LQ, activity: C_61_LQ}
+          - {block: SQ, activity: C_61_SQ}
+          - {block: DC, activity: C_61_DC}
+          - {block: ID, activity: C_61_ID}
+          - {block: IB, activity: C_61_IB}
+          - {block: IC, activity: C_61_IC}
+          - {block: L2, activity: C_61_L2}
+      - component: C_62
+        contains:
+          - {block: FPU, activity: C_62_FPU}
+          - {block: RBB, activity: C_62_RBB}
+          - {block: REN, activity: C_62_REN}
+          - {block: MMU, activity: C_62_MMU}
+          - {block: Other, activity: C_62_Other}
+          - {block: IW, activity: C_62_IW}
+          - {block: FPIW, activity: C_62_FPIW}
+          - {block: ROB, activity: C_62_ROB}
+          - {block: IRF, activity: C_62_IRF}
+          - {block: FPRF, activity: C_62_FPRF}
+          - {block: CALU, activity: C_62_CALU}
+          - {block: IALU, activity: C_62_IALU}
+          - {block: BTB, activity: C_62_BTB}
+          - {block: BP, activity: C_62_BP}
+          - {block: LQ, activity: C_62_LQ}
+          - {block: SQ, activity: C_62_SQ}
+          - {block: DC, activity: C_62_DC}
+          - {block: ID, activity: C_62_ID}
+          - {block: IB, activity: C_62_IB}
+          - {block: IC, activity: C_62_IC}
+          - {block: L2, activity: C_62_L2}
+      - component: C_63
+        contains:
+          - {block: FPU, activity: C_63_FPU}
+          - {block: RBB, activity: C_63_RBB}
+          - {block: REN, activity: C_63_REN}
+          - {block: MMU, activity: C_63_MMU}
+          - {block: Other, activity: C_63_Other}
+          - {block: IW, activity: C_63_IW}
+          - {block: FPIW, activity: C_63_FPIW}
+          - {block: ROB, activity: C_63_ROB}
+          - {block: IRF, activity: C_63_IRF}
+          - {block: FPRF, activity: C_63_FPRF}
+          - {block: CALU, activity: C_63_CALU}
+          - {block: IALU, activity: C_63_IALU}
+          - {block: BTB, activity: C_63_BTB}
+          - {block: BP, activity: C_63_BP}
+          - {block: LQ, activity: C_63_LQ}
+          - {block: SQ, activity: C_63_SQ}
+          - {block: DC, activity: C_63_DC}
+          - {block: ID, activity: C_63_ID}
+          - {block: IB, activity: C_63_IB}
+          - {block: IC, activity: C_63_IC}
+          - {block: L2, activity: C_63_L2}
+  - socket: SPREADER
+    power_model: passive
+    contains:
+      - {block: SP_C_0_FPU}
+      - {block: SP_C_0_RBB}
+      - {block: SP_C_0_REN}
+      - {block: SP_C_0_MMU}
+      - {block: SP_C_0_Other}
+      - {block: SP_C_0_IW}
+      - {block: SP_C_0_FPIW}
+      - {block: SP_C_0_ROB}
+      - {block: SP_C_0_IRF}
+      - {block: SP_C_0_FPRF}
+      - {block: SP_C_0_CALU}
+      - {block: SP_C_0_IALU}
+      - {block: SP_C_0_BTB}
+      - {block: SP_C_0_BP}
+      - {block: SP_C_0_LQ}
+      - {block: SP_C_0_SQ}
+      - {block: SP_C_0_DC}
+      - {block: SP_C_0_ID}
+      - {block: SP_C_0_IB}
+      - {block: SP_C_0_IC}
+      - {block: SP_C_0_L2}
+      - {block: SP_C_1_FPU}
+      - {block: SP_C_1_RBB}
+      - {block: SP_C_1_REN}
+      - {block: SP_C_1_MMU}
+      - {block: SP_C_1_Other}
+      - {block: SP_C_1_IW}
+      - {block: SP_C_1_FPIW}
+      - {block: SP_C_1_ROB}
+      - {block: SP_C_1_IRF}
+      - {block: SP_C_1_FPRF}
+      - {block: SP_C_1_CALU}
+      - {block: SP_C_1_IALU}
+      - {block: SP_C_1_BTB}
+      - {block: SP_C_1_BP}
+      - {block: SP_C_1_LQ}
+      - {block: SP_C_1_SQ}
+      - {block: SP_C_1_DC}
+      - {block: SP_C_1_ID}
+      - {block: SP_C_1_IB}
+      - {block: SP_C_1_IC}
+      - {block: SP_C_1_L2}
+      - {block: SP_C_2_FPU}
+      - {block: SP_C_2_RBB}
+      - {block: SP_C_2_REN}
+      - {block: SP_C_2_MMU}
+      - {block: SP_C_2_Other}
+      - {block: SP_C_2_IW}
+      - {block: SP_C_2_FPIW}
+      - {block: SP_C_2_ROB}
+      - {block: SP_C_2_IRF}
+      - {block: SP_C_2_FPRF}
+      - {block: SP_C_2_CALU}
+      - {block: SP_C_2_IALU}
+      - {block: SP_C_2_BTB}
+      - {block: SP_C_2_BP}
+      - {block: SP_C_2_LQ}
+      - {block: SP_C_2_SQ}
+      - {block: SP_C_2_DC}
+      - {block: SP_C_2_ID}
+      - {block: SP_C_2_IB}
+      - {block: SP_C_2_IC}
+      - {block: SP_C_2_L2}
+      - {block: SP_C_3_FPU}
+      - {block: SP_C_3_RBB}
+      - {block: SP_C_3_REN}
+      - {block: SP_C_3_MMU}
+      - {block: SP_C_3_Other}
+      - {block: SP_C_3_IW}
+      - {block: SP_C_3_FPIW}
+      - {block: SP_C_3_ROB}
+      - {block: SP_C_3_IRF}
+      - {block: SP_C_3_FPRF}
+      - {block: SP_C_3_CALU}
+      - {block: SP_C_3_IALU}
+      - {block: SP_C_3_BTB}
+      - {block: SP_C_3_BP}
+      - {block: SP_C_3_LQ}
+      - {block: SP_C_3_SQ}
+      - {block: SP_C_3_DC}
+      - {block: SP_C_3_ID}
+      - {block: SP_C_3_IB}
+      - {block: SP_C_3_IC}
+      - {block: SP_C_3_L2}
+      - {block: SP_C_4_FPU}
+      - {block: SP_C_4_RBB}
+      - {block: SP_C_4_REN}
+      - {block: SP_C_4_MMU}
+      - {block: SP_C_4_Other}
+      - {block: SP_C_4_IW}
+      - {block: SP_C_4_FPIW}
+      - {block: SP_C_4_ROB}
+      - {block: SP_C_4_IRF}
+      - {block: SP_C_4_FPRF}
+      - {block: SP_C_4_CALU}
+      - {block: SP_C_4_IALU}
+      - {block: SP_C_4_BTB}
+      - {block: SP_C_4_BP}
+      - {block: SP_C_4_LQ}
+      - {block: SP_C_4_SQ}
+      - {block: SP_C_4_DC}
+      - {block: SP_C_4_ID}
+      - {block: SP_C_4_IB}
+      - {block: SP_C_4_IC}
+      - {block: SP_C_4_L2}
+      - {block: SP_C_5_FPU}
+      - {block: SP_C_5_RBB}
+      - {block: SP_C_5_REN}
+      - {block: SP_C_5_MMU}
+      - {block: SP_C_5_Other}
+      - {block: SP_C_5_IW}
+      - {block: SP_C_5_FPIW}
+      - {block: SP_C_5_ROB}
+      - {block: SP_C_5_IRF}
+      - {block: SP_C_5_FPRF}
+      - {block: SP_C_5_CALU}
+      - {block: SP_C_5_IALU}
+      - {block: SP_C_5_BTB}
+      - {block: SP_C_5_BP}
+      - {block: SP_C_5_LQ}
+      - {block: SP_C_5_SQ}
+      - {block: SP_C_5_DC}
+      - {block: SP_C_5_ID}
+      - {block: SP_C_5_IB}
+      - {block: SP_C_5_IC}
+      - {block: SP_C_5_L2}
+      - {block: SP_C_6_FPU}
+      - {block: SP_C_6_RBB}
+      - {block: SP_C_6_REN}
+      - {block: SP_C_6_MMU}
+      - {block: SP_C_6_Other}
+      - {block: SP_C_6_IW}
+      - {block: SP_C_6_FPIW}
+      - {block: SP_C_6_ROB}
+      - {block: SP_C_6_IRF}
+      - {block: SP_C_6_FPRF}
+      - {block: SP_C_6_CALU}
+      - {block: SP_C_6_IALU}
+      - {block: SP_C_6_BTB}
+      - {block: SP_C_6_BP}
+      - {block: SP_C_6_LQ}
+      - {block: SP_C_6_SQ}
+      - {block: SP_C_6_DC}
+      - {block: SP_C_6_ID}
+      - {block: SP_C_6_IB}
+      - {block: SP_C_6_IC}
+      - {block: SP_C_6_L2}
+      - {block: SP_C_7_FPU}
+      - {block: SP_C_7_RBB}
+      - {block: SP_C_7_REN}
+      - {block: SP_C_7_MMU}
+      - {block: SP_C_7_Other}
+      - {block: SP_C_7_IW}
+      - {block: SP_C_7_FPIW}
+      - {block: SP_C_7_ROB}
+      - {block: SP_C_7_IRF}
+      - {block: SP_C_7_FPRF}
+      - {block: SP_C_7_CALU}
+      - {block: SP_C_7_IALU}
+      - {block: SP_C_7_BTB}
+      - {block: SP_C_7_BP}
+      - {block: SP_C_7_LQ}
+      - {block: SP_C_7_SQ}
+      - {block: SP_C_7_DC}
+      - {block: SP_C_7_ID}
+      - {block: SP_C_7_IB}
+      - {block: SP_C_7_IC}
+      - {block: SP_C_7_L2}
+      - {block: SP_C_8_FPU}
+      - {block: SP_C_8_RBB}
+      - {block: SP_C_8_REN}
+      - {block: SP_C_8_MMU}
+      - {block: SP_C_8_Other}
+      - {block: SP_C_8_IW}
+      - {block: SP_C_8_FPIW}
+      - {block: SP_C_8_ROB}
+      - {block: SP_C_8_IRF}
+      - {block: SP_C_8_FPRF}
+      - {block: SP_C_8_CALU}
+      - {block: SP_C_8_IALU}
+      - {block: SP_C_8_BTB}
+      - {block: SP_C_8_BP}
+      - {block: SP_C_8_LQ}
+      - {block: SP_C_8_SQ}
+      - {block: SP_C_8_DC}
+      - {block: SP_C_8_ID}
+      - {block: SP_C_8_IB}
+      - {block: SP_C_8_IC}
+      - {block: SP_C_8_L2}
+      - {block: SP_C_9_FPU}
+      - {block: SP_C_9_RBB}
+      - {block: SP_C_9_REN}
+      - {block: SP_C_9_MMU}
+      - {block: SP_C_9_Other}
+      - {block: SP_C_9_IW}
+      - {block: SP_C_9_FPIW}
+      - {block: SP_C_9_ROB}
+      - {block: SP_C_9_IRF}
+      - {block: SP_C_9_FPRF}
+      - {block: SP_C_9_CALU}
+      - {block: SP_C_9_IALU}
+      - {block: SP_C_9_BTB}
+      - {block: SP_C_9_BP}
+      - {block: SP_C_9_LQ}
+      - {block: SP_C_9_SQ}
+      - {block: SP_C_9_DC}
+      - {block: SP_C_9_ID}
+      - {block: SP_C_9_IB}
+      - {block: SP_C_9_IC}
+      - {block: SP_C_9_L2}
+      - {block: SP_C_10_FPU}
+      - {block: SP_C_10_RBB}
+      - {block: SP_C_10_REN}
+      - {block: SP_C_10_MMU}
+      - {block: SP_C_10_Other}
+      - {block: SP_C_10_IW}
+      - {block: SP_C_10_FPIW}
+      - {block: SP_C_10_ROB}
+      - {block: SP_C_10_IRF}
+      - {block: SP_C_10_FPRF}
+      - {block: SP_C_10_CALU}
+      - {block: SP_C_10_IALU}
+      - {block: SP_C_10_BTB}
+      - {block: SP_C_10_BP}
+      - {block: SP_C_10_LQ}
+      - {block: SP_C_10_SQ}
+      - {block: SP_C_10_DC}
+      - {block: SP_C_10_ID}
+      - {block: SP_C_10_IB}
+      - {block: SP_C_10_IC}
+      - {block: SP_C_10_L2}
+      - {block: SP_C_11_FPU}
+      - {block: SP_C_11_RBB}
+      - {block: SP_C_11_REN}
+      - {block: SP_C_11_MMU}
+      - {block: SP_C_11_Other}
+      - {block: SP_C_11_IW}
+      - {block: SP_C_11_FPIW}
+      - {block: SP_C_11_ROB}
+      - {block: SP_C_11_IRF}
+      - {block: SP_C_11_FPRF}
+      - {block: SP_C_11_CALU}
+      - {block: SP_C_11_IALU}
+      - {block: SP_C_11_BTB}
+      - {block: SP_C_11_BP}
+      - {block: SP_C_11_LQ}
+      - {block: SP_C_11_SQ}
+      - {block: SP_C_11_DC}
+      - {block: SP_C_11_ID}
+      - {block: SP_C_11_IB}
+      - {block: SP_C_11_IC}
+      - {block: SP_C_11_L2}
+      - {block: SP_C_12_FPU}
+      - {block: SP_C_12_RBB}
+      - {block: SP_C_12_REN}
+      - {block: SP_C_12_MMU}
+      - {block: SP_C_12_Other}
+      - {block: SP_C_12_IW}
+      - {block: SP_C_12_FPIW}
+      - {block: SP_C_12_ROB}
+      - {block: SP_C_12_IRF}
+      - {block: SP_C_12_FPRF}
+      - {block: SP_C_12_CALU}
+      - {block: SP_C_12_IALU}
+      - {block: SP_C_12_BTB}
+      - {block: SP_C_12_BP}
+      - {block: SP_C_12_LQ}
+      - {block: SP_C_12_SQ}
+      - {block: SP_C_12_DC}
+      - {block: SP_C_12_ID}
+      - {block: SP_C_12_IB}
+      - {block: SP_C_12_IC}
+      - {block: SP_C_12_L2}
+      - {block: SP_C_13_FPU}
+      - {block: SP_C_13_RBB}
+      - {block: SP_C_13_REN}
+      - {block: SP_C_13_MMU}
+      - {block: SP_C_13_Other}
+      - {block: SP_C_13_IW}
+      - {block: SP_C_13_FPIW}
+      - {block: SP_C_13_ROB}
+      - {block: SP_C_13_IRF}
+      - {block: SP_C_13_FPRF}
+      - {block: SP_C_13_CALU}
+      - {block: SP_C_13_IALU}
+      - {block: SP_C_13_BTB}
+      - {block: SP_C_13_BP}
+      - {block: SP_C_13_LQ}
+      - {block: SP_C_13_SQ}
+      - {block: SP_C_13_DC}
+      - {block: SP_C_13_ID}
+      - {block: SP_C_13_IB}
+      - {block: SP_C_13_IC}
+      - {block: SP_C_13_L2}
+      - {block: SP_C_14_FPU}
+      - {block: SP_C_14_RBB}
+      - {block: SP_C_14_REN}
+      - {block: SP_C_14_MMU}
+      - {block: SP_C_14_Other}
+      - {block: SP_C_14_IW}
+      - {block: SP_C_14_FPIW}
+      - {block: SP_C_14_ROB}
+      - {block: SP_C_14_IRF}
+      - {block: SP_C_14_FPRF}
+      - {block: SP_C_14_CALU}
+      - {block: SP_C_14_IALU}
+      - {block: SP_C_14_BTB}
+      - {block: SP_C_14_BP}
+      - {block: SP_C_14_LQ}
+      - {block: SP_C_14_SQ}
+      - {block: SP_C_14_DC}
+      - {block: SP_C_14_ID}
+      - {block: SP_C_14_IB}
+      - {block: SP_C_14_IC}
+      - {block: SP_C_14_L2}
+      - {block: SP_C_15_FPU}
+      - {block: SP_C_15_RBB}
+      - {block: SP_C_15_REN}
+      - {block: SP_C_15_MMU}
+      - {block: SP_C_15_Other}
+      - {block: SP_C_15_IW}
+      - {block: SP_C_15_FPIW}
+      - {block: SP_C_15_ROB}
+      - {block: SP_C_15_IRF}
+      - {block: SP_C_15_FPRF}
+      - {block: SP_C_15_CALU}
+      - {block: SP_C_15_IALU}
+      - {block: SP_C_15_BTB}
+      - {block: SP_C_15_BP}
+      - {block: SP_C_15_LQ}
+      - {block: SP_C_15_SQ}
+      - {block: SP_C_15_DC}
+      - {block: SP_C_15_ID}
+      - {block: SP_C_15_IB}
+      - {block: SP_C_15_IC}
+      - {block: SP_C_15_L2}
+      - {block: SP_C_16_FPU}
+      - {block: SP_C_16_RBB}
+      - {block: SP_C_16_REN}
+      - {block: SP_C_16_MMU}
+      - {block: SP_C_16_Other}
+      - {block: SP_C_16_IW}
+      - {block: SP_C_16_FPIW}
+      - {block: SP_C_16_ROB}
+      - {block: SP_C_16_IRF}
+      - {block: SP_C_16_FPRF}
+      - {block: SP_C_16_CALU}
+      - {block: SP_C_16_IALU}
+      - {block: SP_C_16_BTB}
+      - {block: SP_C_16_BP}
+      - {block: SP_C_16_LQ}
+      - {block: SP_C_16_SQ}
+      - {block: SP_C_16_DC}
+      - {block: SP_C_16_ID}
+      - {block: SP_C_16_IB}
+      - {block: SP_C_16_IC}
+      - {block: SP_C_16_L2}
+      - {block: SP_C_17_FPU}
+      - {block: SP_C_17_RBB}
+      - {block: SP_C_17_REN}
+      - {block: SP_C_17_MMU}
+      - {block: SP_C_17_Other}
+      - {block: SP_C_17_IW}
+      - {block: SP_C_17_FPIW}
+      - {block: SP_C_17_ROB}
+      - {block: SP_C_17_IRF}
+      - {block: SP_C_17_FPRF}
+      - {block: SP_C_17_CALU}
+      - {block: SP_C_17_IALU}
+      - {block: SP_C_17_BTB}
+      - {block: SP_C_17_BP}
+      - {block: SP_C_17_LQ}
+      - {block: SP_C_17_SQ}
+      - {block: SP_C_17_DC}
+      - {block: SP_C_17_ID}
+      - {block: SP_C_17_IB}
+      - {block: SP_C_17_IC}
+      - {block: SP_C_17_L2}
+      - {block: SP_C_18_FPU}
+      - {block: SP_C_18_RBB}
+      - {block: SP_C_18_REN}
+      - {block: SP_C_18_MMU}
+      - {block: SP_C_18_Other}
+      - {block: SP_C_18_IW}
+      - {block: SP_C_18_FPIW}
+      - {block: SP_C_18_ROB}
+      - {block: SP_C_18_IRF}
+      - {block: SP_C_18_FPRF}
+      - {block: SP_C_18_CALU}
+      - {block: SP_C_18_IALU}
+      - {block: SP_C_18_BTB}
+      - {block: SP_C_18_BP}
+      - {block: SP_C_18_LQ}
+      - {block: SP_C_18_SQ}
+      - {block: SP_C_18_DC}
+      - {block: SP_C_18_ID}
+      - {block: SP_C_18_IB}
+      - {block: SP_C_18_IC}
+      - {block: SP_C_18_L2}
+      - {block: SP_C_19_FPU}
+      - {block: SP_C_19_RBB}
+      - {block: SP_C_19_REN}
+      - {block: SP_C_19_MMU}
+      - {block: SP_C_19_Other}
+      - {block: SP_C_19_IW}
+      - {block: SP_C_19_FPIW}
+      - {block: SP_C_19_ROB}
+      - {block: SP_C_19_IRF}
+      - {block: SP_C_19_FPRF}
+      - {block: SP_C_19_CALU}
+      - {block: SP_C_19_IALU}
+      - {block: SP_C_19_BTB}
+      - {block: SP_C_19_BP}
+      - {block: SP_C_19_LQ}
+      - {block: SP_C_19_SQ}
+      - {block: SP_C_19_DC}
+      - {block: SP_C_19_ID}
+      - {block: SP_C_19_IB}
+      - {block: SP_C_19_IC}
+      - {block: SP_C_19_L2}
+      - {block: SP_C_20_FPU}
+      - {block: SP_C_20_RBB}
+      - {block: SP_C_20_REN}
+      - {block: SP_C_20_MMU}
+      - {block: SP_C_20_Other}
+      - {block: SP_C_20_IW}
+      - {block: SP_C_20_FPIW}
+      - {block: SP_C_20_ROB}
+      - {block: SP_C_20_IRF}
+      - {block: SP_C_20_FPRF}
+      - {block: SP_C_20_CALU}
+      - {block: SP_C_20_IALU}
+      - {block: SP_C_20_BTB}
+      - {block: SP_C_20_BP}
+      - {block: SP_C_20_LQ}
+      - {block: SP_C_20_SQ}
+      - {block: SP_C_20_DC}
+      - {block: SP_C_20_ID}
+      - {block: SP_C_20_IB}
+      - {block: SP_C_20_IC}
+      - {block: SP_C_20_L2}
+      - {block: SP_C_21_FPU}
+      - {block: SP_C_21_RBB}
+      - {block: SP_C_21_REN}
+      - {block: SP_C_21_MMU}
+      - {block: SP_C_21_Other}
+      - {block: SP_C_21_IW}
+      - {block: SP_C_21_FPIW}
+      - {block: SP_C_21_ROB}
+      - {block: SP_C_21_IRF}
+      - {block: SP_C_21_FPRF}
+      - {block: SP_C_21_CALU}
+      - {block: SP_C_21_IALU}
+      - {block: SP_C_21_BTB}
+      - {block: SP_C_21_BP}
+      - {block: SP_C_21_LQ}
+      - {block: SP_C_21_SQ}
+      - {block: SP_C_21_DC}
+      - {block: SP_C_21_ID}
+      - {block: SP_C_21_IB}
+      - {block: SP_C_21_IC}
+      - {block: SP_C_21_L2}
+      - {block: SP_C_22_FPU}
+      - {block: SP_C_22_RBB}
+      - {block: SP_C_22_REN}
+      - {block: SP_C_22_MMU}
+      - {block: SP_C_22_Other}
+      - {block: SP_C_22_IW}
+      - {block: SP_C_22_FPIW}
+      - {block: SP_C_22_ROB}
+      - {block: SP_C_22_IRF}
+      - {block: SP_C_22_FPRF}
+      - {block: SP_C_22_CALU}
+      - {block: SP_C_22_IALU}
+      - {block: SP_C_22_BTB}
+      - {block: SP_C_22_BP}
+      - {block: SP_C_22_LQ}
+      - {block: SP_C_22_SQ}
+      - {block: SP_C_22_DC}
+      - {block: SP_C_22_ID}
+      - {block: SP_C_22_IB}
+      - {block: SP_C_22_IC}
+      - {block: SP_C_22_L2}
+      - {block: SP_C_23_FPU}
+      - {block: SP_C_23_RBB}
+      - {block: SP_C_23_REN}
+      - {block: SP_C_23_MMU}
+      - {block: SP_C_23_Other}
+      - {block: SP_C_23_IW}
+      - {block: SP_C_23_FPIW}
+      - {block: SP_C_23_ROB}
+      - {block: SP_C_23_IRF}
+      - {block: SP_C_23_FPRF}
+      - {block: SP_C_23_CALU}
+      - {block: SP_C_23_IALU}
+      - {block: SP_C_23_BTB}
+      - {block: SP_C_23_BP}
+      - {block: SP_C_23_LQ}
+      - {block: SP_C_23_SQ}
+      - {block: SP_C_23_DC}
+      - {block: SP_C_23_ID}
+      - {block: SP_C_23_IB}
+      - {block: SP_C_23_IC}
+      - {block: SP_C_23_L2}
+      - {block: SP_C_24_FPU}
+      - {block: SP_C_24_RBB}
+      - {block: SP_C_24_REN}
+      - {block: SP_C_24_MMU}
+      - {block: SP_C_24_Other}
+      - {block: SP_C_24_IW}
+      - {block: SP_C_24_FPIW}
+      - {block: SP_C_24_ROB}
+      - {block: SP_C_24_IRF}
+      - {block: SP_C_24_FPRF}
+      - {block: SP_C_24_CALU}
+      - {block: SP_C_24_IALU}
+      - {block: SP_C_24_BTB}
+      - {block: SP_C_24_BP}
+      - {block: SP_C_24_LQ}
+      - {block: SP_C_24_SQ}
+      - {block: SP_C_24_DC}
+      - {block: SP_C_24_ID}
+      - {block: SP_C_24_IB}
+      - {block: SP_C_24_IC}
+      - {block: SP_C_24_L2}
+      - {block: SP_C_25_FPU}
+      - {block: SP_C_25_RBB}
+      - {block: SP_C_25_REN}
+      - {block: SP_C_25_MMU}
+      - {block: SP_C_25_Other}
+      - {block: SP_C_25_IW}
+      - {block: SP_C_25_FPIW}
+      - {block: SP_C_25_ROB}
+      - {block: SP_C_25_IRF}
+      - {block: SP_C_25_FPRF}
+      - {block: SP_C_25_CALU}
+      - {block: SP_C_25_IALU}
+      - {block: SP_C_25_BTB}
+      - {block: SP_C_25_BP}
+      - {block: SP_C_25_LQ}
+      - {block: SP_C_25_SQ}
+      - {block: SP_C_25_DC}
+      - {block: SP_C_25_ID}
+      - {block: SP_C_25_IB}
+      - {block: SP_C_25_IC}
+      - {block: SP_C_25_L2}
+      - {block: SP_C_26_FPU}
+      - {block: SP_C_26_RBB}
+      - {block: SP_C_26_REN}
+      - {block: SP_C_26_MMU}
+      - {block: SP_C_26_Other}
+      - {block: SP_C_26_IW}
+      - {block: SP_C_26_FPIW}
+      - {block: SP_C_26_ROB}
+      - {block: SP_C_26_IRF}
+      - {block: SP_C_26_FPRF}
+      - {block: SP_C_26_CALU}
+      - {block: SP_C_26_IALU}
+      - {block: SP_C_26_BTB}
+      - {block: SP_C_26_BP}
+      - {block: SP_C_26_LQ}
+      - {block: SP_C_26_SQ}
+      - {block: SP_C_26_DC}
+      - {block: SP_C_26_ID}
+      - {block: SP_C_26_IB}
+      - {block: SP_C_26_IC}
+      - {block: SP_C_26_L2}
+      - {block: SP_C_27_FPU}
+      - {block: SP_C_27_RBB}
+      - {block: SP_C_27_REN}
+      - {block: SP_C_27_MMU}
+      - {block: SP_C_27_Other}
+      - {block: SP_C_27_IW}
+      - {block: SP_C_27_FPIW}
+      - {block: SP_C_27_ROB}
+      - {block: SP_C_27_IRF}
+      - {block: SP_C_27_FPRF}
+      - {block: SP_C_27_CALU}
+      - {block: SP_C_27_IALU}
+      - {block: SP_C_27_BTB}
+      - {block: SP_C_27_BP}
+      - {block: SP_C_27_LQ}
+      - {block: SP_C_27_SQ}
+      - {block: SP_C_27_DC}
+      - {block: SP_C_27_ID}
+      - {block: SP_C_27_IB}
+      - {block: SP_C_27_IC}
+      - {block: SP_C_27_L2}
+      - {block: SP_C_28_FPU}
+      - {block: SP_C_28_RBB}
+      - {block: SP_C_28_REN}
+      - {block: SP_C_28_MMU}
+      - {block: SP_C_28_Other}
+      - {block: SP_C_28_IW}
+      - {block: SP_C_28_FPIW}
+      - {block: SP_C_28_ROB}
+      - {block: SP_C_28_IRF}
+      - {block: SP_C_28_FPRF}
+      - {block: SP_C_28_CALU}
+      - {block: SP_C_28_IALU}
+      - {block: SP_C_28_BTB}
+      - {block: SP_C_28_BP}
+      - {block: SP_C_28_LQ}
+      - {block: SP_C_28_SQ}
+      - {block: SP_C_28_DC}
+      - {block: SP_C_28_ID}
+      - {block: SP_C_28_IB}
+      - {block: SP_C_28_IC}
+      - {block: SP_C_28_L2}
+      - {block: SP_C_29_FPU}
+      - {block: SP_C_29_RBB}
+      - {block: SP_C_29_REN}
+      - {block: SP_C_29_MMU}
+      - {block: SP_C_29_Other}
+      - {block: SP_C_29_IW}
+      - {block: SP_C_29_FPIW}
+      - {block: SP_C_29_ROB}
+      - {block: SP_C_29_IRF}
+      - {block: SP_C_29_FPRF}
+      - {block: SP_C_29_CALU}
+      - {block: SP_C_29_IALU}
+      - {block: SP_C_29_BTB}
+      - {block: SP_C_29_BP}
+      - {block: SP_C_29_LQ}
+      - {block: SP_C_29_SQ}
+      - {block: SP_C_29_DC}
+      - {block: SP_C_29_ID}
+      - {block: SP_C_29_IB}
+      - {block: SP_C_29_IC}
+      - {block: SP_C_29_L2}
+      - {block: SP_C_30_FPU}
+      - {block: SP_C_30_RBB}
+      - {block: SP_C_30_REN}
+      - {block: SP_C_30_MMU}
+      - {block: SP_C_30_Other}
+      - {block: SP_C_30_IW}
+      - {block: SP_C_30_FPIW}
+      - {block: SP_C_30_ROB}
+      - {block: SP_C_30_IRF}
+      - {block: SP_C_30_FPRF}
+      - {block: SP_C_30_CALU}
+      - {block: SP_C_30_IALU}
+      - {block: SP_C_30_BTB}
+      - {block: SP_C_30_BP}
+      - {block: SP_C_30_LQ}
+      - {block: SP_C_30_SQ}
+      - {block: SP_C_30_DC}
+      - {block: SP_C_30_ID}
+      - {block: SP_C_30_IB}
+      - {block: SP_C_30_IC}
+      - {block: SP_C_30_L2}
+      - {block: SP_C_31_FPU}
+      - {block: SP_C_31_RBB}
+      - {block: SP_C_31_REN}
+      - {block: SP_C_31_MMU}
+      - {block: SP_C_31_Other}
+      - {block: SP_C_31_IW}
+      - {block: SP_C_31_FPIW}
+      - {block: SP_C_31_ROB}
+      - {block: SP_C_31_IRF}
+      - {block: SP_C_31_FPRF}
+      - {block: SP_C_31_CALU}
+      - {block: SP_C_31_IALU}
+      - {block: SP_C_31_BTB}
+      - {block: SP_C_31_BP}
+      - {block: SP_C_31_LQ}
+      - {block: SP_C_31_SQ}
+      - {block: SP_C_31_DC}
+      - {block: SP_C_31_ID}
+      - {block: SP_C_31_IB}
+      - {block: SP_C_31_IC}
+      - {block: SP_C_31_L2}
+      - {block: SP_C_32_FPU}
+      - {block: SP_C_32_RBB}
+      - {block: SP_C_32_REN}
+      - {block: SP_C_32_MMU}
+      - {block: SP_C_32_Other}
+      - {block: SP_C_32_IW}
+      - {block: SP_C_32_FPIW}
+      - {block: SP_C_32_ROB}
+      - {block: SP_C_32_IRF}
+      - {block: SP_C_32_FPRF}
+      - {block: SP_C_32_CALU}
+      - {block: SP_C_32_IALU}
+      - {block: SP_C_32_BTB}
+      - {block: SP_C_32_BP}
+      - {block: SP_C_32_LQ}
+      - {block: SP_C_32_SQ}
+      - {block: SP_C_32_DC}
+      - {block: SP_C_32_ID}
+      - {block: SP_C_32_IB}
+      - {block: SP_C_32_IC}
+      - {block: SP_C_32_L2}
+      - {block: SP_C_33_FPU}
+      - {block: SP_C_33_RBB}
+      - {block: SP_C_33_REN}
+      - {block: SP_C_33_MMU}
+      - {block: SP_C_33_Other}
+      - {block: SP_C_33_IW}
+      - {block: SP_C_33_FPIW}
+      - {block: SP_C_33_ROB}
+      - {block: SP_C_33_IRF}
+      - {block: SP_C_33_FPRF}
+      - {block: SP_C_33_CALU}
+      - {block: SP_C_33_IALU}
+      - {block: SP_C_33_BTB}
+      - {block: SP_C_33_BP}
+      - {block: SP_C_33_LQ}
+      - {block: SP_C_33_SQ}
+      - {block: SP_C_33_DC}
+      - {block: SP_C_33_ID}
+      - {block: SP_C_33_IB}
+      - {block: SP_C_33_IC}
+      - {block: SP_C_33_L2}
+      - {block: SP_C_34_FPU}
+      - {block: SP_C_34_RBB}
+      - {block: SP_C_34_REN}
+      - {block: SP_C_34_MMU}
+      - {block: SP_C_34_Other}
+      - {block: SP_C_34_IW}
+      - {block: SP_C_34_FPIW}
+      - {block: SP_C_34_ROB}
+      - {block: SP_C_34_IRF}
+      - {block: SP_C_34_FPRF}
+      - {block: SP_C_34_CALU}
+      - {block: SP_C_34_IALU}
+      - {block: SP_C_34_BTB}
+      - {block: SP_C_34_BP}
+      - {block: SP_C_34_LQ}
+      - {block: SP_C_34_SQ}
+      - {block: SP_C_34_DC}
+      - {block: SP_C_34_ID}
+      - {block: SP_C_34_IB}
+      - {block: SP_C_34_IC}
+      - {block: SP_C_34_L2}
+      - {block: SP_C_35_FPU}
+      - {block: SP_C_35_RBB}
+      - {block: SP_C_35_REN}
+      - {block: SP_C_35_MMU}
+      - {block: SP_C_35_Other}
+      - {block: SP_C_35_IW}
+      - {block: SP_C_35_FPIW}
+      - {block: SP_C_35_ROB}
+      - {block: SP_C_35_IRF}
+      - {block: SP_C_35_FPRF}
+      - {block: SP_C_35_CALU}
+      - {block: SP_C_35_IALU}
+      - {block: SP_C_35_BTB}
+      - {block: SP_C_35_BP}
+      - {block: SP_C_35_LQ}
+      - {block: SP_C_35_SQ}
+      - {block: SP_C_35_DC}
+      - {block: SP_C_35_ID}
+      - {block: SP_C_35_IB}
+      - {block: SP_C_35_IC}
+      - {block: SP_C_35_L2}
+      - {block: SP_C_36_FPU}
+      - {block: SP_C_36_RBB}
+      - {block: SP_C_36_REN}
+      - {block: SP_C_36_MMU}
+      - {block: SP_C_36_Other}
+      - {block: SP_C_36_IW}
+      - {block: SP_C_36_FPIW}
+      - {block: SP_C_36_ROB}
+      - {block: SP_C_36_IRF}
+      - {block: SP_C_36_FPRF}
+      - {block: SP_C_36_CALU}
+      - {block: SP_C_36_IALU}
+      - {block: SP_C_36_BTB}
+      - {block: SP_C_36_BP}
+      - {block: SP_C_36_LQ}
+      - {block: SP_C_36_SQ}
+      - {block: SP_C_36_DC}
+      - {block: SP_C_36_ID}
+      - {block: SP_C_36_IB}
+      - {block: SP_C_36_IC}
+      - {block: SP_C_36_L2}
+      - {block: SP_C_37_FPU}
+      - {block: SP_C_37_RBB}
+      - {block: SP_C_37_REN}
+      - {block: SP_C_37_MMU}
+      - {block: SP_C_37_Other}
+      - {block: SP_C_37_IW}
+      - {block: SP_C_37_FPIW}
+      - {block: SP_C_37_ROB}
+      - {block: SP_C_37_IRF}
+      - {block: SP_C_37_FPRF}
+      - {block: SP_C_37_CALU}
+      - {block: SP_C_37_IALU}
+      - {block: SP_C_37_BTB}
+      - {block: SP_C_37_BP}
+      - {block: SP_C_37_LQ}
+      - {block: SP_C_37_SQ}
+      - {block: SP_C_37_DC}
+      - {block: SP_C_37_ID}
+      - {block: SP_C_37_IB}
+      - {block: SP_C_37_IC}
+      - {block: SP_C_37_L2}
+      - {block: SP_C_38_FPU}
+      - {block: SP_C_38_RBB}
+      - {block: SP_C_38_REN}
+      - {block: SP_C_38_MMU}
+      - {block: SP_C_38_Other}
+      - {block: SP_C_38_IW}
+      - {block: SP_C_38_FPIW}
+      - {block: SP_C_38_ROB}
+      - {block: SP_C_38_IRF}
+      - {block: SP_C_38_FPRF}
+      - {block: SP_C_38_CALU}
+      - {block: SP_C_38_IALU}
+      - {block: SP_C_38_BTB}
+      - {block: SP_C_38_BP}
+      - {block: SP_C_38_LQ}
+      - {block: SP_C_38_SQ}
+      - {block: SP_C_38_DC}
+      - {block: SP_C_38_ID}
+      - {block: SP_C_38_IB}
+      - {block: SP_C_38_IC}
+      - {block: SP_C_38_L2}
+      - {block: SP_C_39_FPU}
+      - {block: SP_C_39_RBB}
+      - {block: SP_C_39_REN}
+      - {block: SP_C_39_MMU}
+      - {block: SP_C_39_Other}
+      - {block: SP_C_39_IW}
+      - {block: SP_C_39_FPIW}
+      - {block: SP_C_39_ROB}
+      - {block: SP_C_39_IRF}
+      - {block: SP_C_39_FPRF}
+      - {block: SP_C_39_CALU}
+      - {block: SP_C_39_IALU}
+      - {block: SP_C_39_BTB}
+      - {block: SP_C_39_BP}
+      - {block: SP_C_39_LQ}
+      - {block: SP_C_39_SQ}
+      - {block: SP_C_39_DC}
+      - {block: SP_C_39_ID}
+      - {block: SP_C_39_IB}
+      - {block: SP_C_39_IC}
+      - {block: SP_C_39_L2}
+      - {block: SP_C_40_FPU}
+      - {block: SP_C_40_RBB}
+      - {block: SP_C_40_REN}
+      - {block: SP_C_40_MMU}
+      - {block: SP_C_40_Other}
+      - {block: SP_C_40_IW}
+      - {block: SP_C_40_FPIW}
+      - {block: SP_C_40_ROB}
+      - {block: SP_C_40_IRF}
+      - {block: SP_C_40_FPRF}
+      - {block: SP_C_40_CALU}
+      - {block: SP_C_40_IALU}
+      - {block: SP_C_40_BTB}
+      - {block: SP_C_40_BP}
+      - {block: SP_C_40_LQ}
+      - {block: SP_C_40_SQ}
+      - {block: SP_C_40_DC}
+      - {block: SP_C_40_ID}
+      - {block: SP_C_40_IB}
+      - {block: SP_C_40_IC}
+      - {block: SP_C_40_L2}
+      - {block: SP_C_41_FPU}
+      - {block: SP_C_41_RBB}
+      - {block: SP_C_41_REN}
+      - {block: SP_C_41_MMU}
+      - {block: SP_C_41_Other}
+      - {block: SP_C_41_IW}
+      - {block: SP_C_41_FPIW}
+      - {block: SP_C_41_ROB}
+      - {block: SP_C_41_IRF}
+      - {block: SP_C_41_FPRF}
+      - {block: SP_C_41_CALU}
+      - {block: SP_C_41_IALU}
+      - {block: SP_C_41_BTB}
+      - {block: SP_C_41_BP}
+      - {block: SP_C_41_LQ}
+      - {block: SP_C_41_SQ}
+      - {block: SP_C_41_DC}
+      - {block: SP_C_41_ID}
+      - {block: SP_C_41_IB}
+      - {block: SP_C_41_IC}
+      - {block: SP_C_41_L2}
+      - {block: SP_C_42_FPU}
+      - {block: SP_C_42_RBB}
+      - {block: SP_C_42_REN}
+      - {block: SP_C_42_MMU}
+      - {block: SP_C_42_Other}
+      - {block: SP_C_42_IW}
+      - {block: SP_C_42_FPIW}
+      - {block: SP_C_42_ROB}
+      - {block: SP_C_42_IRF}
+      - {block: SP_C_42_FPRF}
+      - {block: SP_C_42_CALU}
+      - {block: SP_C_42_IALU}
+      - {block: SP_C_42_BTB}
+      - {block: SP_C_42_BP}
+      - {block: SP_C_42_LQ}
+      - {block: SP_C_42_SQ}
+      - {block: SP_C_42_DC}
+      - {block: SP_C_42_ID}
+      - {block: SP_C_42_IB}
+      - {block: SP_C_42_IC}
+      - {block: SP_C_42_L2}
+      - {block: SP_C_43_FPU}
+      - {block: SP_C_43_RBB}
+      - {block: SP_C_43_REN}
+      - {block: SP_C_43_MMU}
+      - {block: SP_C_43_Other}
+      - {block: SP_C_43_IW}
+      - {block: SP_C_43_FPIW}
+      - {block: SP_C_43_ROB}
+      - {block: SP_C_43_IRF}
+      - {block: SP_C_43_FPRF}
+      - {block: SP_C_43_CALU}
+      - {block: SP_C_43_IALU}
+      - {block: SP_C_43_BTB}
+      - {block: SP_C_43_BP}
+      - {block: SP_C_43_LQ}
+      - {block: SP_C_43_SQ}
+      - {block: SP_C_43_DC}
+      - {block: SP_C_43_ID}
+      - {block: SP_C_43_IB}
+      - {block: SP_C_43_IC}
+      - {block: SP_C_43_L2}
+      - {block: SP_C_44_FPU}
+      - {block: SP_C_44_RBB}
+      - {block: SP_C_44_REN}
+      - {block: SP_C_44_MMU}
+      - {block: SP_C_44_Other}
+      - {block: SP_C_44_IW}
+      - {block: SP_C_44_FPIW}
+      - {block: SP_C_44_ROB}
+      - {block: SP_C_44_IRF}
+      - {block: SP_C_44_FPRF}
+      - {block: SP_C_44_CALU}
+      - {block: SP_C_44_IALU}
+      - {block: SP_C_44_BTB}
+      - {block: SP_C_44_BP}
+      - {block: SP_C_44_LQ}
+      - {block: SP_C_44_SQ}
+      - {block: SP_C_44_DC}
+      - {block: SP_C_44_ID}
+      - {block: SP_C_44_IB}
+      - {block: SP_C_44_IC}
+      - {block: SP_C_44_L2}
+      - {block: SP_C_45_FPU}
+      - {block: SP_C_45_RBB}
+      - {block: SP_C_45_REN}
+      - {block: SP_C_45_MMU}
+      - {block: SP_C_45_Other}
+      - {block: SP_C_45_IW}
+      - {block: SP_C_45_FPIW}
+      - {block: SP_C_45_ROB}
+      - {block: SP_C_45_IRF}
+      - {block: SP_C_45_FPRF}
+      - {block: SP_C_45_CALU}
+      - {block: SP_C_45_IALU}
+      - {block: SP_C_45_BTB}
+      - {block: SP_C_45_BP}
+      - {block: SP_C_45_LQ}
+      - {block: SP_C_45_SQ}
+      - {block: SP_C_45_DC}
+      - {block: SP_C_45_ID}
+      - {block: SP_C_45_IB}
+      - {block: SP_C_45_IC}
+      - {block: SP_C_45_L2}
+      - {block: SP_C_46_FPU}
+      - {block: SP_C_46_RBB}
+      - {block: SP_C_46_REN}
+      - {block: SP_C_46_MMU}
+      - {block: SP_C_46_Other}
+      - {block: SP_C_46_IW}
+      - {block: SP_C_46_FPIW}
+      - {block: SP_C_46_ROB}
+      - {block: SP_C_46_IRF}
+      - {block: SP_C_46_FPRF}
+      - {block: SP_C_46_CALU}
+      - {block: SP_C_46_IALU}
+      - {block: SP_C_46_BTB}
+      - {block: SP_C_46_BP}
+      - {block: SP_C_46_LQ}
+      - {block: SP_C_46_SQ}
+      - {block: SP_C_46_DC}
+      - {block: SP_C_46_ID}
+      - {block: SP_C_46_IB}
+      - {block: SP_C_46_IC}
+      - {block: SP_C_46_L2}
+      - {block: SP_C_47_FPU}
+      - {block: SP_C_47_RBB}
+      - {block: SP_C_47_REN}
+      - {block: SP_C_47_MMU}
+      - {block: SP_C_47_Other}
+      - {block: SP_C_47_IW}
+      - {block: SP_C_47_FPIW}
+      - {block: SP_C_47_ROB}
+      - {block: SP_C_47_IRF}
+      - {block: SP_C_47_FPRF}
+      - {block: SP_C_47_CALU}
+      - {block: SP_C_47_IALU}
+      - {block: SP_C_47_BTB}
+      - {block: SP_C_47_BP}
+      - {block: SP_C_47_LQ}
+      - {block: SP_C_47_SQ}
+      - {block: SP_C_47_DC}
+      - {block: SP_C_47_ID}
+      - {block: SP_C_47_IB}
+      - {block: SP_C_47_IC}
+      - {block: SP_C_47_L2}
+      - {block: SP_C_48_FPU}
+      - {block: SP_C_48_RBB}
+      - {block: SP_C_48_REN}
+      - {block: SP_C_48_MMU}
+      - {block: SP_C_48_Other}
+      - {block: SP_C_48_IW}
+      - {block: SP_C_48_FPIW}
+      - {block: SP_C_48_ROB}
+      - {block: SP_C_48_IRF}
+      - {block: SP_C_48_FPRF}
+      - {block: SP_C_48_CALU}
+      - {block: SP_C_48_IALU}
+      - {block: SP_C_48_BTB}
+      - {block: SP_C_48_BP}
+      - {block: SP_C_48_LQ}
+      - {block: SP_C_48_SQ}
+      - {block: SP_C_48_DC}
+      - {block: SP_C_48_ID}
+      - {block: SP_C_48_IB}
+      - {block: SP_C_48_IC}
+      - {block: SP_C_48_L2}
+      - {block: SP_C_49_FPU}
+      - {block: SP_C_49_RBB}
+      - {block: SP_C_49_REN}
+      - {block: SP_C_49_MMU}
+      - {block: SP_C_49_Other}
+      - {block: SP_C_49_IW}
+      - {block: SP_C_49_FPIW}
+      - {block: SP_C_49_ROB}
+      - {block: SP_C_49_IRF}
+      - {block: SP_C_49_FPRF}
+      - {block: SP_C_49_CALU}
+      - {block: SP_C_49_IALU}
+      - {block: SP_C_49_BTB}
+      - {block: SP_C_49_BP}
+      - {block: SP_C_49_LQ}
+      - {block: SP_C_49_SQ}
+      - {block: SP_C_49_DC}
+      - {block: SP_C_49_ID}
+      - {block: SP_C_49_IB}
+      - {block: SP_C_49_IC}
+      - {block: SP_C_49_L2}
+      - {block: SP_C_50_FPU}
+      - {block: SP_C_50_RBB}
+      - {block: SP_C_50_REN}
+      - {block: SP_C_50_MMU}
+      - {block: SP_C_50_Other}
+      - {block: SP_C_50_IW}
+      - {block: SP_C_50_FPIW}
+      - {block: SP_C_50_ROB}
+      - {block: SP_C_50_IRF}
+      - {block: SP_C_50_FPRF}
+      - {block: SP_C_50_CALU}
+      - {block: SP_C_50_IALU}
+      - {block: SP_C_50_BTB}
+      - {block: SP_C_50_BP}
+      - {block: SP_C_50_LQ}
+      - {block: SP_C_50_SQ}
+      - {block: SP_C_50_DC}
+      - {block: SP_C_50_ID}
+      - {block: SP_C_50_IB}
+      - {block: SP_C_50_IC}
+      - {block: SP_C_50_L2}
+      - {block: SP_C_51_FPU}
+      - {block: SP_C_51_RBB}
+      - {block: SP_C_51_REN}
+      - {block: SP_C_51_MMU}
+      - {block: SP_C_51_Other}
+      - {block: SP_C_51_IW}
+      - {block: SP_C_51_FPIW}
+      - {block: SP_C_51_ROB}
+      - {block: SP_C_51_IRF}
+      - {block: SP_C_51_FPRF}
+      - {block: SP_C_51_CALU}
+      - {block: SP_C_51_IALU}
+      - {block: SP_C_51_BTB}
+      - {block: SP_C_51_BP}
+      - {block: SP_C_51_LQ}
+      - {block: SP_C_51_SQ}
+      - {block: SP_C_51_DC}
+      - {block: SP_C_51_ID}
+      - {block: SP_C_51_IB}
+      - {block: SP_C_51_IC}
+      - {block: SP_C_51_L2}
+      - {block: SP_C_52_FPU}
+      - {block: SP_C_52_RBB}
+      - {block: SP_C_52_REN}
+      - {block: SP_C_52_MMU}
+      - {block: SP_C_52_Other}
+      - {block: SP_C_52_IW}
+      - {block: SP_C_52_FPIW}
+      - {block: SP_C_52_ROB}
+      - {block: SP_C_52_IRF}
+      - {block: SP_C_52_FPRF}
+      - {block: SP_C_52_CALU}
+      - {block: SP_C_52_IALU}
+      - {block: SP_C_52_BTB}
+      - {block: SP_C_52_BP}
+      - {block: SP_C_52_LQ}
+      - {block: SP_C_52_SQ}
+      - {block: SP_C_52_DC}
+      - {block: SP_C_52_ID}
+      - {block: SP_C_52_IB}
+      - {block: SP_C_52_IC}
+      - {block: SP_C_52_L2}
+      - {block: SP_C_53_FPU}
+      - {block: SP_C_53_RBB}
+      - {block: SP_C_53_REN}
+      - {block: SP_C_53_MMU}
+      - {block: SP_C_53_Other}
+      - {block: SP_C_53_IW}
+      - {block: SP_C_53_FPIW}
+      - {block: SP_C_53_ROB}
+      - {block: SP_C_53_IRF}
+      - {block: SP_C_53_FPRF}
+      - {block: SP_C_53_CALU}
+      - {block: SP_C_53_IALU}
+      - {block: SP_C_53_BTB}
+      - {block: SP_C_53_BP}
+      - {block: SP_C_53_LQ}
+      - {block: SP_C_53_SQ}
+      - {block: SP_C_53_DC}
+      - {block: SP_C_53_ID}
+      - {block: SP_C_53_IB}
+      - {block: SP_C_53_IC}
+      - {block: SP_C_53_L2}
+      - {block: SP_C_54_FPU}
+      - {block: SP_C_54_RBB}
+      - {block: SP_C_54_REN}
+      - {block: SP_C_54_MMU}
+      - {block: SP_C_54_Other}
+      - {block: SP_C_54_IW}
+      - {block: SP_C_54_FPIW}
+      - {block: SP_C_54_ROB}
+      - {block: SP_C_54_IRF}
+      - {block: SP_C_54_FPRF}
+      - {block: SP_C_54_CALU}
+      - {block: SP_C_54_IALU}
+      - {block: SP_C_54_BTB}
+      - {block: SP_C_54_BP}
+      - {block: SP_C_54_LQ}
+      - {block: SP_C_54_SQ}
+      - {block: SP_C_54_DC}
+      - {block: SP_C_54_ID}
+      - {block: SP_C_54_IB}
+      - {block: SP_C_54_IC}
+      - {block: SP_C_54_L2}
+      - {block: SP_C_55_FPU}
+      - {block: SP_C_55_RBB}
+      - {block: SP_C_55_REN}
+      - {block: SP_C_55_MMU}
+      - {block: SP_C_55_Other}
+      - {block: SP_C_55_IW}
+      - {block: SP_C_55_FPIW}
+      - {block: SP_C_55_ROB}
+      - {block: SP_C_55_IRF}
+      - {block: SP_C_55_FPRF}
+      - {block: SP_C_55_CALU}
+      - {block: SP_C_55_IALU}
+      - {block: SP_C_55_BTB}
+      - {block: SP_C_55_BP}
+      - {block: SP_C_55_LQ}
+      - {block: SP_C_55_SQ}
+      - {block: SP_C_55_DC}
+      - {block: SP_C_55_ID}
+      - {block: SP_C_55_IB}
+      - {block: SP_C_55_IC}
+      - {block: SP_C_55_L2}
+      - {block: SP_C_56_FPU}
+      - {block: SP_C_56_RBB}
+      - {block: SP_C_56_REN}
+      - {block: SP_C_56_MMU}
+      - {block: SP_C_56_Other}
+      - {block: SP_C_56_IW}
+      - {block: SP_C_56_FPIW}
+      - {block: SP_C_56_ROB}
+      - {block: SP_C_56_IRF}
+      - {block: SP_C_56_FPRF}
+      - {block: SP_C_56_CALU}
+      - {block: SP_C_56_IALU}
+      - {block: SP_C_56_BTB}
+      - {block: SP_C_56_BP}
+      - {block: SP_C_56_LQ}
+      - {block: SP_C_56_SQ}
+      - {block: SP_C_56_DC}
+      - {block: SP_C_56_ID}
+      - {block: SP_C_56_IB}
+      - {block: SP_C_56_IC}
+      - {block: SP_C_56_L2}
+      - {block: SP_C_57_FPU}
+      - {block: SP_C_57_RBB}
+      - {block: SP_C_57_REN}
+      - {block: SP_C_57_MMU}
+      - {block: SP_C_57_Other}
+      - {block: SP_C_57_IW}
+      - {block: SP_C_57_FPIW}
+      - {block: SP_C_57_ROB}
+      - {block: SP_C_57_IRF}
+      - {block: SP_C_57_FPRF}
+      - {block: SP_C_57_CALU}
+      - {block: SP_C_57_IALU}
+      - {block: SP_C_57_BTB}
+      - {block: SP_C_57_BP}
+      - {block: SP_C_57_LQ}
+      - {block: SP_C_57_SQ}
+      - {block: SP_C_57_DC}
+      - {block: SP_C_57_ID}
+      - {block: SP_C_57_IB}
+      - {block: SP_C_57_IC}
+      - {block: SP_C_57_L2}
+      - {block: SP_C_58_FPU}
+      - {block: SP_C_58_RBB}
+      - {block: SP_C_58_REN}
+      - {block: SP_C_58_MMU}
+      - {block: SP_C_58_Other}
+      - {block: SP_C_58_IW}
+      - {block: SP_C_58_FPIW}
+      - {block: SP_C_58_ROB}
+      - {block: SP_C_58_IRF}
+      - {block: SP_C_58_FPRF}
+      - {block: SP_C_58_CALU}
+      - {block: SP_C_58_IALU}
+      - {block: SP_C_58_BTB}
+      - {block: SP_C_58_BP}
+      - {block: SP_C_58_LQ}
+      - {block: SP_C_58_SQ}
+      - {block: SP_C_58_DC}
+      - {block: SP_C_58_ID}
+      - {block: SP_C_58_IB}
+      - {block: SP_C_58_IC}
+      - {block: SP_C_58_L2}
+      - {block: SP_C_59_FPU}
+      - {block: SP_C_59_RBB}
+      - {block: SP_C_59_REN}
+      - {block: SP_C_59_MMU}
+      - {block: SP_C_59_Other}
+      - {block: SP_C_59_IW}
+      - {block: SP_C_59_FPIW}
+      - {block: SP_C_59_ROB}
+      - {block: SP_C_59_IRF}
+      - {block: SP_C_59_FPRF}
+      - {block: SP_C_59_CALU}
+      - {block: SP_C_59_IALU}
+      - {block: SP_C_59_BTB}
+      - {block: SP_C_59_BP}
+      - {block: SP_C_59_LQ}
+      - {block: SP_C_59_SQ}
+      - {block: SP_C_59_DC}
+      - {block: SP_C_59_ID}
+      - {block: SP_C_59_IB}
+      - {block: SP_C_59_IC}
+      - {block: SP_C_59_L2}
+      - {block: SP_C_60_FPU}
+      - {block: SP_C_60_RBB}
+      - {block: SP_C_60_REN}
+      - {block: SP_C_60_MMU}
+      - {block: SP_C_60_Other}
+      - {block: SP_C_60_IW}
+      - {block: SP_C_60_FPIW}
+      - {block: SP_C_60_ROB}
+      - {block: SP_C_60_IRF}
+      - {block: SP_C_60_FPRF}
+      - {block: SP_C_60_CALU}
+      - {block: SP_C_60_IALU}
+      - {block: SP_C_60_BTB}
+      - {block: SP_C_60_BP}
+      - {block: SP_C_60_LQ}
+      - {block: SP_C_60_SQ}
+      - {block: SP_C_60_DC}
+      - {block: SP_C_60_ID}
+      - {block: SP_C_60_IB}
+      - {block: SP_C_60_IC}
+      - {block: SP_C_60_L2}
+      - {block: SP_C_61_FPU}
+      - {block: SP_C_61_RBB}
+      - {block: SP_C_61_REN}
+      - {block: SP_C_61_MMU}
+      - {block: SP_C_61_Other}
+      - {block: SP_C_61_IW}
+      - {block: SP_C_61_FPIW}
+      - {block: SP_C_61_ROB}
+      - {block: SP_C_61_IRF}
+      - {block: SP_C_61_FPRF}
+      - {block: SP_C_61_CALU}
+      - {block: SP_C_61_IALU}
+      - {block: SP_C_61_BTB}
+      - {block: SP_C_61_BP}
+      - {block: SP_C_61_LQ}
+      - {block: SP_C_61_SQ}
+      - {block: SP_C_61_DC}
+      - {block: SP_C_61_ID}
+      - {block: SP_C_61_IB}
+      - {block: SP_C_61_IC}
+      - {block: SP_C_61_L2}
+      - {block: SP_C_62_FPU}
+      - {block: SP_C_62_RBB}
+      - {block: SP_C_62_REN}
+      - {block: SP_C_62_MMU}
+      - {block: SP_C_62_Other}
+      - {block: SP_C_62_IW}
+      - {block: SP_C_62_FPIW}
+      - {block: SP_C_62_ROB}
+      - {block: SP_C_62_IRF}
+      - {block: SP_C_62_FPRF}
+      - {block: SP_C_62_CALU}
+      - {block: SP_C_62_IALU}
+      - {block: SP_C_62_BTB}
+      - {block: SP_C_62_BP}
+      - {block: SP_C_62_LQ}
+      - {block: SP_C_62_SQ}
+      - {block: SP_C_62_DC}
+      - {block: SP_C_62_ID}
+      - {block: SP_C_62_IB}
+      - {block: SP_C_62_IC}
+      - {block: SP_C_62_L2}
+      - {block: SP_C_63_FPU}
+      - {block: SP_C_63_RBB}
+      - {block: SP_C_63_REN}
+      - {block: SP_C_63_MMU}
+      - {block: SP_C_63_Other}
+      - {block: SP_C_63_IW}
+      - {block: SP_C_63_FPIW}
+      - {block: SP_C_63_ROB}
+      - {block: SP_C_63_IRF}
+      - {block: SP_C_63_FPRF}
+      - {block: SP_C_63_CALU}
+      - {block: SP_C_63_IALU}
+      - {block: SP_C_63_BTB}
+      - {block: SP_C_63_BP}
+      - {block: SP_C_63_LQ}
+      - {block: SP_C_63_SQ}
+      - {block: SP_C_63_DC}
+      - {block: SP_C_63_ID}
+      - {block: SP_C_63_IB}
+      - {block: SP_C_63_IC}
+      - {block: SP_C_63_L2}
+      - {block: SP_N1_1}
+      - {block: SP_N1_2}
+      - {block: SP_N1_3}
+      - {block: SP_N1_4}
+      - {block: SP_S1_1}
+      - {block: SP_S1_2}
+      - {block: SP_S1_3}
+      - {block: SP_S1_4}
+      - {block: SP_E1_1}
+      - {block: SP_E1_2}
+      - {block: SP_E1_3}
+      - {block: SP_E1_4}
+      - {block: SP_W1_1}
+      - {block: SP_W1_2}
+      - {block: SP_W1_3}
+      - {block: SP_W1_4}
+      - {block: SP_NE1}
+      - {block: SP_NW1}
+      - {block: SP_SE1}
+      - {block: SP_SW1}
+      - {block: SP_N2_1}
+      - {block: SP_N2_2}
+      - {block: SP_N2_3}
+      - {block: SP_N2_4}
+      - {block: SP_S2_1}
+      - {block: SP_S2_2}
+      - {block: SP_S2_3}
+      - {block: SP_S2_4}
+      - {block: SP_E2_1}
+      - {block: SP_E2_2}
+      - {block: SP_E2_3}
+      - {block: SP_E2_4}
+      - {block: SP_W2_1}
+      - {block: SP_W2_2}
+      - {block: SP_W2_3}
+      - {block: SP_W2_4}
+      - {block: SP_NE2}
+      - {block: SP_NW2}
+      - {block: SP_SE2}
+      - {block: SP_SW2}
+      - {block: SP_N3_1}
+      - {block: SP_N3_2}
+      - {block: SP_N3_3}
+      - {block: SP_N3_4}
+      - {block: SP_S3_1}
+      - {block: SP_S3_2}
+      - {block: SP_S3_3}
+      - {block: SP_S3_4}
+      - {block: SP_E3_1}
+      - {block: SP_E3_2}
+      - {block: SP_E3_3}
+      - {block: SP_E3_4}
+      - {block: SP_W3_1}
+      - {block: SP_W3_2}
+      - {block: SP_W3_3}
+      - {block: SP_W3_4}
+      - {block: SP_NE3}
+      - {block: SP_NW3}
+      - {block: SP_SE3}
+      - {block: SP_SW3}
+      - {block: SP_N4_1}
+      - {block: SP_N4_2}
+      - {block: SP_N4_3}
+      - {block: SP_N4_4}
+      - {block: SP_S4_1}
+      - {block: SP_S4_2}
+      - {block: SP_S4_3}
+      - {block: SP_S4_4}
+      - {block: SP_E4_1}
+      - {block: SP_E4_2}
+      - {block: SP_E4_3}
+      - {block: SP_E4_4}
+      - {block: SP_W4_1}
+      - {block: SP_W4_2}
+      - {block: SP_W4_3}
+      - {block: SP_W4_4}
+      - {block: SP_NE4}
+      - {block: SP_NW4}
+      - {block: SP_SE4}
+      - {block: SP_SW4}
+      - {block: SP_N5_1}
+      - {block: SP_N5_2}
+      - {block: SP_N5_3}
+      - {block: SP_N5_4}
+      - {block: SP_S5_1}
+      - {block: SP_S5_2}
+      - {block: SP_S5_3}
+      - {block: SP_S5_4}
+      - {block: SP_E5_1}
+      - {block: SP_E5_2}
+      - {block: SP_E5_3}
+      - {block: SP_E5_4}
+      - {block: SP_W5_1}
+      - {block: SP_W5_2}
+      - {block: SP_W5_3}
+      - {block: SP_W5_4}
+      - {block: SP_NE5}
+      - {block: SP_NW5}
+      - {block: SP_SE5}
+      - {block: SP_SW5}
+      - {block: SP_N6_1}
+      - {block: SP_N6_2}
+      - {block: SP_N6_3}
+      - {block: SP_N6_4}
+      - {block: SP_S6_1}
+      - {block: SP_S6_2}
+      - {block: SP_S6_3}
+      - {block: SP_S6_4}
+      - {block: SP_E6_1}
+      - {block: SP_E6_2}
+      - {block: SP_E6_3}
+      - {block: SP_E6_4}
+      - {block: SP_W6_1}
+      - {block: SP_W6_2}
+      - {block: SP_W6_3}
+      - {block: SP_W6_4}
+      - {block: SP_NE6}
+      - {block: SP_NW6}
+      - {block: SP_SE6}
+      - {block: SP_SW6}
+      - {block: SP_N7_1}
+      - {block: SP_N7_2}
+      - {block: SP_N7_3}
+      - {block: SP_N7_4}
+      - {block: SP_S7_1}
+      - {block: SP_S7_2}
+      - {block: SP_S7_3}
+      - {block: SP_S7_4}
+      - {block: SP_E7_1}
+      - {block: SP_E7_2}
+      - {block: SP_E7_3}
+      - {block: SP_E7_4}
+      - {block: SP_W7_1}
+      - {block: SP_W7_2}
+      - {block: SP_W7_3}
+      - {block: SP_W7_4}
+      - {block: SP_NE7}
+      - {block: SP_NW7}
+      - {block: SP_SE7}
+      - {block: SP_SW7}
+      - {block: SP_N8_1}
+      - {block: SP_N8_2}
+      - {block: SP_N8_3}
+      - {block: SP_N8_4}
+      - {block: SP_S8_1}
+      - {block: SP_S8_2}
+      - {block: SP_S8_3}
+      - {block: SP_S8_4}
+      - {block: SP_E8_1}
+      - {block: SP_E8_2}
+      - {block: SP_E8_3}
+      - {block: SP_E8_4}
+      - {block: SP_W8_1}
+      - {block: SP_W8_2}
+      - {block: SP_W8_3}
+      - {block: SP_W8_4}
+      - {block: SP_NE8}
+      - {block: SP_NW8}
+      - {block: SP_SE8}
+      - {block: SP_SW8}
+  - socket: SINK
+    power_model: passive
+    contains:
+      - {block: SI_C_0_FPU}
+      - {block: SI_C_0_RBB}
+      - {block: SI_C_0_REN}
+      - {block: SI_C_0_MMU}
+      - {block: SI_C_0_Other}
+      - {block: SI_C_0_IW}
+      - {block: SI_C_0_FPIW}
+      - {block: SI_C_0_ROB}
+      - {block: SI_C_0_IRF}
+      - {block: SI_C_0_FPRF}
+      - {block: SI_C_0_CALU}
+      - {block: SI_C_0_IALU}
+      - {block: SI_C_0_BTB}
+      - {block: SI_C_0_BP}
+      - {block: SI_C_0_LQ}
+      - {block: SI_C_0_SQ}
+      - {block: SI_C_0_DC}
+      - {block: SI_C_0_ID}
+      - {block: SI_C_0_IB}
+      - {block: SI_C_0_IC}
+      - {block: SI_C_0_L2}
+      - {block: SI_C_1_FPU}
+      - {block: SI_C_1_RBB}
+      - {block: SI_C_1_REN}
+      - {block: SI_C_1_MMU}
+      - {block: SI_C_1_Other}
+      - {block: SI_C_1_IW}
+      - {block: SI_C_1_FPIW}
+      - {block: SI_C_1_ROB}
+      - {block: SI_C_1_IRF}
+      - {block: SI_C_1_FPRF}
+      - {block: SI_C_1_CALU}
+      - {block: SI_C_1_IALU}
+      - {block: SI_C_1_BTB}
+      - {block: SI_C_1_BP}
+      - {block: SI_C_1_LQ}
+      - {block: SI_C_1_SQ}
+      - {block: SI_C_1_DC}
+      - {block: SI_C_1_ID}
+      - {block: SI_C_1_IB}
+      - {block: SI_C_1_IC}
+      - {block: SI_C_1_L2}
+      - {block: SI_C_2_FPU}
+      - {block: SI_C_2_RBB}
+      - {block: SI_C_2_REN}
+      - {block: SI_C_2_MMU}
+      - {block: SI_C_2_Other}
+      - {block: SI_C_2_IW}
+      - {block: SI_C_2_FPIW}
+      - {block: SI_C_2_ROB}
+      - {block: SI_C_2_IRF}
+      - {block: SI_C_2_FPRF}
+      - {block: SI_C_2_CALU}
+      - {block: SI_C_2_IALU}
+      - {block: SI_C_2_BTB}
+      - {block: SI_C_2_BP}
+      - {block: SI_C_2_LQ}
+      - {block: SI_C_2_SQ}
+      - {block: SI_C_2_DC}
+      - {block: SI_C_2_ID}
+      - {block: SI_C_2_IB}
+      - {block: SI_C_2_IC}
+      - {block: SI_C_2_L2}
+      - {block: SI_C_3_FPU}
+      - {block: SI_C_3_RBB}
+      - {block: SI_C_3_REN}
+      - {block: SI_C_3_MMU}
+      - {block: SI_C_3_Other}
+      - {block: SI_C_3_IW}
+      - {block: SI_C_3_FPIW}
+      - {block: SI_C_3_ROB}
+      - {block: SI_C_3_IRF}
+      - {block: SI_C_3_FPRF}
+      - {block: SI_C_3_CALU}
+      - {block: SI_C_3_IALU}
+      - {block: SI_C_3_BTB}
+      - {block: SI_C_3_BP}
+      - {block: SI_C_3_LQ}
+      - {block: SI_C_3_SQ}
+      - {block: SI_C_3_DC}
+      - {block: SI_C_3_ID}
+      - {block: SI_C_3_IB}
+      - {block: SI_C_3_IC}
+      - {block: SI_C_3_L2}
+      - {block: SI_C_4_FPU}
+      - {block: SI_C_4_RBB}
+      - {block: SI_C_4_REN}
+      - {block: SI_C_4_MMU}
+      - {block: SI_C_4_Other}
+      - {block: SI_C_4_IW}
+      - {block: SI_C_4_FPIW}
+      - {block: SI_C_4_ROB}
+      - {block: SI_C_4_IRF}
+      - {block: SI_C_4_FPRF}
+      - {block: SI_C_4_CALU}
+      - {block: SI_C_4_IALU}
+      - {block: SI_C_4_BTB}
+      - {block: SI_C_4_BP}
+      - {block: SI_C_4_LQ}
+      - {block: SI_C_4_SQ}
+      - {block: SI_C_4_DC}
+      - {block: SI_C_4_ID}
+      - {block: SI_C_4_IB}
+      - {block: SI_C_4_IC}
+      - {block: SI_C_4_L2}
+      - {block: SI_C_5_FPU}
+      - {block: SI_C_5_RBB}
+      - {block: SI_C_5_REN}
+      - {block: SI_C_5_MMU}
+      - {block: SI_C_5_Other}
+      - {block: SI_C_5_IW}
+      - {block: SI_C_5_FPIW}
+      - {block: SI_C_5_ROB}
+      - {block: SI_C_5_IRF}
+      - {block: SI_C_5_FPRF}
+      - {block: SI_C_5_CALU}
+      - {block: SI_C_5_IALU}
+      - {block: SI_C_5_BTB}
+      - {block: SI_C_5_BP}
+      - {block: SI_C_5_LQ}
+      - {block: SI_C_5_SQ}
+      - {block: SI_C_5_DC}
+      - {block: SI_C_5_ID}
+      - {block: SI_C_5_IB}
+      - {block: SI_C_5_IC}
+      - {block: SI_C_5_L2}
+      - {block: SI_C_6_FPU}
+      - {block: SI_C_6_RBB}
+      - {block: SI_C_6_REN}
+      - {block: SI_C_6_MMU}
+      - {block: SI_C_6_Other}
+      - {block: SI_C_6_IW}
+      - {block: SI_C_6_FPIW}
+      - {block: SI_C_6_ROB}
+      - {block: SI_C_6_IRF}
+      - {block: SI_C_6_FPRF}
+      - {block: SI_C_6_CALU}
+      - {block: SI_C_6_IALU}
+      - {block: SI_C_6_BTB}
+      - {block: SI_C_6_BP}
+      - {block: SI_C_6_LQ}
+      - {block: SI_C_6_SQ}
+      - {block: SI_C_6_DC}
+      - {block: SI_C_6_ID}
+      - {block: SI_C_6_IB}
+      - {block: SI_C_6_IC}
+      - {block: SI_C_6_L2}
+      - {block: SI_C_7_FPU}
+      - {block: SI_C_7_RBB}
+      - {block: SI_C_7_REN}
+      - {block: SI_C_7_MMU}
+      - {block: SI_C_7_Other}
+      - {block: SI_C_7_IW}
+      - {block: SI_C_7_FPIW}
+      - {block: SI_C_7_ROB}
+      - {block: SI_C_7_IRF}
+      - {block: SI_C_7_FPRF}
+      - {block: SI_C_7_CALU}
+      - {block: SI_C_7_IALU}
+      - {block: SI_C_7_BTB}
+      - {block: SI_C_7_BP}
+      - {block: SI_C_7_LQ}
+      - {block: SI_C_7_SQ}
+      - {block: SI_C_7_DC}
+      - {block: SI_C_7_ID}
+      - {block: SI_C_7_IB}
+      - {block: SI_C_7_IC}
+      - {block: SI_C_7_L2}
+      - {block: SI_C_8_FPU}
+      - {block: SI_C_8_RBB}
+      - {block: SI_C_8_REN}
+      - {block: SI_C_8_MMU}
+      - {block: SI_C_8_Other}
+      - {block: SI_C_8_IW}
+      - {block: SI_C_8_FPIW}
+      - {block: SI_C_8_ROB}
+      - {block: SI_C_8_IRF}
+      - {block: SI_C_8_FPRF}
+      - {block: SI_C_8_CALU}
+      - {block: SI_C_8_IALU}
+      - {block: SI_C_8_BTB}
+      - {block: SI_C_8_BP}
+      - {block: SI_C_8_LQ}
+      - {block: SI_C_8_SQ}
+      - {block: SI_C_8_DC}
+      - {block: SI_C_8_ID}
+      - {block: SI_C_8_IB}
+      - {block: SI_C_8_IC}
+      - {block: SI_C_8_L2}
+      - {block: SI_C_9_FPU}
+      - {block: SI_C_9_RBB}
+      - {block: SI_C_9_REN}
+      - {block: SI_C_9_MMU}
+      - {block: SI_C_9_Other}
+      - {block: SI_C_9_IW}
+      - {block: SI_C_9_FPIW}
+      - {block: SI_C_9_ROB}
+      - {block: SI_C_9_IRF}
+      - {block: SI_C_9_FPRF}
+      - {block: SI_C_9_CALU}
+      - {block: SI_C_9_IALU}
+      - {block: SI_C_9_BTB}
+      - {block: SI_C_9_BP}
+      - {block: SI_C_9_LQ}
+      - {block: SI_C_9_SQ}
+      - {block: SI_C_9_DC}
+      - {block: SI_C_9_ID}
+      - {block: SI_C_9_IB}
+      - {block: SI_C_9_IC}
+      - {block: SI_C_9_L2}
+      - {block: SI_C_10_FPU}
+      - {block: SI_C_10_RBB}
+      - {block: SI_C_10_REN}
+      - {block: SI_C_10_MMU}
+      - {block: SI_C_10_Other}
+      - {block: SI_C_10_IW}
+      - {block: SI_C_10_FPIW}
+      - {block: SI_C_10_ROB}
+      - {block: SI_C_10_IRF}
+      - {block: SI_C_10_FPRF}
+      - {block: SI_C_10_CALU}
+      - {block: SI_C_10_IALU}
+      - {block: SI_C_10_BTB}
+      - {block: SI_C_10_BP}
+      - {block: SI_C_10_LQ}
+      - {block: SI_C_10_SQ}
+      - {block: SI_C_10_DC}
+      - {block: SI_C_10_ID}
+      - {block: SI_C_10_IB}
+      - {block: SI_C_10_IC}
+      - {block: SI_C_10_L2}
+      - {block: SI_C_11_FPU}
+      - {block: SI_C_11_RBB}
+      - {block: SI_C_11_REN}
+      - {block: SI_C_11_MMU}
+      - {block: SI_C_11_Other}
+      - {block: SI_C_11_IW}
+      - {block: SI_C_11_FPIW}
+      - {block: SI_C_11_ROB}
+      - {block: SI_C_11_IRF}
+      - {block: SI_C_11_FPRF}
+      - {block: SI_C_11_CALU}
+      - {block: SI_C_11_IALU}
+      - {block: SI_C_11_BTB}
+      - {block: SI_C_11_BP}
+      - {block: SI_C_11_LQ}
+      - {block: SI_C_11_SQ}
+      - {block: SI_C_11_DC}
+      - {block: SI_C_11_ID}
+      - {block: SI_C_11_IB}
+      - {block: SI_C_11_IC}
+      - {block: SI_C_11_L2}
+      - {block: SI_C_12_FPU}
+      - {block: SI_C_12_RBB}
+      - {block: SI_C_12_REN}
+      - {block: SI_C_12_MMU}
+      - {block: SI_C_12_Other}
+      - {block: SI_C_12_IW}
+      - {block: SI_C_12_FPIW}
+      - {block: SI_C_12_ROB}
+      - {block: SI_C_12_IRF}
+      - {block: SI_C_12_FPRF}
+      - {block: SI_C_12_CALU}
+      - {block: SI_C_12_IALU}
+      - {block: SI_C_12_BTB}
+      - {block: SI_C_12_BP}
+      - {block: SI_C_12_LQ}
+      - {block: SI_C_12_SQ}
+      - {block: SI_C_12_DC}
+      - {block: SI_C_12_ID}
+      - {block: SI_C_12_IB}
+      - {block: SI_C_12_IC}
+      - {block: SI_C_12_L2}
+      - {block: SI_C_13_FPU}
+      - {block: SI_C_13_RBB}
+      - {block: SI_C_13_REN}
+      - {block: SI_C_13_MMU}
+      - {block: SI_C_13_Other}
+      - {block: SI_C_13_IW}
+      - {block: SI_C_13_FPIW}
+      - {block: SI_C_13_ROB}
+      - {block: SI_C_13_IRF}
+      - {block: SI_C_13_FPRF}
+      - {block: SI_C_13_CALU}
+      - {block: SI_C_13_IALU}
+      - {block: SI_C_13_BTB}
+      - {block: SI_C_13_BP}
+      - {block: SI_C_13_LQ}
+      - {block: SI_C_13_SQ}
+      - {block: SI_C_13_DC}
+      - {block: SI_C_13_ID}
+      - {block: SI_C_13_IB}
+      - {block: SI_C_13_IC}
+      - {block: SI_C_13_L2}
+      - {block: SI_C_14_FPU}
+      - {block: SI_C_14_RBB}
+      - {block: SI_C_14_REN}
+      - {block: SI_C_14_MMU}
+      - {block: SI_C_14_Other}
+      - {block: SI_C_14_IW}
+      - {block: SI_C_14_FPIW}
+      - {block: SI_C_14_ROB}
+      - {block: SI_C_14_IRF}
+      - {block: SI_C_14_FPRF}
+      - {block: SI_C_14_CALU}
+      - {block: SI_C_14_IALU}
+      - {block: SI_C_14_BTB}
+      - {block: SI_C_14_BP}
+      - {block: SI_C_14_LQ}
+      - {block: SI_C_14_SQ}
+      - {block: SI_C_14_DC}
+      - {block: SI_C_14_ID}
+      - {block: SI_C_14_IB}
+      - {block: SI_C_14_IC}
+      - {block: SI_C_14_L2}
+      - {block: SI_C_15_FPU}
+      - {block: SI_C_15_RBB}
+      - {block: SI_C_15_REN}
+      - {block: SI_C_15_MMU}
+      - {block: SI_C_15_Other}
+      - {block: SI_C_15_IW}
+      - {block: SI_C_15_FPIW}
+      - {block: SI_C_15_ROB}
+      - {block: SI_C_15_IRF}
+      - {block: SI_C_15_FPRF}
+      - {block: SI_C_15_CALU}
+      - {block: SI_C_15_IALU}
+      - {block: SI_C_15_BTB}
+      - {block: SI_C_15_BP}
+      - {block: SI_C_15_LQ}
+      - {block: SI_C_15_SQ}
+      - {block: SI_C_15_DC}
+      - {block: SI_C_15_ID}
+      - {block: SI_C_15_IB}
+      - {block: SI_C_15_IC}
+      - {block: SI_C_15_L2}
+      - {block: SI_C_16_FPU}
+      - {block: SI_C_16_RBB}
+      - {block: SI_C_16_REN}
+      - {block: SI_C_16_MMU}
+      - {block: SI_C_16_Other}
+      - {block: SI_C_16_IW}
+      - {block: SI_C_16_FPIW}
+      - {block: SI_C_16_ROB}
+      - {block: SI_C_16_IRF}
+      - {block: SI_C_16_FPRF}
+      - {block: SI_C_16_CALU}
+      - {block: SI_C_16_IALU}
+      - {block: SI_C_16_BTB}
+      - {block: SI_C_16_BP}
+      - {block: SI_C_16_LQ}
+      - {block: SI_C_16_SQ}
+      - {block: SI_C_16_DC}
+      - {block: SI_C_16_ID}
+      - {block: SI_C_16_IB}
+      - {block: SI_C_16_IC}
+      - {block: SI_C_16_L2}
+      - {block: SI_C_17_FPU}
+      - {block: SI_C_17_RBB}
+      - {block: SI_C_17_REN}
+      - {block: SI_C_17_MMU}
+      - {block: SI_C_17_Other}
+      - {block: SI_C_17_IW}
+      - {block: SI_C_17_FPIW}
+      - {block: SI_C_17_ROB}
+      - {block: SI_C_17_IRF}
+      - {block: SI_C_17_FPRF}
+      - {block: SI_C_17_CALU}
+      - {block: SI_C_17_IALU}
+      - {block: SI_C_17_BTB}
+      - {block: SI_C_17_BP}
+      - {block: SI_C_17_LQ}
+      - {block: SI_C_17_SQ}
+      - {block: SI_C_17_DC}
+      - {block: SI_C_17_ID}
+      - {block: SI_C_17_IB}
+      - {block: SI_C_17_IC}
+      - {block: SI_C_17_L2}
+      - {block: SI_C_18_FPU}
+      - {block: SI_C_18_RBB}
+      - {block: SI_C_18_REN}
+      - {block: SI_C_18_MMU}
+      - {block: SI_C_18_Other}
+      - {block: SI_C_18_IW}
+      - {block: SI_C_18_FPIW}
+      - {block: SI_C_18_ROB}
+      - {block: SI_C_18_IRF}
+      - {block: SI_C_18_FPRF}
+      - {block: SI_C_18_CALU}
+      - {block: SI_C_18_IALU}
+      - {block: SI_C_18_BTB}
+      - {block: SI_C_18_BP}
+      - {block: SI_C_18_LQ}
+      - {block: SI_C_18_SQ}
+      - {block: SI_C_18_DC}
+      - {block: SI_C_18_ID}
+      - {block: SI_C_18_IB}
+      - {block: SI_C_18_IC}
+      - {block: SI_C_18_L2}
+      - {block: SI_C_19_FPU}
+      - {block: SI_C_19_RBB}
+      - {block: SI_C_19_REN}
+      - {block: SI_C_19_MMU}
+      - {block: SI_C_19_Other}
+      - {block: SI_C_19_IW}
+      - {block: SI_C_19_FPIW}
+      - {block: SI_C_19_ROB}
+      - {block: SI_C_19_IRF}
+      - {block: SI_C_19_FPRF}
+      - {block: SI_C_19_CALU}
+      - {block: SI_C_19_IALU}
+      - {block: SI_C_19_BTB}
+      - {block: SI_C_19_BP}
+      - {block: SI_C_19_LQ}
+      - {block: SI_C_19_SQ}
+      - {block: SI_C_19_DC}
+      - {block: SI_C_19_ID}
+      - {block: SI_C_19_IB}
+      - {block: SI_C_19_IC}
+      - {block: SI_C_19_L2}
+      - {block: SI_C_20_FPU}
+      - {block: SI_C_20_RBB}
+      - {block: SI_C_20_REN}
+      - {block: SI_C_20_MMU}
+      - {block: SI_C_20_Other}
+      - {block: SI_C_20_IW}
+      - {block: SI_C_20_FPIW}
+      - {block: SI_C_20_ROB}
+      - {block: SI_C_20_IRF}
+      - {block: SI_C_20_FPRF}
+      - {block: SI_C_20_CALU}
+      - {block: SI_C_20_IALU}
+      - {block: SI_C_20_BTB}
+      - {block: SI_C_20_BP}
+      - {block: SI_C_20_LQ}
+      - {block: SI_C_20_SQ}
+      - {block: SI_C_20_DC}
+      - {block: SI_C_20_ID}
+      - {block: SI_C_20_IB}
+      - {block: SI_C_20_IC}
+      - {block: SI_C_20_L2}
+      - {block: SI_C_21_FPU}
+      - {block: SI_C_21_RBB}
+      - {block: SI_C_21_REN}
+      - {block: SI_C_21_MMU}
+      - {block: SI_C_21_Other}
+      - {block: SI_C_21_IW}
+      - {block: SI_C_21_FPIW}
+      - {block: SI_C_21_ROB}
+      - {block: SI_C_21_IRF}
+      - {block: SI_C_21_FPRF}
+      - {block: SI_C_21_CALU}
+      - {block: SI_C_21_IALU}
+      - {block: SI_C_21_BTB}
+      - {block: SI_C_21_BP}
+      - {block: SI_C_21_LQ}
+      - {block: SI_C_21_SQ}
+      - {block: SI_C_21_DC}
+      - {block: SI_C_21_ID}
+      - {block: SI_C_21_IB}
+      - {block: SI_C_21_IC}
+      - {block: SI_C_21_L2}
+      - {block: SI_C_22_FPU}
+      - {block: SI_C_22_RBB}
+      - {block: SI_C_22_REN}
+      - {block: SI_C_22_MMU}
+      - {block: SI_C_22_Other}
+      - {block: SI_C_22_IW}
+      - {block: SI_C_22_FPIW}
+      - {block: SI_C_22_ROB}
+      - {block: SI_C_22_IRF}
+      - {block: SI_C_22_FPRF}
+      - {block: SI_C_22_CALU}
+      - {block: SI_C_22_IALU}
+      - {block: SI_C_22_BTB}
+      - {block: SI_C_22_BP}
+      - {block: SI_C_22_LQ}
+      - {block: SI_C_22_SQ}
+      - {block: SI_C_22_DC}
+      - {block: SI_C_22_ID}
+      - {block: SI_C_22_IB}
+      - {block: SI_C_22_IC}
+      - {block: SI_C_22_L2}
+      - {block: SI_C_23_FPU}
+      - {block: SI_C_23_RBB}
+      - {block: SI_C_23_REN}
+      - {block: SI_C_23_MMU}
+      - {block: SI_C_23_Other}
+      - {block: SI_C_23_IW}
+      - {block: SI_C_23_FPIW}
+      - {block: SI_C_23_ROB}
+      - {block: SI_C_23_IRF}
+      - {block: SI_C_23_FPRF}
+      - {block: SI_C_23_CALU}
+      - {block: SI_C_23_IALU}
+      - {block: SI_C_23_BTB}
+      - {block: SI_C_23_BP}
+      - {block: SI_C_23_LQ}
+      - {block: SI_C_23_SQ}
+      - {block: SI_C_23_DC}
+      - {block: SI_C_23_ID}
+      - {block: SI_C_23_IB}
+      - {block: SI_C_23_IC}
+      - {block: SI_C_23_L2}
+      - {block: SI_C_24_FPU}
+      - {block: SI_C_24_RBB}
+      - {block: SI_C_24_REN}
+      - {block: SI_C_24_MMU}
+      - {block: SI_C_24_Other}
+      - {block: SI_C_24_IW}
+      - {block: SI_C_24_FPIW}
+      - {block: SI_C_24_ROB}
+      - {block: SI_C_24_IRF}
+      - {block: SI_C_24_FPRF}
+      - {block: SI_C_24_CALU}
+      - {block: SI_C_24_IALU}
+      - {block: SI_C_24_BTB}
+      - {block: SI_C_24_BP}
+      - {block: SI_C_24_LQ}
+      - {block: SI_C_24_SQ}
+      - {block: SI_C_24_DC}
+      - {block: SI_C_24_ID}
+      - {block: SI_C_24_IB}
+      - {block: SI_C_24_IC}
+      - {block: SI_C_24_L2}
+      - {block: SI_C_25_FPU}
+      - {block: SI_C_25_RBB}
+      - {block: SI_C_25_REN}
+      - {block: SI_C_25_MMU}
+      - {block: SI_C_25_Other}
+      - {block: SI_C_25_IW}
+      - {block: SI_C_25_FPIW}
+      - {block: SI_C_25_ROB}
+      - {block: SI_C_25_IRF}
+      - {block: SI_C_25_FPRF}
+      - {block: SI_C_25_CALU}
+      - {block: SI_C_25_IALU}
+      - {block: SI_C_25_BTB}
+      - {block: SI_C_25_BP}
+      - {block: SI_C_25_LQ}
+      - {block: SI_C_25_SQ}
+      - {block: SI_C_25_DC}
+      - {block: SI_C_25_ID}
+      - {block: SI_C_25_IB}
+      - {block: SI_C_25_IC}
+      - {block: SI_C_25_L2}
+      - {block: SI_C_26_FPU}
+      - {block: SI_C_26_RBB}
+      - {block: SI_C_26_REN}
+      - {block: SI_C_26_MMU}
+      - {block: SI_C_26_Other}
+      - {block: SI_C_26_IW}
+      - {block: SI_C_26_FPIW}
+      - {block: SI_C_26_ROB}
+      - {block: SI_C_26_IRF}
+      - {block: SI_C_26_FPRF}
+      - {block: SI_C_26_CALU}
+      - {block: SI_C_26_IALU}
+      - {block: SI_C_26_BTB}
+      - {block: SI_C_26_BP}
+      - {block: SI_C_26_LQ}
+      - {block: SI_C_26_SQ}
+      - {block: SI_C_26_DC}
+      - {block: SI_C_26_ID}
+      - {block: SI_C_26_IB}
+      - {block: SI_C_26_IC}
+      - {block: SI_C_26_L2}
+      - {block: SI_C_27_FPU}
+      - {block: SI_C_27_RBB}
+      - {block: SI_C_27_REN}
+      - {block: SI_C_27_MMU}
+      - {block: SI_C_27_Other}
+      - {block: SI_C_27_IW}
+      - {block: SI_C_27_FPIW}
+      - {block: SI_C_27_ROB}
+      - {block: SI_C_27_IRF}
+      - {block: SI_C_27_FPRF}
+      - {block: SI_C_27_CALU}
+      - {block: SI_C_27_IALU}
+      - {block: SI_C_27_BTB}
+      - {block: SI_C_27_BP}
+      - {block: SI_C_27_LQ}
+      - {block: SI_C_27_SQ}
+      - {block: SI_C_27_DC}
+      - {block: SI_C_27_ID}
+      - {block: SI_C_27_IB}
+      - {block: SI_C_27_IC}
+      - {block: SI_C_27_L2}
+      - {block: SI_C_28_FPU}
+      - {block: SI_C_28_RBB}
+      - {block: SI_C_28_REN}
+      - {block: SI_C_28_MMU}
+      - {block: SI_C_28_Other}
+      - {block: SI_C_28_IW}
+      - {block: SI_C_28_FPIW}
+      - {block: SI_C_28_ROB}
+      - {block: SI_C_28_IRF}
+      - {block: SI_C_28_FPRF}
+      - {block: SI_C_28_CALU}
+      - {block: SI_C_28_IALU}
+      - {block: SI_C_28_BTB}
+      - {block: SI_C_28_BP}
+      - {block: SI_C_28_LQ}
+      - {block: SI_C_28_SQ}
+      - {block: SI_C_28_DC}
+      - {block: SI_C_28_ID}
+      - {block: SI_C_28_IB}
+      - {block: SI_C_28_IC}
+      - {block: SI_C_28_L2}
+      - {block: SI_C_29_FPU}
+      - {block: SI_C_29_RBB}
+      - {block: SI_C_29_REN}
+      - {block: SI_C_29_MMU}
+      - {block: SI_C_29_Other}
+      - {block: SI_C_29_IW}
+      - {block: SI_C_29_FPIW}
+      - {block: SI_C_29_ROB}
+      - {block: SI_C_29_IRF}
+      - {block: SI_C_29_FPRF}
+      - {block: SI_C_29_CALU}
+      - {block: SI_C_29_IALU}
+      - {block: SI_C_29_BTB}
+      - {block: SI_C_29_BP}
+      - {block: SI_C_29_LQ}
+      - {block: SI_C_29_SQ}
+      - {block: SI_C_29_DC}
+      - {block: SI_C_29_ID}
+      - {block: SI_C_29_IB}
+      - {block: SI_C_29_IC}
+      - {block: SI_C_29_L2}
+      - {block: SI_C_30_FPU}
+      - {block: SI_C_30_RBB}
+      - {block: SI_C_30_REN}
+      - {block: SI_C_30_MMU}
+      - {block: SI_C_30_Other}
+      - {block: SI_C_30_IW}
+      - {block: SI_C_30_FPIW}
+      - {block: SI_C_30_ROB}
+      - {block: SI_C_30_IRF}
+      - {block: SI_C_30_FPRF}
+      - {block: SI_C_30_CALU}
+      - {block: SI_C_30_IALU}
+      - {block: SI_C_30_BTB}
+      - {block: SI_C_30_BP}
+      - {block: SI_C_30_LQ}
+      - {block: SI_C_30_SQ}
+      - {block: SI_C_30_DC}
+      - {block: SI_C_30_ID}
+      - {block: SI_C_30_IB}
+      - {block: SI_C_30_IC}
+      - {block: SI_C_30_L2}
+      - {block: SI_C_31_FPU}
+      - {block: SI_C_31_RBB}
+      - {block: SI_C_31_REN}
+      - {block: SI_C_31_MMU}
+      - {block: SI_C_31_Other}
+      - {block: SI_C_31_IW}
+      - {block: SI_C_31_FPIW}
+      - {block: SI_C_31_ROB}
+      - {block: SI_C_31_IRF}
+      - {block: SI_C_31_FPRF}
+      - {block: SI_C_31_CALU}
+      - {block: SI_C_31_IALU}
+      - {block: SI_C_31_BTB}
+      - {block: SI_C_31_BP}
+      - {block: SI_C_31_LQ}
+      - {block: SI_C_31_SQ}
+      - {block: SI_C_31_DC}
+      - {block: SI_C_31_ID}
+      - {block: SI_C_31_IB}
+      - {block: SI_C_31_IC}
+      - {block: SI_C_31_L2}
+      - {block: SI_C_32_FPU}
+      - {block: SI_C_32_RBB}
+      - {block: SI_C_32_REN}
+      - {block: SI_C_32_MMU}
+      - {block: SI_C_32_Other}
+      - {block: SI_C_32_IW}
+      - {block: SI_C_32_FPIW}
+      - {block: SI_C_32_ROB}
+      - {block: SI_C_32_IRF}
+      - {block: SI_C_32_FPRF}
+      - {block: SI_C_32_CALU}
+      - {block: SI_C_32_IALU}
+      - {block: SI_C_32_BTB}
+      - {block: SI_C_32_BP}
+      - {block: SI_C_32_LQ}
+      - {block: SI_C_32_SQ}
+      - {block: SI_C_32_DC}
+      - {block: SI_C_32_ID}
+      - {block: SI_C_32_IB}
+      - {block: SI_C_32_IC}
+      - {block: SI_C_32_L2}
+      - {block: SI_C_33_FPU}
+      - {block: SI_C_33_RBB}
+      - {block: SI_C_33_REN}
+      - {block: SI_C_33_MMU}
+      - {block: SI_C_33_Other}
+      - {block: SI_C_33_IW}
+      - {block: SI_C_33_FPIW}
+      - {block: SI_C_33_ROB}
+      - {block: SI_C_33_IRF}
+      - {block: SI_C_33_FPRF}
+      - {block: SI_C_33_CALU}
+      - {block: SI_C_33_IALU}
+      - {block: SI_C_33_BTB}
+      - {block: SI_C_33_BP}
+      - {block: SI_C_33_LQ}
+      - {block: SI_C_33_SQ}
+      - {block: SI_C_33_DC}
+      - {block: SI_C_33_ID}
+      - {block: SI_C_33_IB}
+      - {block: SI_C_33_IC}
+      - {block: SI_C_33_L2}
+      - {block: SI_C_34_FPU}
+      - {block: SI_C_34_RBB}
+      - {block: SI_C_34_REN}
+      - {block: SI_C_34_MMU}
+      - {block: SI_C_34_Other}
+      - {block: SI_C_34_IW}
+      - {block: SI_C_34_FPIW}
+      - {block: SI_C_34_ROB}
+      - {block: SI_C_34_IRF}
+      - {block: SI_C_34_FPRF}
+      - {block: SI_C_34_CALU}
+      - {block: SI_C_34_IALU}
+      - {block: SI_C_34_BTB}
+      - {block: SI_C_34_BP}
+      - {block: SI_C_34_LQ}
+      - {block: SI_C_34_SQ}
+      - {block: SI_C_34_DC}
+      - {block: SI_C_34_ID}
+      - {block: SI_C_34_IB}
+      - {block: SI_C_34_IC}
+      - {block: SI_C_34_L2}
+      - {block: SI_C_35_FPU}
+      - {block: SI_C_35_RBB}
+      - {block: SI_C_35_REN}
+      - {block: SI_C_35_MMU}
+      - {block: SI_C_35_Other}
+      - {block: SI_C_35_IW}
+      - {block: SI_C_35_FPIW}
+      - {block: SI_C_35_ROB}
+      - {block: SI_C_35_IRF}
+      - {block: SI_C_35_FPRF}
+      - {block: SI_C_35_CALU}
+      - {block: SI_C_35_IALU}
+      - {block: SI_C_35_BTB}
+      - {block: SI_C_35_BP}
+      - {block: SI_C_35_LQ}
+      - {block: SI_C_35_SQ}
+      - {block: SI_C_35_DC}
+      - {block: SI_C_35_ID}
+      - {block: SI_C_35_IB}
+      - {block: SI_C_35_IC}
+      - {block: SI_C_35_L2}
+      - {block: SI_C_36_FPU}
+      - {block: SI_C_36_RBB}
+      - {block: SI_C_36_REN}
+      - {block: SI_C_36_MMU}
+      - {block: SI_C_36_Other}
+      - {block: SI_C_36_IW}
+      - {block: SI_C_36_FPIW}
+      - {block: SI_C_36_ROB}
+      - {block: SI_C_36_IRF}
+      - {block: SI_C_36_FPRF}
+      - {block: SI_C_36_CALU}
+      - {block: SI_C_36_IALU}
+      - {block: SI_C_36_BTB}
+      - {block: SI_C_36_BP}
+      - {block: SI_C_36_LQ}
+      - {block: SI_C_36_SQ}
+      - {block: SI_C_36_DC}
+      - {block: SI_C_36_ID}
+      - {block: SI_C_36_IB}
+      - {block: SI_C_36_IC}
+      - {block: SI_C_36_L2}
+      - {block: SI_C_37_FPU}
+      - {block: SI_C_37_RBB}
+      - {block: SI_C_37_REN}
+      - {block: SI_C_37_MMU}
+      - {block: SI_C_37_Other}
+      - {block: SI_C_37_IW}
+      - {block: SI_C_37_FPIW}
+      - {block: SI_C_37_ROB}
+      - {block: SI_C_37_IRF}
+      - {block: SI_C_37_FPRF}
+      - {block: SI_C_37_CALU}
+      - {block: SI_C_37_IALU}
+      - {block: SI_C_37_BTB}
+      - {block: SI_C_37_BP}
+      - {block: SI_C_37_LQ}
+      - {block: SI_C_37_SQ}
+      - {block: SI_C_37_DC}
+      - {block: SI_C_37_ID}
+      - {block: SI_C_37_IB}
+      - {block: SI_C_37_IC}
+      - {block: SI_C_37_L2}
+      - {block: SI_C_38_FPU}
+      - {block: SI_C_38_RBB}
+      - {block: SI_C_38_REN}
+      - {block: SI_C_38_MMU}
+      - {block: SI_C_38_Other}
+      - {block: SI_C_38_IW}
+      - {block: SI_C_38_FPIW}
+      - {block: SI_C_38_ROB}
+      - {block: SI_C_38_IRF}
+      - {block: SI_C_38_FPRF}
+      - {block: SI_C_38_CALU}
+      - {block: SI_C_38_IALU}
+      - {block: SI_C_38_BTB}
+      - {block: SI_C_38_BP}
+      - {block: SI_C_38_LQ}
+      - {block: SI_C_38_SQ}
+      - {block: SI_C_38_DC}
+      - {block: SI_C_38_ID}
+      - {block: SI_C_38_IB}
+      - {block: SI_C_38_IC}
+      - {block: SI_C_38_L2}
+      - {block: SI_C_39_FPU}
+      - {block: SI_C_39_RBB}
+      - {block: SI_C_39_REN}
+      - {block: SI_C_39_MMU}
+      - {block: SI_C_39_Other}
+      - {block: SI_C_39_IW}
+      - {block: SI_C_39_FPIW}
+      - {block: SI_C_39_ROB}
+      - {block: SI_C_39_IRF}
+      - {block: SI_C_39_FPRF}
+      - {block: SI_C_39_CALU}
+      - {block: SI_C_39_IALU}
+      - {block: SI_C_39_BTB}
+      - {block: SI_C_39_BP}
+      - {block: SI_C_39_LQ}
+      - {block: SI_C_39_SQ}
+      - {block: SI_C_39_DC}
+      - {block: SI_C_39_ID}
+      - {block: SI_C_39_IB}
+      - {block: SI_C_39_IC}
+      - {block: SI_C_39_L2}
+      - {block: SI_C_40_FPU}
+      - {block: SI_C_40_RBB}
+      - {block: SI_C_40_REN}
+      - {block: SI_C_40_MMU}
+      - {block: SI_C_40_Other}
+      - {block: SI_C_40_IW}
+      - {block: SI_C_40_FPIW}
+      - {block: SI_C_40_ROB}
+      - {block: SI_C_40_IRF}
+      - {block: SI_C_40_FPRF}
+      - {block: SI_C_40_CALU}
+      - {block: SI_C_40_IALU}
+      - {block: SI_C_40_BTB}
+      - {block: SI_C_40_BP}
+      - {block: SI_C_40_LQ}
+      - {block: SI_C_40_SQ}
+      - {block: SI_C_40_DC}
+      - {block: SI_C_40_ID}
+      - {block: SI_C_40_IB}
+      - {block: SI_C_40_IC}
+      - {block: SI_C_40_L2}
+      - {block: SI_C_41_FPU}
+      - {block: SI_C_41_RBB}
+      - {block: SI_C_41_REN}
+      - {block: SI_C_41_MMU}
+      - {block: SI_C_41_Other}
+      - {block: SI_C_41_IW}
+      - {block: SI_C_41_FPIW}
+      - {block: SI_C_41_ROB}
+      - {block: SI_C_41_IRF}
+      - {block: SI_C_41_FPRF}
+      - {block: SI_C_41_CALU}
+      - {block: SI_C_41_IALU}
+      - {block: SI_C_41_BTB}
+      - {block: SI_C_41_BP}
+      - {block: SI_C_41_LQ}
+      - {block: SI_C_41_SQ}
+      - {block: SI_C_41_DC}
+      - {block: SI_C_41_ID}
+      - {block: SI_C_41_IB}
+      - {block: SI_C_41_IC}
+      - {block: SI_C_41_L2}
+      - {block: SI_C_42_FPU}
+      - {block: SI_C_42_RBB}
+      - {block: SI_C_42_REN}
+      - {block: SI_C_42_MMU}
+      - {block: SI_C_42_Other}
+      - {block: SI_C_42_IW}
+      - {block: SI_C_42_FPIW}
+      - {block: SI_C_42_ROB}
+      - {block: SI_C_42_IRF}
+      - {block: SI_C_42_FPRF}
+      - {block: SI_C_42_CALU}
+      - {block: SI_C_42_IALU}
+      - {block: SI_C_42_BTB}
+      - {block: SI_C_42_BP}
+      - {block: SI_C_42_LQ}
+      - {block: SI_C_42_SQ}
+      - {block: SI_C_42_DC}
+      - {block: SI_C_42_ID}
+      - {block: SI_C_42_IB}
+      - {block: SI_C_42_IC}
+      - {block: SI_C_42_L2}
+      - {block: SI_C_43_FPU}
+      - {block: SI_C_43_RBB}
+      - {block: SI_C_43_REN}
+      - {block: SI_C_43_MMU}
+      - {block: SI_C_43_Other}
+      - {block: SI_C_43_IW}
+      - {block: SI_C_43_FPIW}
+      - {block: SI_C_43_ROB}
+      - {block: SI_C_43_IRF}
+      - {block: SI_C_43_FPRF}
+      - {block: SI_C_43_CALU}
+      - {block: SI_C_43_IALU}
+      - {block: SI_C_43_BTB}
+      - {block: SI_C_43_BP}
+      - {block: SI_C_43_LQ}
+      - {block: SI_C_43_SQ}
+      - {block: SI_C_43_DC}
+      - {block: SI_C_43_ID}
+      - {block: SI_C_43_IB}
+      - {block: SI_C_43_IC}
+      - {block: SI_C_43_L2}
+      - {block: SI_C_44_FPU}
+      - {block: SI_C_44_RBB}
+      - {block: SI_C_44_REN}
+      - {block: SI_C_44_MMU}
+      - {block: SI_C_44_Other}
+      - {block: SI_C_44_IW}
+      - {block: SI_C_44_FPIW}
+      - {block: SI_C_44_ROB}
+      - {block: SI_C_44_IRF}
+      - {block: SI_C_44_FPRF}
+      - {block: SI_C_44_CALU}
+      - {block: SI_C_44_IALU}
+      - {block: SI_C_44_BTB}
+      - {block: SI_C_44_BP}
+      - {block: SI_C_44_LQ}
+      - {block: SI_C_44_SQ}
+      - {block: SI_C_44_DC}
+      - {block: SI_C_44_ID}
+      - {block: SI_C_44_IB}
+      - {block: SI_C_44_IC}
+      - {block: SI_C_44_L2}
+      - {block: SI_C_45_FPU}
+      - {block: SI_C_45_RBB}
+      - {block: SI_C_45_REN}
+      - {block: SI_C_45_MMU}
+      - {block: SI_C_45_Other}
+      - {block: SI_C_45_IW}
+      - {block: SI_C_45_FPIW}
+      - {block: SI_C_45_ROB}
+      - {block: SI_C_45_IRF}
+      - {block: SI_C_45_FPRF}
+      - {block: SI_C_45_CALU}
+      - {block: SI_C_45_IALU}
+      - {block: SI_C_45_BTB}
+      - {block: SI_C_45_BP}
+      - {block: SI_C_45_LQ}
+      - {block: SI_C_45_SQ}
+      - {block: SI_C_45_DC}
+      - {block: SI_C_45_ID}
+      - {block: SI_C_45_IB}
+      - {block: SI_C_45_IC}
+      - {block: SI_C_45_L2}
+      - {block: SI_C_46_FPU}
+      - {block: SI_C_46_RBB}
+      - {block: SI_C_46_REN}
+      - {block: SI_C_46_MMU}
+      - {block: SI_C_46_Other}
+      - {block: SI_C_46_IW}
+      - {block: SI_C_46_FPIW}
+      - {block: SI_C_46_ROB}
+      - {block: SI_C_46_IRF}
+      - {block: SI_C_46_FPRF}
+      - {block: SI_C_46_CALU}
+      - {block: SI_C_46_IALU}
+      - {block: SI_C_46_BTB}
+      - {block: SI_C_46_BP}
+      - {block: SI_C_46_LQ}
+      - {block: SI_C_46_SQ}
+      - {block: SI_C_46_DC}
+      - {block: SI_C_46_ID}
+      - {block: SI_C_46_IB}
+      - {block: SI_C_46_IC}
+      - {block: SI_C_46_L2}
+      - {block: SI_C_47_FPU}
+      - {block: SI_C_47_RBB}
+      - {block: SI_C_47_REN}
+      - {block: SI_C_47_MMU}
+      - {block: SI_C_47_Other}
+      - {block: SI_C_47_IW}
+      - {block: SI_C_47_FPIW}
+      - {block: SI_C_47_ROB}
+      - {block: SI_C_47_IRF}
+      - {block: SI_C_47_FPRF}
+      - {block: SI_C_47_CALU}
+      - {block: SI_C_47_IALU}
+      - {block: SI_C_47_BTB}
+      - {block: SI_C_47_BP}
+      - {block: SI_C_47_LQ}
+      - {block: SI_C_47_SQ}
+      - {block: SI_C_47_DC}
+      - {block: SI_C_47_ID}
+      - {block: SI_C_47_IB}
+      - {block: SI_C_47_IC}
+      - {block: SI_C_47_L2}
+      - {block: SI_C_48_FPU}
+      - {block: SI_C_48_RBB}
+      - {block: SI_C_48_REN}
+      - {block: SI_C_48_MMU}
+      - {block: SI_C_48_Other}
+      - {block: SI_C_48_IW}
+      - {block: SI_C_48_FPIW}
+      - {block: SI_C_48_ROB}
+      - {block: SI_C_48_IRF}
+      - {block: SI_C_48_FPRF}
+      - {block: SI_C_48_CALU}
+      - {block: SI_C_48_IALU}
+      - {block: SI_C_48_BTB}
+      - {block: SI_C_48_BP}
+      - {block: SI_C_48_LQ}
+      - {block: SI_C_48_SQ}
+      - {block: SI_C_48_DC}
+      - {block: SI_C_48_ID}
+      - {block: SI_C_48_IB}
+      - {block: SI_C_48_IC}
+      - {block: SI_C_48_L2}
+      - {block: SI_C_49_FPU}
+      - {block: SI_C_49_RBB}
+      - {block: SI_C_49_REN}
+      - {block: SI_C_49_MMU}
+      - {block: SI_C_49_Other}
+      - {block: SI_C_49_IW}
+      - {block: SI_C_49_FPIW}
+      - {block: SI_C_49_ROB}
+      - {block: SI_C_49_IRF}
+      - {block: SI_C_49_FPRF}
+      - {block: SI_C_49_CALU}
+      - {block: SI_C_49_IALU}
+      - {block: SI_C_49_BTB}
+      - {block: SI_C_49_BP}
+      - {block: SI_C_49_LQ}
+      - {block: SI_C_49_SQ}
+      - {block: SI_C_49_DC}
+      - {block: SI_C_49_ID}
+      - {block: SI_C_49_IB}
+      - {block: SI_C_49_IC}
+      - {block: SI_C_49_L2}
+      - {block: SI_C_50_FPU}
+      - {block: SI_C_50_RBB}
+      - {block: SI_C_50_REN}
+      - {block: SI_C_50_MMU}
+      - {block: SI_C_50_Other}
+      - {block: SI_C_50_IW}
+      - {block: SI_C_50_FPIW}
+      - {block: SI_C_50_ROB}
+      - {block: SI_C_50_IRF}
+      - {block: SI_C_50_FPRF}
+      - {block: SI_C_50_CALU}
+      - {block: SI_C_50_IALU}
+      - {block: SI_C_50_BTB}
+      - {block: SI_C_50_BP}
+      - {block: SI_C_50_LQ}
+      - {block: SI_C_50_SQ}
+      - {block: SI_C_50_DC}
+      - {block: SI_C_50_ID}
+      - {block: SI_C_50_IB}
+      - {block: SI_C_50_IC}
+      - {block: SI_C_50_L2}
+      - {block: SI_C_51_FPU}
+      - {block: SI_C_51_RBB}
+      - {block: SI_C_51_REN}
+      - {block: SI_C_51_MMU}
+      - {block: SI_C_51_Other}
+      - {block: SI_C_51_IW}
+      - {block: SI_C_51_FPIW}
+      - {block: SI_C_51_ROB}
+      - {block: SI_C_51_IRF}
+      - {block: SI_C_51_FPRF}
+      - {block: SI_C_51_CALU}
+      - {block: SI_C_51_IALU}
+      - {block: SI_C_51_BTB}
+      - {block: SI_C_51_BP}
+      - {block: SI_C_51_LQ}
+      - {block: SI_C_51_SQ}
+      - {block: SI_C_51_DC}
+      - {block: SI_C_51_ID}
+      - {block: SI_C_51_IB}
+      - {block: SI_C_51_IC}
+      - {block: SI_C_51_L2}
+      - {block: SI_C_52_FPU}
+      - {block: SI_C_52_RBB}
+      - {block: SI_C_52_REN}
+      - {block: SI_C_52_MMU}
+      - {block: SI_C_52_Other}
+      - {block: SI_C_52_IW}
+      - {block: SI_C_52_FPIW}
+      - {block: SI_C_52_ROB}
+      - {block: SI_C_52_IRF}
+      - {block: SI_C_52_FPRF}
+      - {block: SI_C_52_CALU}
+      - {block: SI_C_52_IALU}
+      - {block: SI_C_52_BTB}
+      - {block: SI_C_52_BP}
+      - {block: SI_C_52_LQ}
+      - {block: SI_C_52_SQ}
+      - {block: SI_C_52_DC}
+      - {block: SI_C_52_ID}
+      - {block: SI_C_52_IB}
+      - {block: SI_C_52_IC}
+      - {block: SI_C_52_L2}
+      - {block: SI_C_53_FPU}
+      - {block: SI_C_53_RBB}
+      - {block: SI_C_53_REN}
+      - {block: SI_C_53_MMU}
+      - {block: SI_C_53_Other}
+      - {block: SI_C_53_IW}
+      - {block: SI_C_53_FPIW}
+      - {block: SI_C_53_ROB}
+      - {block: SI_C_53_IRF}
+      - {block: SI_C_53_FPRF}
+      - {block: SI_C_53_CALU}
+      - {block: SI_C_53_IALU}
+      - {block: SI_C_53_BTB}
+      - {block: SI_C_53_BP}
+      - {block: SI_C_53_LQ}
+      - {block: SI_C_53_SQ}
+      - {block: SI_C_53_DC}
+      - {block: SI_C_53_ID}
+      - {block: SI_C_53_IB}
+      - {block: SI_C_53_IC}
+      - {block: SI_C_53_L2}
+      - {block: SI_C_54_FPU}
+      - {block: SI_C_54_RBB}
+      - {block: SI_C_54_REN}
+      - {block: SI_C_54_MMU}
+      - {block: SI_C_54_Other}
+      - {block: SI_C_54_IW}
+      - {block: SI_C_54_FPIW}
+      - {block: SI_C_54_ROB}
+      - {block: SI_C_54_IRF}
+      - {block: SI_C_54_FPRF}
+      - {block: SI_C_54_CALU}
+      - {block: SI_C_54_IALU}
+      - {block: SI_C_54_BTB}
+      - {block: SI_C_54_BP}
+      - {block: SI_C_54_LQ}
+      - {block: SI_C_54_SQ}
+      - {block: SI_C_54_DC}
+      - {block: SI_C_54_ID}
+      - {block: SI_C_54_IB}
+      - {block: SI_C_54_IC}
+      - {block: SI_C_54_L2}
+      - {block: SI_C_55_FPU}
+      - {block: SI_C_55_RBB}
+      - {block: SI_C_55_REN}
+      - {block: SI_C_55_MMU}
+      - {block: SI_C_55_Other}
+      - {block: SI_C_55_IW}
+      - {block: SI_C_55_FPIW}
+      - {block: SI_C_55_ROB}
+      - {block: SI_C_55_IRF}
+      - {block: SI_C_55_FPRF}
+      - {block: SI_C_55_CALU}
+      - {block: SI_C_55_IALU}
+      - {block: SI_C_55_BTB}
+      - {block: SI_C_55_BP}
+      - {block: SI_C_55_LQ}
+      - {block: SI_C_55_SQ}
+      - {block: SI_C_55_DC}
+      - {block: SI_C_55_ID}
+      - {block: SI_C_55_IB}
+      - {block: SI_C_55_IC}
+      - {block: SI_C_55_L2}
+      - {block: SI_C_56_FPU}
+      - {block: SI_C_56_RBB}
+      - {block: SI_C_56_REN}
+      - {block: SI_C_56_MMU}
+      - {block: SI_C_56_Other}
+      - {block: SI_C_56_IW}
+      - {block: SI_C_56_FPIW}
+      - {block: SI_C_56_ROB}
+      - {block: SI_C_56_IRF}
+      - {block: SI_C_56_FPRF}
+      - {block: SI_C_56_CALU}
+      - {block: SI_C_56_IALU}
+      - {block: SI_C_56_BTB}
+      - {block: SI_C_56_BP}
+      - {block: SI_C_56_LQ}
+      - {block: SI_C_56_SQ}
+      - {block: SI_C_56_DC}
+      - {block: SI_C_56_ID}
+      - {block: SI_C_56_IB}
+      - {block: SI_C_56_IC}
+      - {block: SI_C_56_L2}
+      - {block: SI_C_57_FPU}
+      - {block: SI_C_57_RBB}
+      - {block: SI_C_57_REN}
+      - {block: SI_C_57_MMU}
+      - {block: SI_C_57_Other}
+      - {block: SI_C_57_IW}
+      - {block: SI_C_57_FPIW}
+      - {block: SI_C_57_ROB}
+      - {block: SI_C_57_IRF}
+      - {block: SI_C_57_FPRF}
+      - {block: SI_C_57_CALU}
+      - {block: SI_C_57_IALU}
+      - {block: SI_C_57_BTB}
+      - {block: SI_C_57_BP}
+      - {block: SI_C_57_LQ}
+      - {block: SI_C_57_SQ}
+      - {block: SI_C_57_DC}
+      - {block: SI_C_57_ID}
+      - {block: SI_C_57_IB}
+      - {block: SI_C_57_IC}
+      - {block: SI_C_57_L2}
+      - {block: SI_C_58_FPU}
+      - {block: SI_C_58_RBB}
+      - {block: SI_C_58_REN}
+      - {block: SI_C_58_MMU}
+      - {block: SI_C_58_Other}
+      - {block: SI_C_58_IW}
+      - {block: SI_C_58_FPIW}
+      - {block: SI_C_58_ROB}
+      - {block: SI_C_58_IRF}
+      - {block: SI_C_58_FPRF}
+      - {block: SI_C_58_CALU}
+      - {block: SI_C_58_IALU}
+      - {block: SI_C_58_BTB}
+      - {block: SI_C_58_BP}
+      - {block: SI_C_58_LQ}
+      - {block: SI_C_58_SQ}
+      - {block: SI_C_58_DC}
+      - {block: SI_C_58_ID}
+      - {block: SI_C_58_IB}
+      - {block: SI_C_58_IC}
+      - {block: SI_C_58_L2}
+      - {block: SI_C_59_FPU}
+      - {block: SI_C_59_RBB}
+      - {block: SI_C_59_REN}
+      - {block: SI_C_59_MMU}
+      - {block: SI_C_59_Other}
+      - {block: SI_C_59_IW}
+      - {block: SI_C_59_FPIW}
+      - {block: SI_C_59_ROB}
+      - {block: SI_C_59_IRF}
+      - {block: SI_C_59_FPRF}
+      - {block: SI_C_59_CALU}
+      - {block: SI_C_59_IALU}
+      - {block: SI_C_59_BTB}
+      - {block: SI_C_59_BP}
+      - {block: SI_C_59_LQ}
+      - {block: SI_C_59_SQ}
+      - {block: SI_C_59_DC}
+      - {block: SI_C_59_ID}
+      - {block: SI_C_59_IB}
+      - {block: SI_C_59_IC}
+      - {block: SI_C_59_L2}
+      - {block: SI_C_60_FPU}
+      - {block: SI_C_60_RBB}
+      - {block: SI_C_60_REN}
+      - {block: SI_C_60_MMU}
+      - {block: SI_C_60_Other}
+      - {block: SI_C_60_IW}
+      - {block: SI_C_60_FPIW}
+      - {block: SI_C_60_ROB}
+      - {block: SI_C_60_IRF}
+      - {block: SI_C_60_FPRF}
+      - {block: SI_C_60_CALU}
+      - {block: SI_C_60_IALU}
+      - {block: SI_C_60_BTB}
+      - {block: SI_C_60_BP}
+      - {block: SI_C_60_LQ}
+      - {block: SI_C_60_SQ}
+      - {block: SI_C_60_DC}
+      - {block: SI_C_60_ID}
+      - {block: SI_C_60_IB}
+      - {block: SI_C_60_IC}
+      - {block: SI_C_60_L2}
+      - {block: SI_C_61_FPU}
+      - {block: SI_C_61_RBB}
+      - {block: SI_C_61_REN}
+      - {block: SI_C_61_MMU}
+      - {block: SI_C_61_Other}
+      - {block: SI_C_61_IW}
+      - {block: SI_C_61_FPIW}
+      - {block: SI_C_61_ROB}
+      - {block: SI_C_61_IRF}
+      - {block: SI_C_61_FPRF}
+      - {block: SI_C_61_CALU}
+      - {block: SI_C_61_IALU}
+      - {block: SI_C_61_BTB}
+      - {block: SI_C_61_BP}
+      - {block: SI_C_61_LQ}
+      - {block: SI_C_61_SQ}
+      - {block: SI_C_61_DC}
+      - {block: SI_C_61_ID}
+      - {block: SI_C_61_IB}
+      - {block: SI_C_61_IC}
+      - {block: SI_C_61_L2}
+      - {block: SI_C_62_FPU}
+      - {block: SI_C_62_RBB}
+      - {block: SI_C_62_REN}
+      - {block: SI_C_62_MMU}
+      - {block: SI_C_62_Other}
+      - {block: SI_C_62_IW}
+      - {block: SI_C_62_FPIW}
+      - {block: SI_C_62_ROB}
+      - {block: SI_C_62_IRF}
+      - {block: SI_C_62_FPRF}
+      - {block: SI_C_62_CALU}
+      - {block: SI_C_62_IALU}
+      - {block: SI_C_62_BTB}
+      - {block: SI_C_62_BP}
+      - {block: SI_C_62_LQ}
+      - {block: SI_C_62_SQ}
+      - {block: SI_C_62_DC}
+      - {block: SI_C_62_ID}
+      - {block: SI_C_62_IB}
+      - {block: SI_C_62_IC}
+      - {block: SI_C_62_L2}
+      - {block: SI_C_63_FPU}
+      - {block: SI_C_63_RBB}
+      - {block: SI_C_63_REN}
+      - {block: SI_C_63_MMU}
+      - {block: SI_C_63_Other}
+      - {block: SI_C_63_IW}
+      - {block: SI_C_63_FPIW}
+      - {block: SI_C_63_ROB}
+      - {block: SI_C_63_IRF}
+      - {block: SI_C_63_FPRF}
+      - {block: SI_C_63_CALU}
+      - {block: SI_C_63_IALU}
+      - {block: SI_C_63_BTB}
+      - {block: SI_C_63_BP}
+      - {block: SI_C_63_LQ}
+      - {block: SI_C_63_SQ}
+      - {block: SI_C_63_DC}
+      - {block: SI_C_63_ID}
+      - {block: SI_C_63_IB}
+      - {block: SI_C_63_IC}
+      - {block: SI_C_63_L2}
+      - {block: SR_N1_1}
+      - {block: SR_N1_2}
+      - {block: SR_N1_3}
+      - {block: SR_N1_4}
+      - {block: SR_S1_1}
+      - {block: SR_S1_2}
+      - {block: SR_S1_3}
+      - {block: SR_S1_4}
+      - {block: SR_E1_1}
+      - {block: SR_E1_2}
+      - {block: SR_E1_3}
+      - {block: SR_E1_4}
+      - {block: SR_W1_1}
+      - {block: SR_W1_2}
+      - {block: SR_W1_3}
+      - {block: SR_W1_4}
+      - {block: SR_NE1}
+      - {block: SR_NW1}
+      - {block: SR_SE1}
+      - {block: SR_SW1}
+      - {block: SR_N2_1}
+      - {block: SR_N2_2}
+      - {block: SR_N2_3}
+      - {block: SR_N2_4}
+      - {block: SR_S2_1}
+      - {block: SR_S2_2}
+      - {block: SR_S2_3}
+      - {block: SR_S2_4}
+      - {block: SR_E2_1}
+      - {block: SR_E2_2}
+      - {block: SR_E2_3}
+      - {block: SR_E2_4}
+      - {block: SR_W2_1}
+      - {block: SR_W2_2}
+      - {block: SR_W2_3}
+      - {block: SR_W2_4}
+      - {block: SR_NE2}
+      - {block: SR_NW2}
+      - {block: SR_SE2}
+      - {block: SR_SW2}
+      - {block: SR_N3_1}
+      - {block: SR_N3_2}
+      - {block: SR_N3_3}
+      - {block: SR_N3_4}
+      - {block: SR_S3_1}
+      - {block: SR_S3_2}
+      - {block: SR_S3_3}
+      - {block: SR_S3_4}
+      - {block: SR_E3_1}
+      - {block: SR_E3_2}
+      - {block: SR_E3_3}
+      - {block: SR_E3_4}
+      - {block: SR_W3_1}
+      - {block: SR_W3_2}
+      - {block: SR_W3_3}
+      - {block: SR_W3_4}
+      - {block: SR_NE3}
+      - {block: SR_NW3}
+      - {block: SR_SE3}
+      - {block: SR_SW3}
+      - {block: SR_N4_1}
+      - {block: SR_N4_2}
+      - {block: SR_N4_3}
+      - {block: SR_N4_4}
+      - {block: SR_S4_1}
+      - {block: SR_S4_2}
+      - {block: SR_S4_3}
+      - {block: SR_S4_4}
+      - {block: SR_E4_1}
+      - {block: SR_E4_2}
+      - {block: SR_E4_3}
+      - {block: SR_E4_4}
+      - {block: SR_W4_1}
+      - {block: SR_W4_2}
+      - {block: SR_W4_3}
+      - {block: SR_W4_4}
+      - {block: SR_NE4}
+      - {block: SR_NW4}
+      - {block: SR_SE4}
+      - {block: SR_SW4}
+      - {block: SR_N5_1}
+      - {block: SR_N5_2}
+      - {block: SR_N5_3}
+      - {block: SR_N5_4}
+      - {block: SR_S5_1}
+      - {block: SR_S5_2}
+      - {block: SR_S5_3}
+      - {block: SR_S5_4}
+      - {block: SR_E5_1}
+      - {block: SR_E5_2}
+      - {block: SR_E5_3}
+      - {block: SR_E5_4}
+      - {block: SR_W5_1}
+      - {block: SR_W5_2}
+      - {block: SR_W5_3}
+      - {block: SR_W5_4}
+      - {block: SR_NE5}
+      - {block: SR_NW5}
+      - {block: SR_SE5}
+      - {block: SR_SW5}
+      - {block: SR_N6_1}
+      - {block: SR_N6_2}
+      - {block: SR_N6_3}
+      - {block: SR_N6_4}
+      - {block: SR_S6_1}
+      - {block: SR_S6_2}
+      - {block: SR_S6_3}
+      - {block: SR_S6_4}
+      - {block: SR_E6_1}
+      - {block: SR_E6_2}
+      - {block: SR_E6_3}
+      - {block: SR_E6_4}
+      - {block: SR_W6_1}
+      - {block: SR_W6_2}
+      - {block: SR_W6_3}
+      - {block: SR_W6_4}
+      - {block: SR_NE6}
+      - {block: SR_NW6}
+      - {block: SR_SE6}
+      - {block: SR_SW6}
+      - {block: SR_N7_1}
+      - {block: SR_N7_2}
+      - {block: SR_N7_3}
+      - {block: SR_N7_4}
+      - {block: SR_S7_1}
+      - {block: SR_S7_2}
+      - {block: SR_S7_3}
+      - {block: SR_S7_4}
+      - {block: SR_E7_1}
+      - {block: SR_E7_2}
+      - {block: SR_E7_3}
+      - {block: SR_E7_4}
+      - {block: SR_W7_1}
+      - {block: SR_W7_2}
+      - {block: SR_W7_3}
+      - {block: SR_W7_4}
+      - {block: SR_NE7}
+      - {block: SR_NW7}
+      - {block: SR_SE7}
+      - {block: SR_SW7}
+      - {block: SR_N8_1}
+      - {block: SR_N8_2}
+      - {block: SR_N8_3}
+      - {block: SR_N8_4}
+      - {block: SR_S8_1}
+      - {block: SR_S8_2}
+      - {block: SR_S8_3}
+      - {block: SR_S8_4}
+      - {block: SR_E8_1}
+      - {block: SR_E8_2}
+      - {block: SR_E8_3}
+      - {block: SR_E8_4}
+      - {block: SR_W8_1}
+      - {block: SR_W8_2}
+      - {block: SR_W8_3}
+      - {block: SR_W8_4}
+      - {block: SR_NE8}
+      - {block: SR_NW8}
+      - {block: SR_SE8}
+      - {block: SR_SW8}
+      - {block: SI_N1_1}
+      - {block: SI_N1_2}
+      - {block: SI_N1_3}
+      - {block: SI_N1_4}
+      - {block: SI_S1_1}
+      - {block: SI_S1_2}
+      - {block: SI_S1_3}
+      - {block: SI_S1_4}
+      - {block: SI_E1_1}
+      - {block: SI_E1_2}
+      - {block: SI_E1_3}
+      - {block: SI_E1_4}
+      - {block: SI_W1_1}
+      - {block: SI_W1_2}
+      - {block: SI_W1_3}
+      - {block: SI_W1_4}
+      - {block: SI_NE1}
+      - {block: SI_NW1}
+      - {block: SI_SE1}
+      - {block: SI_SW1}
+      - {block: SI_N2_1}
+      - {block: SI_N2_2}
+      - {block: SI_N2_3}
+      - {block: SI_N2_4}
+      - {block: SI_S2_1}
+      - {block: SI_S2_2}
+      - {block: SI_S2_3}
+      - {block: SI_S2_4}
+      - {block: SI_E2_1}
+      - {block: SI_E2_2}
+      - {block: SI_E2_3}
+      - {block: SI_E2_4}
+      - {block: SI_W2_1}
+      - {block: SI_W2_2}
+      - {block: SI_W2_3}
+      - {block: SI_W2_4}
+      - {block: SI_NE2}
+      - {block: SI_NW2}
+      - {block: SI_SE2}
+      - {block: SI_SW2}
+      - {block: SI_N3_1}
+      - {block: SI_N3_2}
+      - {block: SI_N3_3}
+      - {block: SI_N3_4}
+      - {block: SI_S3_1}
+      - {block: SI_S3_2}
+      - {block: SI_S3_3}
+      - {block: SI_S3_4}
+      - {block: SI_E3_1}
+      - {block: SI_E3_2}
+      - {block: SI_E3_3}
+      - {block: SI_E3_4}
+      - {block: SI_W3_1}
+      - {block: SI_W3_2}
+      - {block: SI_W3_3}
+      - {block: SI_W3_4}
+      - {block: SI_NE3}
+      - {block: SI_NW3}
+      - {block: SI_SE3}
+      - {block: SI_SW3}
+      - {block: SI_N4_1}
+      - {block: SI_N4_2}
+      - {block: SI_N4_3}
+      - {block: SI_N4_4}
+      - {block: SI_S4_1}
+      - {block: SI_S4_2}
+      - {block: SI_S4_3}
+      - {block: SI_S4_4}
+      - {block: SI_E4_1}
+      - {block: SI_E4_2}
+      - {block: SI_E4_3}
+      - {block: SI_E4_4}
+      - {block: SI_W4_1}
+      - {block: SI_W4_2}
+      - {block: SI_W4_3}
+      - {block: SI_W4_4}
+      - {block: SI_NE4}
+      - {block: SI_NW4}
+      - {block: SI_SE4}
+      - {block: SI_SW4}
+      - {block: SI_N5_1}
+      - {block: SI_N5_2}
+      - {block: SI_N5_3}
+      - {block: SI_N5_4}
+      - {block: SI_S5_1}
+      - {block: SI_S5_2}
+      - {block: SI_S5_3}
+      - {block: SI_S5_4}
+      - {block: SI_E5_1}
+      - {block: SI_E5_2}
+      - {block: SI_E5_3}
+      - {block: SI_E5_4}
+      - {block: SI_W5_1}
+      - {block: SI_W5_2}
+      - {block: SI_W5_3}
+      - {block: SI_W5_4}
+      - {block: SI_NE5}
+      - {block: SI_NW5}
+      - {block: SI_SE5}
+      - {block: SI_SW5}
+      - {block: SI_N6_1}
+      - {block: SI_N6_2}
+      - {block: SI_N6_3}
+      - {block: SI_N6_4}
+      - {block: SI_S6_1}
+      - {block: SI_S6_2}
+      - {block: SI_S6_3}
+      - {block: SI_S6_4}
+      - {block: SI_E6_1}
+      - {block: SI_E6_2}
+      - {block: SI_E6_3}
+      - {block: SI_E6_4}
+      - {block: SI_W6_1}
+      - {block: SI_W6_2}
+      - {block: SI_W6_3}
+      - {block: SI_W6_4}
+      - {block: SI_NE6}
+      - {block: SI_NW6}
+      - {block: SI_SE6}
+      - {block: SI_SW6}
+      - {block: SI_N7_1}
+      - {block: SI_N7_2}
+      - {block: SI_N7_3}
+      - {block: SI_N7_4}
+      - {block: SI_S7_1}
+      - {block: SI_S7_2}
+      - {block: SI_S7_3}
+      - {block: SI_S7_4}
+      - {block: SI_E7_1}
+      - {block: SI_E7_2}
+      - {block: SI_E7_3}
+      - {block: SI_E7_4}
+      - {block: SI_W7_1}
+      - {block: SI_W7_2}
+      - {block: SI_W7_3}
+      - {block: SI_W7_4}
+      - {block: SI_NE7}
+      - {block: SI_NW7}
+      - {block: SI_SE7}
+      - {block: SI_SW7}
+      - {block: SI_N8_1}
+      - {block: SI_N8_2}
+      - {block: SI_N8_3}
+      - {block: SI_N8_4}
+      - {block: SI_S8_1}
+      - {block: SI_S8_2}
+      - {block: SI_S8_3}
+      - {block: SI_S8_4}
+      - {block: SI_E8_1}
+      - {block: SI_E8_2}
+      - {block: SI_E8_3}
+      - {block: SI_E8_4}
+      - {block: SI_W8_1}
+      - {block: SI_W8_2}
+      - {block: SI_W8_3}
+      - {block: SI_W8_4}
+      - {block: SI_NE8}
+      - {block: SI_NW8}
+      - {block: SI_SE8}
+      - {block: SI_SW8}

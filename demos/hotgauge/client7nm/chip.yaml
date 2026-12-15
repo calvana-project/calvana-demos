@@ -1,0 +1,2688 @@
+# HotGauge's 7 nm client CPU, seven cores, on a 6.2 mm × 4.6 mm die under a
+# solder TIM, a copper spreader, thermal grease and a heat sink, cooled by a heat
+# transfer coefficient to an ambient of 303.15 K, as its stack template
+# skylake.stk gives them. Each powered unit is a Block running an Activity of its
+# own, which replays the unit's power in HotGauge's McPAT snapshots.
+# The die's units are on PROCESSOR_DIE_6, the source layer of HotGauge's 3D-ICE die.
+# Converted from HotGauge's files by demos/hotgauge/convert.jl. Lengths in mm.
+# HotGauge's licence, in demos/hotgauge/LICENSE, covers this file.
+vocabulary:
+  voltage_domains: [VDD]
+  clock_domains: [CLK]
+  power_models: [unit, passive]
+  activities: [BTB_0, BTB_1, BTB_2, BTB_3, BTB_4, BTB_5, BTB_6, Chooser_0, Chooser_1, Chooser_2, Chooser_3, Chooser_4, Chooser_5, Chooser_6, DCache_0, DCache_1, DCache_2, DCache_3, DCache_4, DCache_5, DCache_6, FPUs_0, FPUs_1, FPUs_2, FPUs_3, FPUs_4, FPUs_5, FPUs_6, FreeList_0, FreeList_1, FreeList_2, FreeList_3, FreeList_4, FreeList_5, FreeList_6, IF_0, IF_1, IF_2, IF_3, IF_4, IF_5, IF_6, IMC, IO_N, IO_S, L1Pred_0, L1Pred_1, L1Pred_2, L1Pred_3, L1Pred_4, L1Pred_5, L1Pred_6, L2Pred_0, L2Pred_1, L2Pred_2, L2Pred_3, L2Pred_4, L2Pred_5, L2Pred_6, L2_0, L2_1, L2_2, L2_3, L2_4, L2_5, L2_6, L3_0, L3_1, L3_2, L3_3, L3_4, L3_5, L3_6, LS_0, LS_1, LS_2, LS_3, LS_4, LS_5, LS_6, LoadQ_0, LoadQ_1, LoadQ_2, LoadQ_3, LoadQ_4, LoadQ_5, LoadQ_6, RAS_0, RAS_1, RAS_2, RAS_3, RAS_4, RAS_5, RAS_6, RBB_0, RBB_1, RBB_2, RBB_3, RBB_4, RBB_5, RBB_6, ROB_0, ROB_1, ROB_2, ROB_3, ROB_4, ROB_5, ROB_6, Rename_0, Rename_1, Rename_2, Rename_3, Rename_4, Rename_5, Rename_6, SoC, StoreQ_0, StoreQ_1, StoreQ_2, StoreQ_3, StoreQ_4, StoreQ_5, StoreQ_6, cALU_0, cALU_1, cALU_2, cALU_3, cALU_4, cALU_5, cALU_6, core_other_0, core_other_1, core_other_2, core_other_3, core_other_4, core_other_5, core_other_6, dTLB_0, dTLB_1, dTLB_2, dTLB_3, dTLB_4, dTLB_5, dTLB_6, fpRAT_0, fpRAT_1, fpRAT_2, fpRAT_3, fpRAT_4, fpRAT_5, fpRAT_6, fpRF_0, fpRF_1, fpRF_2, fpRF_3, fpRF_4, fpRF_5, fpRF_6, fpiWin_0, fpiWin_1, fpiWin_2, fpiWin_3, fpiWin_4, fpiWin_5, fpiWin_6, gPred_0, gPred_1, gPred_2, gPred_3, gPred_4, gPred_5, gPred_6, iALU_0, iALU_1, iALU_2, iALU_3, iALU_4, iALU_5, iALU_6, iBuf_0, iBuf_1, iBuf_2, iBuf_3, iBuf_4, iBuf_5, iBuf_6, iCache_0, iCache_1, iCache_2, iCache_3, iCache_4, iCache_5, iCache_6, iDec_0, iDec_1, iDec_2, iDec_3, iDec_4, iDec_5, iDec_6, iRAT_0, iRAT_1, iRAT_2, iRAT_3, iRAT_4, iRAT_5, iRAT_6, iRF_0, iRF_1, iRF_2, iRF_3, iRF_4, iRF_5, iRF_6, iTLB_0, iTLB_1, iTLB_2, iTLB_3, iTLB_4, iTLB_5, iTLB_6, iWin_0, iWin_1, iWin_2, iWin_3, iWin_4, iWin_5, iWin_6]
+materials:
+  COPPER: {conductivity: 390, density: 1000, specific_heat: 3376}
+  HEATSINK_METAL: {conductivity: 300, density: 1000, specific_heat: 3376}
+  SILICON: {conductivity: 120, density: 1000, specific_heat: 1651}
+  SOLDER_TIM: {conductivity: 25, density: 1000, specific_heat: 1628}
+  THERMAL_GREASE: {conductivity: 4, density: 1000, specific_heat: 3376}
+  # the heat sink's heat transfer coefficient, as an Interface's conductivity
+  convection: {conductivity: 100, density: 1, specific_heat: 1}
+  air: {conductivity: 1000, density: .inf, specific_heat: .inf}
+stack:
+  - {layer: PROCESSOR_DIE_7, material: SILICON, thickness: 0.02, datum: true}
+  - {layer: PROCESSOR_DIE_6, material: SILICON, thickness: 0.02, on: PROCESSOR_DIE_7}
+  - {layer: PROCESSOR_DIE_5, material: SILICON, thickness: 0.04, on: PROCESSOR_DIE_6}
+  - {layer: PROCESSOR_DIE_4, material: SILICON, thickness: 0.06, on: PROCESSOR_DIE_5}
+  - {layer: PROCESSOR_DIE_3, material: SILICON, thickness: 0.08, on: PROCESSOR_DIE_4}
+  - {layer: PROCESSOR_DIE_2, material: SILICON, thickness: 0.08, on: PROCESSOR_DIE_3}
+  - {layer: PROCESSOR_DIE_1, material: SILICON, thickness: 0.1, on: PROCESSOR_DIE_2}
+  - {layer: SOLDER, material: SOLDER_TIM, thickness: 0.2, on: PROCESSOR_DIE_1}
+  - {layer: HSP, material: COPPER, thickness: 3, on: SOLDER}
+  - {layer: GREASE, material: THERMAL_GREASE, thickness: 0.03, on: HSP}
+  - {layer: SINK, material: HEATSINK_METAL, thickness: 2, on: GREASE}
+  - layer: AMBIENT
+    material: air
+    thickness: 1
+    on: SINK
+    interface:
+      - {face: bottom, material: convection, thickness: 1}
+voltage_domains:
+  VDD: {nominal: 1, matching: "**"}
+clock_domains:
+  CLK: {nominal: 1e+09, matching: "**"}
+power_models:
+  unit: {file: power_models/unit.yaml}
+  passive: {file: power_models/passive.yaml}
+tree:
+  - socket: PROCESSOR_DIE_7
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: PROCESSOR_DIE
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: unit, activity: BTB_0}
+      - {block: BTB_1, power_model: unit, activity: BTB_1}
+      - {block: BTB_2, power_model: unit, activity: BTB_2}
+      - {block: BTB_3, power_model: unit, activity: BTB_3}
+      - {block: BTB_4, power_model: unit, activity: BTB_4}
+      - {block: BTB_5, power_model: unit, activity: BTB_5}
+      - {block: BTB_6, power_model: unit, activity: BTB_6}
+      - {block: Chooser_0, power_model: unit, activity: Chooser_0}
+      - {block: Chooser_1, power_model: unit, activity: Chooser_1}
+      - {block: Chooser_2, power_model: unit, activity: Chooser_2}
+      - {block: Chooser_3, power_model: unit, activity: Chooser_3}
+      - {block: Chooser_4, power_model: unit, activity: Chooser_4}
+      - {block: Chooser_5, power_model: unit, activity: Chooser_5}
+      - {block: Chooser_6, power_model: unit, activity: Chooser_6}
+      - {block: DCache_0, power_model: unit, activity: DCache_0}
+      - {block: DCache_1, power_model: unit, activity: DCache_1}
+      - {block: DCache_2, power_model: unit, activity: DCache_2}
+      - {block: DCache_3, power_model: unit, activity: DCache_3}
+      - {block: DCache_4, power_model: unit, activity: DCache_4}
+      - {block: DCache_5, power_model: unit, activity: DCache_5}
+      - {block: DCache_6, power_model: unit, activity: DCache_6}
+      - {block: FPUs_0, power_model: unit, activity: FPUs_0}
+      - {block: FPUs_1, power_model: unit, activity: FPUs_1}
+      - {block: FPUs_2, power_model: unit, activity: FPUs_2}
+      - {block: FPUs_3, power_model: unit, activity: FPUs_3}
+      - {block: FPUs_4, power_model: unit, activity: FPUs_4}
+      - {block: FPUs_5, power_model: unit, activity: FPUs_5}
+      - {block: FPUs_6, power_model: unit, activity: FPUs_6}
+      - {block: FreeList_0, power_model: unit, activity: FreeList_0}
+      - {block: FreeList_1, power_model: unit, activity: FreeList_1}
+      - {block: FreeList_2, power_model: unit, activity: FreeList_2}
+      - {block: FreeList_3, power_model: unit, activity: FreeList_3}
+      - {block: FreeList_4, power_model: unit, activity: FreeList_4}
+      - {block: FreeList_5, power_model: unit, activity: FreeList_5}
+      - {block: FreeList_6, power_model: unit, activity: FreeList_6}
+      - {block: IF_0, power_model: unit, activity: IF_0}
+      - {block: IF_1, power_model: unit, activity: IF_1}
+      - {block: IF_2, power_model: unit, activity: IF_2}
+      - {block: IF_3, power_model: unit, activity: IF_3}
+      - {block: IF_4, power_model: unit, activity: IF_4}
+      - {block: IF_5, power_model: unit, activity: IF_5}
+      - {block: IF_6, power_model: unit, activity: IF_6}
+      - {block: IMC, power_model: unit, activity: IMC}
+      - {block: IO_N, power_model: unit, activity: IO_N}
+      - {block: IO_S, power_model: unit, activity: IO_S}
+      - {block: L1Pred_0, power_model: unit, activity: L1Pred_0}
+      - {block: L1Pred_1, power_model: unit, activity: L1Pred_1}
+      - {block: L1Pred_2, power_model: unit, activity: L1Pred_2}
+      - {block: L1Pred_3, power_model: unit, activity: L1Pred_3}
+      - {block: L1Pred_4, power_model: unit, activity: L1Pred_4}
+      - {block: L1Pred_5, power_model: unit, activity: L1Pred_5}
+      - {block: L1Pred_6, power_model: unit, activity: L1Pred_6}
+      - {block: L2Pred_0, power_model: unit, activity: L2Pred_0}
+      - {block: L2Pred_1, power_model: unit, activity: L2Pred_1}
+      - {block: L2Pred_2, power_model: unit, activity: L2Pred_2}
+      - {block: L2Pred_3, power_model: unit, activity: L2Pred_3}
+      - {block: L2Pred_4, power_model: unit, activity: L2Pred_4}
+      - {block: L2Pred_5, power_model: unit, activity: L2Pred_5}
+      - {block: L2Pred_6, power_model: unit, activity: L2Pred_6}
+      - {block: L2_0, power_model: unit, activity: L2_0}
+      - {block: L2_1, power_model: unit, activity: L2_1}
+      - {block: L2_2, power_model: unit, activity: L2_2}
+      - {block: L2_3, power_model: unit, activity: L2_3}
+      - {block: L2_4, power_model: unit, activity: L2_4}
+      - {block: L2_5, power_model: unit, activity: L2_5}
+      - {block: L2_6, power_model: unit, activity: L2_6}
+      - {block: L3_0, power_model: unit, activity: L3_0}
+      - {block: L3_1, power_model: unit, activity: L3_1}
+      - {block: L3_2, power_model: unit, activity: L3_2}
+      - {block: L3_3, power_model: unit, activity: L3_3}
+      - {block: L3_4, power_model: unit, activity: L3_4}
+      - {block: L3_5, power_model: unit, activity: L3_5}
+      - {block: L3_6, power_model: unit, activity: L3_6}
+      - {block: LS_0, power_model: unit, activity: LS_0}
+      - {block: LS_1, power_model: unit, activity: LS_1}
+      - {block: LS_2, power_model: unit, activity: LS_2}
+      - {block: LS_3, power_model: unit, activity: LS_3}
+      - {block: LS_4, power_model: unit, activity: LS_4}
+      - {block: LS_5, power_model: unit, activity: LS_5}
+      - {block: LS_6, power_model: unit, activity: LS_6}
+      - {block: LoadQ_0, power_model: unit, activity: LoadQ_0}
+      - {block: LoadQ_1, power_model: unit, activity: LoadQ_1}
+      - {block: LoadQ_2, power_model: unit, activity: LoadQ_2}
+      - {block: LoadQ_3, power_model: unit, activity: LoadQ_3}
+      - {block: LoadQ_4, power_model: unit, activity: LoadQ_4}
+      - {block: LoadQ_5, power_model: unit, activity: LoadQ_5}
+      - {block: LoadQ_6, power_model: unit, activity: LoadQ_6}
+      - {block: RAS_0, power_model: unit, activity: RAS_0}
+      - {block: RAS_1, power_model: unit, activity: RAS_1}
+      - {block: RAS_2, power_model: unit, activity: RAS_2}
+      - {block: RAS_3, power_model: unit, activity: RAS_3}
+      - {block: RAS_4, power_model: unit, activity: RAS_4}
+      - {block: RAS_5, power_model: unit, activity: RAS_5}
+      - {block: RAS_6, power_model: unit, activity: RAS_6}
+      - {block: RBB_0, power_model: unit, activity: RBB_0}
+      - {block: RBB_1, power_model: unit, activity: RBB_1}
+      - {block: RBB_2, power_model: unit, activity: RBB_2}
+      - {block: RBB_3, power_model: unit, activity: RBB_3}
+      - {block: RBB_4, power_model: unit, activity: RBB_4}
+      - {block: RBB_5, power_model: unit, activity: RBB_5}
+      - {block: RBB_6, power_model: unit, activity: RBB_6}
+      - {block: ROB_0, power_model: unit, activity: ROB_0}
+      - {block: ROB_1, power_model: unit, activity: ROB_1}
+      - {block: ROB_2, power_model: unit, activity: ROB_2}
+      - {block: ROB_3, power_model: unit, activity: ROB_3}
+      - {block: ROB_4, power_model: unit, activity: ROB_4}
+      - {block: ROB_5, power_model: unit, activity: ROB_5}
+      - {block: ROB_6, power_model: unit, activity: ROB_6}
+      - {block: Rename_0, power_model: unit, activity: Rename_0}
+      - {block: Rename_1, power_model: unit, activity: Rename_1}
+      - {block: Rename_2, power_model: unit, activity: Rename_2}
+      - {block: Rename_3, power_model: unit, activity: Rename_3}
+      - {block: Rename_4, power_model: unit, activity: Rename_4}
+      - {block: Rename_5, power_model: unit, activity: Rename_5}
+      - {block: Rename_6, power_model: unit, activity: Rename_6}
+      - {block: SoC, power_model: unit, activity: SoC}
+      - {block: StoreQ_0, power_model: unit, activity: StoreQ_0}
+      - {block: StoreQ_1, power_model: unit, activity: StoreQ_1}
+      - {block: StoreQ_2, power_model: unit, activity: StoreQ_2}
+      - {block: StoreQ_3, power_model: unit, activity: StoreQ_3}
+      - {block: StoreQ_4, power_model: unit, activity: StoreQ_4}
+      - {block: StoreQ_5, power_model: unit, activity: StoreQ_5}
+      - {block: StoreQ_6, power_model: unit, activity: StoreQ_6}
+      - {block: cALU_0, power_model: unit, activity: cALU_0}
+      - {block: cALU_1, power_model: unit, activity: cALU_1}
+      - {block: cALU_2, power_model: unit, activity: cALU_2}
+      - {block: cALU_3, power_model: unit, activity: cALU_3}
+      - {block: cALU_4, power_model: unit, activity: cALU_4}
+      - {block: cALU_5, power_model: unit, activity: cALU_5}
+      - {block: cALU_6, power_model: unit, activity: cALU_6}
+      - {block: core_other_0, power_model: unit, activity: core_other_0}
+      - {block: core_other_1, power_model: unit, activity: core_other_1}
+      - {block: core_other_2, power_model: unit, activity: core_other_2}
+      - {block: core_other_3, power_model: unit, activity: core_other_3}
+      - {block: core_other_4, power_model: unit, activity: core_other_4}
+      - {block: core_other_5, power_model: unit, activity: core_other_5}
+      - {block: core_other_6, power_model: unit, activity: core_other_6}
+      - {block: dTLB_0, power_model: unit, activity: dTLB_0}
+      - {block: dTLB_1, power_model: unit, activity: dTLB_1}
+      - {block: dTLB_2, power_model: unit, activity: dTLB_2}
+      - {block: dTLB_3, power_model: unit, activity: dTLB_3}
+      - {block: dTLB_4, power_model: unit, activity: dTLB_4}
+      - {block: dTLB_5, power_model: unit, activity: dTLB_5}
+      - {block: dTLB_6, power_model: unit, activity: dTLB_6}
+      - {block: fpRAT_0, power_model: unit, activity: fpRAT_0}
+      - {block: fpRAT_1, power_model: unit, activity: fpRAT_1}
+      - {block: fpRAT_2, power_model: unit, activity: fpRAT_2}
+      - {block: fpRAT_3, power_model: unit, activity: fpRAT_3}
+      - {block: fpRAT_4, power_model: unit, activity: fpRAT_4}
+      - {block: fpRAT_5, power_model: unit, activity: fpRAT_5}
+      - {block: fpRAT_6, power_model: unit, activity: fpRAT_6}
+      - {block: fpRF_0, power_model: unit, activity: fpRF_0}
+      - {block: fpRF_1, power_model: unit, activity: fpRF_1}
+      - {block: fpRF_2, power_model: unit, activity: fpRF_2}
+      - {block: fpRF_3, power_model: unit, activity: fpRF_3}
+      - {block: fpRF_4, power_model: unit, activity: fpRF_4}
+      - {block: fpRF_5, power_model: unit, activity: fpRF_5}
+      - {block: fpRF_6, power_model: unit, activity: fpRF_6}
+      - {block: fpiWin_0, power_model: unit, activity: fpiWin_0}
+      - {block: fpiWin_1, power_model: unit, activity: fpiWin_1}
+      - {block: fpiWin_2, power_model: unit, activity: fpiWin_2}
+      - {block: fpiWin_3, power_model: unit, activity: fpiWin_3}
+      - {block: fpiWin_4, power_model: unit, activity: fpiWin_4}
+      - {block: fpiWin_5, power_model: unit, activity: fpiWin_5}
+      - {block: fpiWin_6, power_model: unit, activity: fpiWin_6}
+      - {block: gPred_0, power_model: unit, activity: gPred_0}
+      - {block: gPred_1, power_model: unit, activity: gPred_1}
+      - {block: gPred_2, power_model: unit, activity: gPred_2}
+      - {block: gPred_3, power_model: unit, activity: gPred_3}
+      - {block: gPred_4, power_model: unit, activity: gPred_4}
+      - {block: gPred_5, power_model: unit, activity: gPred_5}
+      - {block: gPred_6, power_model: unit, activity: gPred_6}
+      - {block: iALU_0, power_model: unit, activity: iALU_0}
+      - {block: iALU_1, power_model: unit, activity: iALU_1}
+      - {block: iALU_2, power_model: unit, activity: iALU_2}
+      - {block: iALU_3, power_model: unit, activity: iALU_3}
+      - {block: iALU_4, power_model: unit, activity: iALU_4}
+      - {block: iALU_5, power_model: unit, activity: iALU_5}
+      - {block: iALU_6, power_model: unit, activity: iALU_6}
+      - {block: iBuf_0, power_model: unit, activity: iBuf_0}
+      - {block: iBuf_1, power_model: unit, activity: iBuf_1}
+      - {block: iBuf_2, power_model: unit, activity: iBuf_2}
+      - {block: iBuf_3, power_model: unit, activity: iBuf_3}
+      - {block: iBuf_4, power_model: unit, activity: iBuf_4}
+      - {block: iBuf_5, power_model: unit, activity: iBuf_5}
+      - {block: iBuf_6, power_model: unit, activity: iBuf_6}
+      - {block: iCache_0, power_model: unit, activity: iCache_0}
+      - {block: iCache_1, power_model: unit, activity: iCache_1}
+      - {block: iCache_2, power_model: unit, activity: iCache_2}
+      - {block: iCache_3, power_model: unit, activity: iCache_3}
+      - {block: iCache_4, power_model: unit, activity: iCache_4}
+      - {block: iCache_5, power_model: unit, activity: iCache_5}
+      - {block: iCache_6, power_model: unit, activity: iCache_6}
+      - {block: iDec_0, power_model: unit, activity: iDec_0}
+      - {block: iDec_1, power_model: unit, activity: iDec_1}
+      - {block: iDec_2, power_model: unit, activity: iDec_2}
+      - {block: iDec_3, power_model: unit, activity: iDec_3}
+      - {block: iDec_4, power_model: unit, activity: iDec_4}
+      - {block: iDec_5, power_model: unit, activity: iDec_5}
+      - {block: iDec_6, power_model: unit, activity: iDec_6}
+      - {block: iRAT_0, power_model: unit, activity: iRAT_0}
+      - {block: iRAT_1, power_model: unit, activity: iRAT_1}
+      - {block: iRAT_2, power_model: unit, activity: iRAT_2}
+      - {block: iRAT_3, power_model: unit, activity: iRAT_3}
+      - {block: iRAT_4, power_model: unit, activity: iRAT_4}
+      - {block: iRAT_5, power_model: unit, activity: iRAT_5}
+      - {block: iRAT_6, power_model: unit, activity: iRAT_6}
+      - {block: iRF_0, power_model: unit, activity: iRF_0}
+      - {block: iRF_1, power_model: unit, activity: iRF_1}
+      - {block: iRF_2, power_model: unit, activity: iRF_2}
+      - {block: iRF_3, power_model: unit, activity: iRF_3}
+      - {block: iRF_4, power_model: unit, activity: iRF_4}
+      - {block: iRF_5, power_model: unit, activity: iRF_5}
+      - {block: iRF_6, power_model: unit, activity: iRF_6}
+      - {block: iTLB_0, power_model: unit, activity: iTLB_0}
+      - {block: iTLB_1, power_model: unit, activity: iTLB_1}
+      - {block: iTLB_2, power_model: unit, activity: iTLB_2}
+      - {block: iTLB_3, power_model: unit, activity: iTLB_3}
+      - {block: iTLB_4, power_model: unit, activity: iTLB_4}
+      - {block: iTLB_5, power_model: unit, activity: iTLB_5}
+      - {block: iTLB_6, power_model: unit, activity: iTLB_6}
+      - {block: iWin_0, power_model: unit, activity: iWin_0}
+      - {block: iWin_1, power_model: unit, activity: iWin_1}
+      - {block: iWin_2, power_model: unit, activity: iWin_2}
+      - {block: iWin_3, power_model: unit, activity: iWin_3}
+      - {block: iWin_4, power_model: unit, activity: iWin_4}
+      - {block: iWin_5, power_model: unit, activity: iWin_5}
+      - {block: iWin_6, power_model: unit, activity: iWin_6}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: PROCESSOR_DIE_5
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: PROCESSOR_DIE_4
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: PROCESSOR_DIE_3
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: PROCESSOR_DIE_2
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: PROCESSOR_DIE_1
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: SOLDER
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: HSP
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: GREASE
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}
+  - socket: SINK
+    contains:
+      - {block: AVXs_0, power_model: passive}
+      - {block: AVXs_1, power_model: passive}
+      - {block: AVXs_2, power_model: passive}
+      - {block: AVXs_3, power_model: passive}
+      - {block: AVXs_4, power_model: passive}
+      - {block: AVXs_5, power_model: passive}
+      - {block: AVXs_6, power_model: passive}
+      - {block: BTB_0, power_model: passive}
+      - {block: BTB_1, power_model: passive}
+      - {block: BTB_2, power_model: passive}
+      - {block: BTB_3, power_model: passive}
+      - {block: BTB_4, power_model: passive}
+      - {block: BTB_5, power_model: passive}
+      - {block: BTB_6, power_model: passive}
+      - {block: Chooser_0, power_model: passive}
+      - {block: Chooser_1, power_model: passive}
+      - {block: Chooser_2, power_model: passive}
+      - {block: Chooser_3, power_model: passive}
+      - {block: Chooser_4, power_model: passive}
+      - {block: Chooser_5, power_model: passive}
+      - {block: Chooser_6, power_model: passive}
+      - {block: DCache_0, power_model: passive}
+      - {block: DCache_1, power_model: passive}
+      - {block: DCache_2, power_model: passive}
+      - {block: DCache_3, power_model: passive}
+      - {block: DCache_4, power_model: passive}
+      - {block: DCache_5, power_model: passive}
+      - {block: DCache_6, power_model: passive}
+      - {block: FPUs_0, power_model: passive}
+      - {block: FPUs_1, power_model: passive}
+      - {block: FPUs_2, power_model: passive}
+      - {block: FPUs_3, power_model: passive}
+      - {block: FPUs_4, power_model: passive}
+      - {block: FPUs_5, power_model: passive}
+      - {block: FPUs_6, power_model: passive}
+      - {block: FreeList_0, power_model: passive}
+      - {block: FreeList_1, power_model: passive}
+      - {block: FreeList_2, power_model: passive}
+      - {block: FreeList_3, power_model: passive}
+      - {block: FreeList_4, power_model: passive}
+      - {block: FreeList_5, power_model: passive}
+      - {block: FreeList_6, power_model: passive}
+      - {block: IF_0, power_model: passive}
+      - {block: IF_1, power_model: passive}
+      - {block: IF_2, power_model: passive}
+      - {block: IF_3, power_model: passive}
+      - {block: IF_4, power_model: passive}
+      - {block: IF_5, power_model: passive}
+      - {block: IF_6, power_model: passive}
+      - {block: IMC, power_model: passive}
+      - {block: IO_N, power_model: passive}
+      - {block: IO_S, power_model: passive}
+      - {block: L1Pred_0, power_model: passive}
+      - {block: L1Pred_1, power_model: passive}
+      - {block: L1Pred_2, power_model: passive}
+      - {block: L1Pred_3, power_model: passive}
+      - {block: L1Pred_4, power_model: passive}
+      - {block: L1Pred_5, power_model: passive}
+      - {block: L1Pred_6, power_model: passive}
+      - {block: L2Pred_0, power_model: passive}
+      - {block: L2Pred_1, power_model: passive}
+      - {block: L2Pred_2, power_model: passive}
+      - {block: L2Pred_3, power_model: passive}
+      - {block: L2Pred_4, power_model: passive}
+      - {block: L2Pred_5, power_model: passive}
+      - {block: L2Pred_6, power_model: passive}
+      - {block: L2_0, power_model: passive}
+      - {block: L2_1, power_model: passive}
+      - {block: L2_2, power_model: passive}
+      - {block: L2_3, power_model: passive}
+      - {block: L2_4, power_model: passive}
+      - {block: L2_5, power_model: passive}
+      - {block: L2_6, power_model: passive}
+      - {block: L3_0, power_model: passive}
+      - {block: L3_1, power_model: passive}
+      - {block: L3_2, power_model: passive}
+      - {block: L3_3, power_model: passive}
+      - {block: L3_4, power_model: passive}
+      - {block: L3_5, power_model: passive}
+      - {block: L3_6, power_model: passive}
+      - {block: LS_0, power_model: passive}
+      - {block: LS_1, power_model: passive}
+      - {block: LS_2, power_model: passive}
+      - {block: LS_3, power_model: passive}
+      - {block: LS_4, power_model: passive}
+      - {block: LS_5, power_model: passive}
+      - {block: LS_6, power_model: passive}
+      - {block: LoadQ_0, power_model: passive}
+      - {block: LoadQ_1, power_model: passive}
+      - {block: LoadQ_2, power_model: passive}
+      - {block: LoadQ_3, power_model: passive}
+      - {block: LoadQ_4, power_model: passive}
+      - {block: LoadQ_5, power_model: passive}
+      - {block: LoadQ_6, power_model: passive}
+      - {block: RAS_0, power_model: passive}
+      - {block: RAS_1, power_model: passive}
+      - {block: RAS_2, power_model: passive}
+      - {block: RAS_3, power_model: passive}
+      - {block: RAS_4, power_model: passive}
+      - {block: RAS_5, power_model: passive}
+      - {block: RAS_6, power_model: passive}
+      - {block: RBB_0, power_model: passive}
+      - {block: RBB_1, power_model: passive}
+      - {block: RBB_2, power_model: passive}
+      - {block: RBB_3, power_model: passive}
+      - {block: RBB_4, power_model: passive}
+      - {block: RBB_5, power_model: passive}
+      - {block: RBB_6, power_model: passive}
+      - {block: ROB_0, power_model: passive}
+      - {block: ROB_1, power_model: passive}
+      - {block: ROB_2, power_model: passive}
+      - {block: ROB_3, power_model: passive}
+      - {block: ROB_4, power_model: passive}
+      - {block: ROB_5, power_model: passive}
+      - {block: ROB_6, power_model: passive}
+      - {block: Rename_0, power_model: passive}
+      - {block: Rename_1, power_model: passive}
+      - {block: Rename_2, power_model: passive}
+      - {block: Rename_3, power_model: passive}
+      - {block: Rename_4, power_model: passive}
+      - {block: Rename_5, power_model: passive}
+      - {block: Rename_6, power_model: passive}
+      - {block: SoC, power_model: passive}
+      - {block: StoreQ_0, power_model: passive}
+      - {block: StoreQ_1, power_model: passive}
+      - {block: StoreQ_2, power_model: passive}
+      - {block: StoreQ_3, power_model: passive}
+      - {block: StoreQ_4, power_model: passive}
+      - {block: StoreQ_5, power_model: passive}
+      - {block: StoreQ_6, power_model: passive}
+      - {block: cALU_0, power_model: passive}
+      - {block: cALU_1, power_model: passive}
+      - {block: cALU_2, power_model: passive}
+      - {block: cALU_3, power_model: passive}
+      - {block: cALU_4, power_model: passive}
+      - {block: cALU_5, power_model: passive}
+      - {block: cALU_6, power_model: passive}
+      - {block: core_other_0, power_model: passive}
+      - {block: core_other_1, power_model: passive}
+      - {block: core_other_2, power_model: passive}
+      - {block: core_other_3, power_model: passive}
+      - {block: core_other_4, power_model: passive}
+      - {block: core_other_5, power_model: passive}
+      - {block: core_other_6, power_model: passive}
+      - {block: dTLB_0, power_model: passive}
+      - {block: dTLB_1, power_model: passive}
+      - {block: dTLB_2, power_model: passive}
+      - {block: dTLB_3, power_model: passive}
+      - {block: dTLB_4, power_model: passive}
+      - {block: dTLB_5, power_model: passive}
+      - {block: dTLB_6, power_model: passive}
+      - {block: fpRAT_0, power_model: passive}
+      - {block: fpRAT_1, power_model: passive}
+      - {block: fpRAT_2, power_model: passive}
+      - {block: fpRAT_3, power_model: passive}
+      - {block: fpRAT_4, power_model: passive}
+      - {block: fpRAT_5, power_model: passive}
+      - {block: fpRAT_6, power_model: passive}
+      - {block: fpRF_0, power_model: passive}
+      - {block: fpRF_1, power_model: passive}
+      - {block: fpRF_2, power_model: passive}
+      - {block: fpRF_3, power_model: passive}
+      - {block: fpRF_4, power_model: passive}
+      - {block: fpRF_5, power_model: passive}
+      - {block: fpRF_6, power_model: passive}
+      - {block: fpiWin_0, power_model: passive}
+      - {block: fpiWin_1, power_model: passive}
+      - {block: fpiWin_2, power_model: passive}
+      - {block: fpiWin_3, power_model: passive}
+      - {block: fpiWin_4, power_model: passive}
+      - {block: fpiWin_5, power_model: passive}
+      - {block: fpiWin_6, power_model: passive}
+      - {block: gPred_0, power_model: passive}
+      - {block: gPred_1, power_model: passive}
+      - {block: gPred_2, power_model: passive}
+      - {block: gPred_3, power_model: passive}
+      - {block: gPred_4, power_model: passive}
+      - {block: gPred_5, power_model: passive}
+      - {block: gPred_6, power_model: passive}
+      - {block: iALU_0, power_model: passive}
+      - {block: iALU_1, power_model: passive}
+      - {block: iALU_2, power_model: passive}
+      - {block: iALU_3, power_model: passive}
+      - {block: iALU_4, power_model: passive}
+      - {block: iALU_5, power_model: passive}
+      - {block: iALU_6, power_model: passive}
+      - {block: iBuf_0, power_model: passive}
+      - {block: iBuf_1, power_model: passive}
+      - {block: iBuf_2, power_model: passive}
+      - {block: iBuf_3, power_model: passive}
+      - {block: iBuf_4, power_model: passive}
+      - {block: iBuf_5, power_model: passive}
+      - {block: iBuf_6, power_model: passive}
+      - {block: iCache_0, power_model: passive}
+      - {block: iCache_1, power_model: passive}
+      - {block: iCache_2, power_model: passive}
+      - {block: iCache_3, power_model: passive}
+      - {block: iCache_4, power_model: passive}
+      - {block: iCache_5, power_model: passive}
+      - {block: iCache_6, power_model: passive}
+      - {block: iDec_0, power_model: passive}
+      - {block: iDec_1, power_model: passive}
+      - {block: iDec_2, power_model: passive}
+      - {block: iDec_3, power_model: passive}
+      - {block: iDec_4, power_model: passive}
+      - {block: iDec_5, power_model: passive}
+      - {block: iDec_6, power_model: passive}
+      - {block: iRAT_0, power_model: passive}
+      - {block: iRAT_1, power_model: passive}
+      - {block: iRAT_2, power_model: passive}
+      - {block: iRAT_3, power_model: passive}
+      - {block: iRAT_4, power_model: passive}
+      - {block: iRAT_5, power_model: passive}
+      - {block: iRAT_6, power_model: passive}
+      - {block: iRF_0, power_model: passive}
+      - {block: iRF_1, power_model: passive}
+      - {block: iRF_2, power_model: passive}
+      - {block: iRF_3, power_model: passive}
+      - {block: iRF_4, power_model: passive}
+      - {block: iRF_5, power_model: passive}
+      - {block: iRF_6, power_model: passive}
+      - {block: iTLB_0, power_model: passive}
+      - {block: iTLB_1, power_model: passive}
+      - {block: iTLB_2, power_model: passive}
+      - {block: iTLB_3, power_model: passive}
+      - {block: iTLB_4, power_model: passive}
+      - {block: iTLB_5, power_model: passive}
+      - {block: iTLB_6, power_model: passive}
+      - {block: iWin_0, power_model: passive}
+      - {block: iWin_1, power_model: passive}
+      - {block: iWin_2, power_model: passive}
+      - {block: iWin_3, power_model: passive}
+      - {block: iWin_4, power_model: passive}
+      - {block: iWin_5, power_model: passive}
+      - {block: iWin_6, power_model: passive}
+      - {block: MARGIN_E, power_model: passive}
+      - {block: MARGIN_N, power_model: passive}
+      - {block: MARGIN_NE, power_model: passive}

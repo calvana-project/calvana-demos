@@ -106,6 +106,7 @@ function write_ev6(folder=@__DIR__)
             "heatsink, cooled to an ambient of 318.15 K. Each unit is a Block running an",
             "Activity of its own, which replays the unit's column of HotSpot's gcc.ptrace.",
         ],
+        licence="HotSpot's licence, in demos/hotspot/LICENSE, covers this file.",
     )
     return nothing
 end

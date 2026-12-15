@@ -1,0 +1,13 @@
+# Each chiplet's power from TAP-2.5D's configuration, constant, as the CMOS
+# model's pact of each of its pieces: the chiplet's power over its pieces.
+# TAP-2.5D's licence, Apache-2.0, in demos/tap25d/LICENSE, covers this file.
+type: trace
+data:
+  CPU0: data/CPU0.csv
+  CPU1: data/CPU1.csv
+  CPU2: data/CPU2.csv
+  CPU3: data/CPU3.csv
+  DRAM0: data/DRAM0.csv
+  DRAM1: data/DRAM1.csv
+  DRAM2: data/DRAM2.csv
+  DRAM3: data/DRAM3.csv

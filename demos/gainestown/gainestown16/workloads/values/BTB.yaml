@@ -1,0 +1,10 @@
+values:
+  blackscholes: {ceq: 2.32577e-11}
+  blackscholes_serial: {ceq: 2.32577e-11}
+  canneal: {ceq: 9.92131e-12}
+  canneal_serial: {ceq: 9.92131e-12}
+  idle: {ceq: 1.79242e-12}
+  streamcluster: {ceq: 1.08164e-11}
+  streamcluster_serial: {ceq: 1.08164e-11}
+  swaptions: {ceq: 3.05283e-11}
+  swaptions_serial: {ceq: 3.05283e-11}

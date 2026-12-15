@@ -1,0 +1,3 @@
+# The package's pieces, the AVX-512 units and the margins, drawing no power.
+dynamic: {type: no_dynamic}
+static: {type: no_static}
