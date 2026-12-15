@@ -80,7 +80,7 @@ in that source's folder, as listed here:
 
 If you use a demo in your work, cite its source as well as Calvana.
 
-1. HotSpot, the source of `hotspot-ev6`:
+1. HotSpot, the source of `ev6` in `demos/hotspot/`:
    - K. Skadron, M. R. Stan, W. Huang, S. Velusamy, D. Tarjan and K. Sankaranarayanan,
      "Temperature-Aware Microarchitecture", in *Proceedings of the 30th International Symposium
      on Computer Architecture (ISCA)*, June 2003.
